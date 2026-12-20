@@ -1,0 +1,20 @@
+# Study & Revision — GitHub + Vercel
+
+Existing bilingual dashboard, 20 Polity JSON sets (2,000 questions), two independent profiles, saved attempts, import and review. This port uses Vercel Node functions and Turso (remote SQLite/libSQL) for persistent data. No hosting-specific OpenAI service is required.
+
+## Setup
+1. Create a **private** GitHub repository. Extract this archive and upload its contents at the repository root (including hidden configuration files). Do not upload `.env` or `node_modules`. Keep it private because JSON files contain answer keys.
+2. Create a database at https://turso.tech and obtain its database URL and auth token from its dashboard.
+3. Install Node.js 22, run `npm install`, copy `.env.example` to `.env`, and fill all four values. Set KUNDAN_PASS and ANANYA_PASS to your chosen passwords (original passwords are supported, but stronger ones are recommended).
+4. Run `npm run db:setup` once to create the remote tables. It is safe to rerun. Alternatively run `drizzle/0000_study.sql` in the database SQL console once.
+5. Import the GitHub repository at https://vercel.com/new. Framework preset: Other; root: repository root; build: `npm run build`; output: `public`; Node 22. Add the same four environment variables in Vercel project settings, then deploy.
+6. Open the deployed URL and sign in as `kundan` or `ananya`. Test both profiles before relying on the deployment.
+
+## Local testing
+`npm run dev` starts the original local SQLite adapter at http://localhost:4173. It uses a separate local database, not Turso. `npm test` runs the original bank and API regression tests using the passwords in `.env`.
+
+## Add subjects
+Copy a compatible 100-question JSON into `question-bank/<subject>/` and redeploy, or use the administrator Import JSON screen to add a set immediately to the shared remote database. See `question-bank/SCHEMA.md`. Keep set IDs unique. Existing sets must not be edited after attempts have been recorded. The manifest is for the original bank regression test; the build discovers JSON recursively.
+
+## Limitations
+Existing hosted attempts are not included in this source archive; the new database starts empty. Legacy browser import only works when the old browser data is accessible on the same origin. Original GT-01-B baseline is unconfirmed; verify before relying on it. Question bank is structurally validated, not independently expert-reviewed. Vercel/Turso live deployment has not been tested in this environment. Keep passwords and database tokens private. Rotate weak initial passwords before sharing the URL.

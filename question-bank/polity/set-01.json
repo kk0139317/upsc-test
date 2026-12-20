@@ -1,0 +1,4116 @@
+{
+  "schemaVersion": 1,
+  "subjectId": "polity",
+  "subject": "Indian Polity",
+  "subjectHi": "भारतीय राजव्यवस्था",
+  "setId": "polity-01",
+  "title": "Polity Set 01",
+  "durationMinutes": 120,
+  "marking": {
+    "correct": 2,
+    "incorrect": -0.667,
+    "skipped": 0
+  },
+  "questions": [
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A law makes an act criminal from tomorrow. Can it punish yesterday’s lawful act under that provision?",
+        "hi": "कानून कल से किसी काम को अपराध बनाता है। क्या उसी धारा में कल से पहले किए गए वैध काम की सज़ा मिल सकती है?"
+      },
+      "options": [
+        {
+          "en": "Yes, if trial starts later",
+          "hi": "हाँ, अगर मुकदमा बाद में शुरू हो"
+        },
+        {
+          "en": "No, the act must have been an offence when done",
+          "hi": "नहीं, काम करते समय वह अपराध होना चाहिए था"
+        },
+        {
+          "en": "Yes, if the penalty is a fine",
+          "hi": "हाँ, अगर सिर्फ जुर्माना हो"
+        },
+        {
+          "en": "Yes, if Parliament enacted it",
+          "hi": "हाँ, अगर संसद ने कानून बनाया"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Article 20(1) looks at the date of conduct. A later trial, a fine or Parliament’s involvement cannot cure retrospective criminalisation.",
+        "hi": "20(1) में काम की तारीख देखें। बाद का मुकदमा, जुर्माना या संसद का कानून भी पुराने वैध काम को दंडनीय नहीं बना सकता।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 61,
+      "concepts": [],
+      "id": "polity-01-001",
+      "number": 1
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Pitt’s India Act, 1784\n1. A Board of Control supervised political affairs.\n2. The Court of Directors lost its commercial functions immediately.\nWhich statements are correct?",
+        "hi": "पिट्स इंडिया एक्ट, 1784\nबोर्ड ऑफ कंट्रोल राजनीतिक काम देखता था।\nकोर्ट ऑफ डायरेक्टर्स का व्यापारिक काम तुरंत खत्म हो गया।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Political oversight shifted to the Board while Company commerce continued under the Directors. Ending Company trade came much later.",
+        "hi": "राजनीतिक निगरानी बोर्ड की थी। व्यापार डायरेक्टर्स के पास रहा। कंपनी का व्यापार बहुत बाद में खत्म हुआ।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 62,
+      "concepts": [],
+      "id": "polity-01-002",
+      "number": 2
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "A. The Preamble helps interpret an ambiguous constitutional provision.\nR. It expresses the Constitution’s aims and guiding values.\nChoose the correct assessment.",
+        "hi": "अस्पष्ट संवैधानिक प्रावधान को समझने में प्रस्तावना मदद करती है।\nयह संविधान के उद्देश्य और मूल मूल्य बताती है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Those aims guide a choice between plausible meanings. They cannot erase clear words. This is the interpretive role recognised in Kesavananda Bharati.",
+        "hi": "दो संभव अर्थ हों तो उद्देश्य सही अर्थ चुनने में मदद करते हैं। साफ़ शब्द नहीं मिटते। केशवानंद भारती में यह भूमिका मानी गई।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 63,
+      "concepts": [],
+      "id": "polity-01-003",
+      "number": 3
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "At commencement, assume Indian domicile and no disqualification. How many facts, each taken alone with domicile, satisfy Article 5?\n1. Birth in India\n2. Birth of a grandparent alone in India\n3. Birth of the mother in India",
+        "hi": "संविधान लागू होते समय भारत का डोमिसाइल है और कोई रोक नहीं। कितने तथ्य अलग-अलग डोमिसाइल के साथ अनुच्छेद 5 के लिए काफी हैं?\nभारत में जन्म\nसिर्फ दादा-दादी या नाना-नानी में से किसी का भारत में जन्म\nमाँ का भारत में जन्म"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 5(a) covers self and (b) either parent. Grandparents feature in other citizenship routes, including Article 8, so generation matters.",
+        "hi": "5(a) खुद का जन्म और (b) माता या पिता का जन्म देखता है। दादा-दादी या नाना-नानी का आधार अनुच्छेद 8 जैसे दूसरे रास्तों में है।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 64,
+      "concepts": [],
+      "id": "polity-01-004",
+      "number": 4
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "Which pairing is incorrect?",
+        "hi": "कौन सी जोड़ी गलत है?"
+      },
+      "options": [
+        {
+          "en": "Article 40 — village panchayats",
+          "hi": "40 — ग्राम पंचायतें"
+        },
+        {
+          "en": "Article 42 — maternity relief",
+          "hi": "42 — मातृत्व सहायता"
+        },
+        {
+          "en": "Article 43 — free legal aid",
+          "hi": "43 — मुफ़्त कानूनी सहायता"
+        },
+        {
+          "en": "Article 47 — public health",
+          "hi": "47 — जन स्वास्थ्य"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 43 concerns a living wage and decent conditions of life. Free legal aid belongs to 39A. The other three pairs match their subjects.",
+        "hi": "43 में जीवन चलाने लायक वेतन और अच्छा जीवन स्तर है। मुफ़्त कानूनी मदद 39A में है। बाकी तीन जोड़ियाँ सही हैं।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 65,
+      "concepts": [],
+      "id": "polity-01-005",
+      "number": 5
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "A Union minister who belongs to Rajya Sabha enters Lok Sabha.\n1. He may vote there by virtue of ministerial office.\n2. He may participate in its proceedings under Article 88.\nWhich statements are correct?",
+        "hi": "राज्यसभा का सदस्य एक केंद्रीय मंत्री लोकसभा में आता है।\nवह मंत्री होने के कारण वहाँ वोट कर सकता है।\nवह अनुच्छेद 88 के तहत कार्यवाही में हिस्सा ले सकता है।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Article 88 lets ministers speak in either House. Voting depends on membership of that House. The minister can debate a Bill in Lok Sabha without voting there.",
+        "hi": "88 से दोनों सदनों में बोल सकते हैं। वोट उसी सदन में जहाँ सदस्य हैं। यहाँ मंत्री लोकसभा में Bill पर चर्चा कर सकता है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 66,
+      "concepts": [],
+      "id": "polity-01-006",
+      "number": 6
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "India acquires an island lawfully. Before it is made a State or listed as a UT, where does Article 1 place it?",
+        "hi": "भारत को वैध रूप से एक द्वीप मिला। राज्य बनाने या UT की सूची में डालने से पहले अनुच्छेद 1 में वह कहाँ आएगा?"
+      },
+      "options": [
+        {
+          "en": "Outside India until listed",
+          "hi": "सूची में आने तक भारत से बाहर"
+        },
+        {
+          "en": "In the nearest State",
+          "hi": "सबसे नज़दीकी राज्य में"
+        },
+        {
+          "en": "Automatically in the First Schedule as a UT",
+          "hi": "अपने आप पहली अनुसूची में UT"
+        },
+        {
+          "en": "Within the territory of India as acquired territory",
+          "hi": "अर्जित क्षेत्र के रूप में भारत के क्षेत्र में"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 1(3)(c) includes acquired territories separately. Acquisition does not itself allocate the island to a neighbouring State or amend the First Schedule.",
+        "hi": "1(3)(c) अर्जित क्षेत्र को अलग से शामिल करता है। द्वीप मिलने भर से पड़ोसी राज्य की सीमा या पहली अनुसूची नहीं बदलती।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 67,
+      "concepts": [],
+      "id": "polity-01-007",
+      "number": 7
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Under the Cabinet Mission scheme, how were representatives of Governors’ Provinces chosen for the Constituent Assembly?",
+        "hi": "कैबिनेट मिशन योजना में गवर्नर वाले प्रांतों के संविधान सभा प्रतिनिधि कैसे चुने गए?"
+      },
+      "options": [
+        {
+          "en": "Indirect election by provincial assembly members using STV within communities",
+          "hi": "प्रांतीय विधानसभा के सदस्यों ने समुदायवार एकल संक्रमणीय मत से चुना"
+        },
+        {
+          "en": "Direct adult vote",
+          "hi": "सीधा वयस्क मतदान"
+        },
+        {
+          "en": "Nomination by provincial governors",
+          "hi": "प्रांतीय गवर्नरों ने मनोनीत किया"
+        },
+        {
+          "en": "Election by the Central Legislative Assembly",
+          "hi": "केंद्रीय विधानसभा ने चुना"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The provincial assemblies were the electors. Community groups used proportional representation by single transferable vote. Princely State representation followed a separate arrangement.",
+        "hi": "प्रांतीय विधानसभा के सदस्यों ने समुदाय के हिसाब से आनुपातिक प्रतिनिधित्व और STV का इस्तेमाल किया। रियासतों की व्यवस्था अलग थी।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 68,
+      "concepts": [],
+      "id": "polity-01-008",
+      "number": 8
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "India’s constitutional design\n1. Constitutional powers are divided between Union and States.\n2. A single judicial hierarchy can interpret both Union and State laws.\nWhich statements are incorrect?",
+        "hi": "भारत की संवैधानिक व्यवस्था\nसंघ और राज्यों की शक्तियाँ संविधान बाँटता है।\nएक ही न्यायिक ढाँचा संघ और राज्य दोनों के कानून समझ सकता है।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Articles 245–246 with the Seventh Schedule distribute legislative power. Integrated courts can hear disputes under either level’s laws. Federalism does not require separate court systems.",
+        "hi": "245–246 और सातवीं अनुसूची कानून बनाने की शक्ति बाँटते हैं। एक ही न्यायपालिका दोनों स्तर के कानून देखती है। संघवाद में अलग अदालतें ज़रूरी नहीं।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 69,
+      "concepts": [],
+      "id": "polity-01-009",
+      "number": 9
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "How many are absent from the express wording of Article 51A(a)?\n1. National Song\n2. National Anthem\n3. National Flag",
+        "hi": "51A(a) के शब्दों में कितनी चीज़ों का सीधा ज़िक्र नहीं है?\nराष्ट्रीय गीत\nराष्ट्रगान\nराष्ट्रीय ध्वज"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Clause (a) names the Flag and Anthem alongside the Constitution, its ideals and institutions. The National Song is the missing item. Count the omissions.",
+        "hi": "खंड (a) में संविधान, उसके आदर्श व संस्थाएँ, झंडा और राष्ट्रगान हैं। राष्ट्रीय गीत नहीं है। यहाँ छूटी चीज़ें गिननी थीं।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 70,
+      "concepts": [],
+      "id": "polity-01-010",
+      "number": 10
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "A. A court can order Parliament to enact a uniform civil code solely because Article 44 directs the State to pursue it.\nR. Article 37 makes applying these principles in lawmaking a duty of the State.\nChoose the correct assessment.",
+        "hi": "सिर्फ अनुच्छेद 44 के आधार पर अदालत संसद को समान नागरिक संहिता बनाने का आदेश दे सकती है।\n37 कानून बनाते समय इन सिद्धांतों को लागू करना राज्य का कर्तव्य बनाता है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 37 combines a duty with non-enforceability in court. A constitutional policy direction alone cannot compel enactment.",
+        "hi": "37 में राज्य का कर्तव्य है, पर अदालत में सीधे लागू नहीं करा सकते। सिर्फ नीति निर्देश से कानून बनवाना संभव नहीं।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 71,
+      "concepts": [],
+      "id": "polity-01-011",
+      "number": 11
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "Which one of the following categories of Fundamental Rights incorporates protection against untouchability as a form of discrimination?",
+        "hi": "भेदभाव के रूप में छुआछूत से सुरक्षा किस मूल अधिकार में आती है?"
+      },
+      "options": [
+        {
+          "en": "Right against Exploitation",
+          "hi": "शोषण के विरुद्ध अधिकार"
+        },
+        {
+          "en": "Right to Freedom",
+          "hi": "स्वतंत्रता का अधिकार"
+        },
+        {
+          "en": "Right to Constitutional Remedies",
+          "hi": "संवैधानिक उपचार का अधिकार"
+        },
+        {
+          "en": "Right to Equality",
+          "hi": "समानता का अधिकार"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 17 sits within Articles 14–18, the equality group. A remedy enforces the protection. Exploitation provisions address forced labour and child labour.",
+        "hi": "17 समानता वाले 14–18 में है। उपचार से अधिकार लागू होता है। शोषण वाले अनुच्छेद बेगार और बाल श्रम पर हैं।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "pyq",
+      "year": 2020,
+      "reference": "https://testbook.com/ias-preparation/polity-pyq-upsc-prelims",
+      "legacyNumber": 72,
+      "concepts": [],
+      "id": "polity-01-012",
+      "number": 12
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "A historian finds that Bombay and Madras lost their own legislative powers and lawmaking became centralised under the Governor-General of India in Council. Which Act?",
+        "hi": "बॉम्बे और मद्रास की अलग कानून बनाने की शक्ति खत्म हुई और भारत के गवर्नर जनरल की परिषद में केंद्रित हुई। कौन सा कानून था?"
+      },
+      "options": [
+        {
+          "en": "Charter Act 1813",
+          "hi": "चार्टर एक्ट 1813"
+        },
+        {
+          "en": "Charter Act 1853",
+          "hi": "चार्टर एक्ट 1853"
+        },
+        {
+          "en": "Charter Act 1833",
+          "hi": "चार्टर एक्ट 1833"
+        },
+        {
+          "en": "Indian Councils Act 1861",
+          "hi": "भारतीय परिषद अधिनियम 1861"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "1833 centralised legislation and made the Governor-General of Bengal the Governor-General of India. In 1861 legislative decentralisation resumed.",
+        "hi": "1833 में कानून बनाने की शक्ति केंद्र में आई और बंगाल का गवर्नर जनरल भारत का गवर्नर जनरल बना। 1861 में शक्ति फिर बाँटना शुरू हुआ।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 73,
+      "concepts": [],
+      "id": "polity-01-013",
+      "number": 13
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "A citizen of full age and capacity renounces citizenship under Section 8 during peacetime. The declaration is registered.\n1. The person’s minor child also ceases to be an Indian citizen under this provision.\n2. The child may declare a wish to resume citizenship within one year after reaching full age.\nWhich statements are correct?",
+        "hi": "शांति के समय एक सक्षम वयस्क नागरिक धारा 8 के तहत नागरिकता छोड़ता है। घोषणा रजिस्टर हो गई।\nइस प्रावधान में उसके नाबालिग बच्चे की नागरिकता भी जाती है।\nबच्चा वयस्क होने के एक साल के अंदर नागरिकता फिर पाने की घोषणा कर सकता है।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Section 8(2) gives the child a personal choice on adulthood. The clock runs from attaining full age, not from the parent’s declaration.",
+        "hi": "8(2) में बच्चे को वयस्क होने पर अपना फैसला लेने का मौका है। एक साल बच्चे के वयस्क होने से गिनें, माता-पिता की घोषणा से नहीं।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 74,
+      "concepts": [],
+      "id": "polity-01-014",
+      "number": 14
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "How many occurred before the Drafting Committee was appointed?\n1. Adoption of the Objectives Resolution\n2. Adoption of the National Flag\n3. Introduction of the Draft Constitution by Ambedkar in the Assembly",
+        "hi": "प्रारूप समिति बनने से पहले कितनी घटनाएँ हुईं?\nउद्देश्य प्रस्ताव स्वीकार हुआ\nराष्ट्रीय ध्वज अपनाया गया\nआंबेडकर ने सभा में संविधान का मसौदा पेश किया"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The resolution was adopted on 22 January 1947 and the flag on 22 July. The committee came on 29 August 1947. Ambedkar introduced the draft on 4 November 1948.",
+        "hi": "जनवरी 1947 में प्रस्ताव, जुलाई में झंडा और अगस्त में समिति बनी। सभा में मसौदा नवंबर 1948 में आया।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 75,
+      "concepts": [],
+      "id": "polity-01-015",
+      "number": 15
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "Which change would conflict most directly with Article 75(3)?",
+        "hi": "कौन सा बदलाव 75(3) से सबसे सीधे टकराएगा?"
+      },
+      "options": [
+        {
+          "en": "A Rajya Sabha member becomes Prime Minister",
+          "hi": "राज्यसभा सदस्य प्रधानमंत्री बने"
+        },
+        {
+          "en": "The ministry remains in office as of right after losing Lok Sabha confidence because Rajya Sabha supports it",
+          "hi": "लोकसभा का विश्वास खोकर भी राज्यसभा के समर्थन के बल पर सरकार पद पर बने रहने का अधिकार जताए"
+        },
+        {
+          "en": "A minister speaks in the other House",
+          "hi": "मंत्री दूसरे सदन में बोले"
+        },
+        {
+          "en": "A non-MP is appointed minister for the first time",
+          "hi": "पहली बार गैर-सांसद को मंत्री बनाया जाए"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Collective responsibility runs to Lok Sabha. Rajya Sabha support cannot substitute for its confidence. A caretaker arrangement is a different issue.",
+        "hi": "सामूहिक ज़िम्मेदारी लोकसभा के प्रति है। राज्यसभा का समर्थन उसकी जगह नहीं लेता। कार्यवाहक सरकार अलग मामला है।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 76,
+      "concepts": [],
+      "id": "polity-01-016",
+      "number": 16
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "A. A boundary change between two Indian States can be made under Article 3.\nR. Every transfer of Indian territory to a foreign country is also an internal reorganisation under Article 3.\nChoose the correct assessment.",
+        "hi": "दो भारतीय राज्यों की सीमा अनुच्छेद 3 से बदली जा सकती है।\nविदेश को भारतीय क्षेत्र देना भी हमेशा अनुच्छेद 3 का आंतरिक पुनर्गठन है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Berubari distinguished internal rearrangement from actual cession to another sovereign. The latter needs a constitutional amendment. Settling a genuinely uncertain boundary is a different inquiry.",
+        "hi": "बेरुबारी में अंदर की सीमा और विदेशी देश को अपना इलाका देने में फर्क किया गया। वास्तविक हस्तांतरण में संविधान संशोधन चाहिए। विवादित सीमा तय करना अलग सवाल है।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 77,
+      "concepts": [],
+      "id": "polity-01-017",
+      "number": 17
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "The expression “Republic” in the Preamble\n1. It requires direct popular election of the head of State.\n2. It is compatible with election of the President by an electoral college.\nWhich statements are correct?",
+        "hi": "प्रस्तावना में गणराज्य शब्द\nराष्ट्राध्यक्ष का चुनाव सीधे जनता से होना ज़रूरी है।\nनिर्वाचक मंडल से राष्ट्रपति का चुनाव इसके अनुकूल है।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "A republic excludes hereditary headship. India uses indirect election under Article 54. Direct election is one possible model elsewhere.",
+        "hi": "गणराज्य में राष्ट्राध्यक्ष का पद वंश से नहीं मिलता। भारत में 54 के तहत अप्रत्यक्ष चुनाव है। सीधा चुनाव एक दूसरा तरीका है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 78,
+      "concepts": [],
+      "id": "polity-01-018",
+      "number": 18
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A private contractor forces adults to work without pay by threatening violence. Which provision directly reaches that conduct even though the employer is private?",
+        "hi": "निजी ठेकेदार हिंसा की धमकी देकर वयस्कों से मुफ़्त काम कराता है। सीधे कौन सा प्रावधान लागू होगा?"
+      },
+      "options": [
+        {
+          "en": "Article 23",
+          "hi": "अनुच्छेद 23"
+        },
+        {
+          "en": "Article 24",
+          "hi": "अनुच्छेद 24"
+        },
+        {
+          "en": "Article 16",
+          "hi": "अनुच्छेद 16"
+        },
+        {
+          "en": "Article 39(d)",
+          "hi": "अनुच्छेद 39(d)"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Article 23 prohibits begar and similar forced labour, including private coercion. Article 24 concerns children, 16 public employment and 39(d) equal pay policy.",
+        "hi": "23 निजी व्यक्ति की बेगार पर भी रोक लगाता है। 24 बच्चों, 16 सरकारी नौकरी और 39(d) समान काम की समान मज़दूरी की नीति पर है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 79,
+      "concepts": [],
+      "id": "polity-01-019",
+      "number": 19
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "How many pairs are mismatched?\n1. Second Schedule — emoluments of specified offices\n2. Third Schedule — President’s oath of office\n3. Fourth Schedule — allocation of Rajya Sabha seats",
+        "hi": "कितनी जोड़ियाँ गलत हैं?\nदूसरी अनुसूची — कुछ पदों के वेतन-भत्ते\nतीसरी अनुसूची — राष्ट्रपति के पद की शपथ\nचौथी अनुसूची — राज्यसभा सीटों का बँटवारा"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The President’s oath appears in Article 60. The Third Schedule includes ministers and legislators among others. Second and Fourth are correctly paired.",
+        "hi": "राष्ट्रपति की शपथ 60 में है। तीसरी में मंत्रियों और विधायकों जैसी शपथें हैं। दूसरी और चौथी सही हैं।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 80,
+      "concepts": [],
+      "id": "polity-01-020",
+      "number": 20
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "A school emphasises compassion for animals. Which duty expressly mentions compassion for living creatures?",
+        "hi": "स्कूल पशुओं के प्रति दया सिखाता है। जीवों के प्रति दया किस कर्तव्य में साफ़ लिखी है?"
+      },
+      "options": [
+        {
+          "en": "51A(h)",
+          "hi": "51A(h)"
+        },
+        {
+          "en": "51A(g)",
+          "hi": "51A(g)"
+        },
+        {
+          "en": "51A(f)",
+          "hi": "51A(f)"
+        },
+        {
+          "en": "51A(j)",
+          "hi": "51A(j)"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Clause (g) links compassion with environmental protection. The nearby clauses cover scientific temper (h), composite culture (f) and excellence (j).",
+        "hi": "(g) में पर्यावरण और जीवों के प्रति दया साथ हैं। (h) वैज्ञानिक सोच, (f) मिली-जुली संस्कृति और (j) उत्कृष्टता है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 81,
+      "concepts": [],
+      "id": "polity-01-021",
+      "number": 21
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Constituent Assembly officers\n1. Sachchidananda Sinha presided temporarily at the first sitting.\n2. B. N. Rau was elected permanent President of the Assembly.\nWhich statements are incorrect?",
+        "hi": "संविधान सभा के पदाधिकारी\nपहली बैठक में सच्चिदानंद सिन्हा अस्थायी अध्यक्ष थे।\nबी एन राव सभा के स्थायी अध्यक्ष चुने गए।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Rajendra Prasad was elected President on 11 December 1946. Rau served as Constitutional Adviser. Sinha presided on 9 December.",
+        "hi": "11 दिसंबर 1946 को राजेंद्र प्रसाद अध्यक्ष चुने गए। राव संवैधानिक सलाहकार थे। 9 दिसंबर की बैठक सिन्हा ने संभाली।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 82,
+      "concepts": [],
+      "id": "polity-01-022",
+      "number": 22
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "A policy aims to reduce inequalities between people in different regions and occupations. Which clause expressly mentions both groups?",
+        "hi": "नीति अलग इलाकों और पेशों के लोगों के बीच असमानता घटाती है। दोनों का साफ़ ज़िक्र कहाँ है?"
+      },
+      "options": [
+        {
+          "en": "39(a)",
+          "hi": "39(a)"
+        },
+        {
+          "en": "41",
+          "hi": "41"
+        },
+        {
+          "en": "46",
+          "hi": "46"
+        },
+        {
+          "en": "38(2)",
+          "hi": "38(2)"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 38(2) looks beyond individual income to differences in status, facilities and opportunities between groups. Article 46 focuses on weaker sections.",
+        "hi": "38(2) में आय के साथ समूहों की प्रतिष्ठा, सुविधाएँ और अवसर भी आते हैं। 46 कमज़ोर वर्गों पर केंद्रित है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 83,
+      "concepts": [],
+      "id": "polity-01-023",
+      "number": 23
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A. An ordinary arrested person may take more than 24 clock hours to reach the nearest magistrate without necessarily violating Article 22(2).\nR. Necessary journey time from the place of arrest to the magistrate’s court is excluded.\nChoose the correct assessment.",
+        "hi": "सामान्य गिरफ्तारी में नज़दीकी मजिस्ट्रेट तक 24 घंटे से ज़्यादा लगने पर भी हर बार 22(2) का उल्लंघन ज़रूरी नहीं।\nगिरफ्तारी की जगह से अदालत तक का ज़रूरी यात्रा समय अलग रखा जाता है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "For example, 22 hours in custody plus 4 necessary travel hours counts as 22 for this limit. Routine paperwork is not travel.",
+        "hi": "22 घंटे हिरासत और 4 घंटे ज़रूरी सफर हों तो सीमा के लिए 22 गिनेंगे। कागज़ी काम सफर नहीं है।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 84,
+      "concepts": [],
+      "id": "polity-01-024",
+      "number": 24
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Charter Act 1813\n1. The Company lost its exclusive China trade immediately.\n2. Its exclusive tea trade also ended then.\nWhich statements are correct?",
+        "hi": "चार्टर एक्ट 1813\nकंपनी का चीन व्यापार पर एकाधिकार तुरंत खत्म हुआ।\nचाय के व्यापार पर उसका एकाधिकार भी उसी समय खत्म हुआ।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "The general opening of India trade in 1813 retained the China and tea exceptions. The 1833 settlement ended the Company’s commercial role.",
+        "hi": "1813 में व्यापार खुला पर चीन और चाय के अपवाद बचे। 1833 में कंपनी की व्यापारिक भूमिका खत्म हुई।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 85,
+      "concepts": [],
+      "id": "polity-01-025",
+      "number": 25
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "Parliament wants to admit a new State from outside the existing Union on negotiated terms. Which provision makes it incorrect to say that Parliament cannot admit the State?",
+        "hi": "मौजूदा संघ के बाहर से नया राज्य तय शर्तों पर शामिल करना है। किस प्रावधान की वजह से यह कहना गलत है कि संसद राज्य को शामिल नहीं कर सकती?"
+      },
+      "options": [
+        {
+          "en": "Article 1(2)",
+          "hi": "अनुच्छेद 1(2)"
+        },
+        {
+          "en": "Article 3(d)",
+          "hi": "अनुच्छेद 3(d)"
+        },
+        {
+          "en": "Article 2",
+          "hi": "अनुच्छेद 2"
+        },
+        {
+          "en": "Article 4(2)",
+          "hi": "अनुच्छेद 4(2)"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 2 lets Parliament admit or establish new States on terms it thinks fit. Article 3(d) changes boundaries. Article 4 deals with related provisions.",
+        "hi": "2 में संसद शर्तों पर राज्य शामिल या स्थापित कर सकती है। 3(d) सीमा बदलाव और 4 संबंधित इंतज़ाम पर है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 86,
+      "concepts": [],
+      "id": "polity-01-026",
+      "number": 26
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "How many of these can an adult foreign citizen claim merely by holding an OCI card?\n1. Vote in a Lok Sabha election\n2. Stand for election as President of India\n3. Become a member of Rajya Sabha",
+        "hi": "विदेशी नागरिक सिर्फ OCI कार्ड के आधार पर इनमें से कितने दावे कर सकता है?\nलोकसभा चुनाव में वोट\nभारत के राष्ट्रपति का चुनाव लड़ना\nराज्यसभा का सदस्य बनना"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Section 7B excludes voting, election as President and parliamentary membership. OCI is a status for eligible foreign citizens. The word citizen in the name can mislead.",
+        "hi": "धारा 7B में वोट, राष्ट्रपति चुनाव लड़ना और संसद सदस्यता तीनों बाहर हैं। OCI पात्र विदेशी नागरिकों की स्थिति है। नाम में नागरिक शब्द से भ्रम हो सकता है।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 87,
+      "concepts": [],
+      "id": "polity-01-027",
+      "number": 27
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "Which body must approve a proposal for proclaiming a national emergency and communicate its decision in writing to the President under Article 352(3)?",
+        "hi": "राष्ट्रीय आपातकाल की घोषणा के लिए 352(3) में किस निकाय का लिखित निर्णय राष्ट्रपति तक पहुँचना चाहिए?"
+      },
+      "options": [
+        {
+          "en": "Union Cabinet",
+          "hi": "केंद्रीय कैबिनेट"
+        },
+        {
+          "en": "All Union ministers including every Minister of State",
+          "hi": "सभी केंद्रीय मंत्री, हर राज्य मंत्री समेत"
+        },
+        {
+          "en": "Lok Sabha alone",
+          "hi": "सिर्फ लोकसभा"
+        },
+        {
+          "en": "Inter-State Council",
+          "hi": "अंतरराज्यीय परिषद"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The Cabinet here means the Prime Minister and ministers of Cabinet rank. Parliamentary approval follows a different stage. An oral request by the PM does not meet this safeguard.",
+        "hi": "यहाँ कैबिनेट में प्रधानमंत्री और कैबिनेट रैंक वाले मंत्री हैं। संसद की मंज़ूरी अलग चरण है। प्रधानमंत्री का मौखिक अनुरोध काफी नहीं।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 88,
+      "concepts": [],
+      "id": "polity-01-028",
+      "number": 28
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "Which inference from “We, the People of India” is unwarranted?",
+        "hi": "“हम भारत के लोग” से कौन सा निष्कर्ष निकालना गलत है?"
+      },
+      "options": [
+        {
+          "en": "The people are the ultimate source of constitutional authority.",
+          "hi": "संवैधानिक सत्ता का अंतिम स्रोत जनता है।"
+        },
+        {
+          "en": "The Assembly acted in a representative capacity.",
+          "hi": "सभा ने प्रतिनिधि के रूप में काम किया।"
+        },
+        {
+          "en": "The final text was ratified by a nationwide referendum.",
+          "hi": "अंतिम पाठ को देशव्यापी जनमत संग्रह से मंज़ूरी मिली।"
+        },
+        {
+          "en": "The Constitution invokes popular sovereignty.",
+          "hi": "संविधान जनता की संप्रभुता का विचार रखता है।"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The opening states the source of authority. The Assembly adopted the text on 26 November 1949 without a nationwide referendum.",
+        "hi": "शुरुआत अधिकार का स्रोत बताती है। 26 नवंबर 1949 को सभा ने पाठ अपनाया। पूरे देश में जनमत संग्रह नहीं हुआ।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 89,
+      "concepts": [],
+      "id": "polity-01-029",
+      "number": 29
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A State university maintained entirely from public funds considers a citizen’s application.\n1. Refusal solely on language grounds attracts Article 29(2).\n2. The applicant must first prove membership of a minority.\nWhich statements are correct?",
+        "hi": "पूरी तरह सरकारी धन से चलने वाला विश्वविद्यालय एक नागरिक का आवेदन देखता है।\nसिर्फ भाषा के कारण प्रवेश रोकने पर 29(2) लागू होता है।\nआवेदक को पहले अल्पसंख्यक होना साबित करना होगा।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Article 29(2) protects any citizen against the listed admission grounds in State-maintained or aided institutions. The minority heading does not narrow its wording.",
+        "hi": "29(2) सरकारी या सरकारी सहायता वाले संस्थान में हर नागरिक को बताए गए आधारों पर भेदभाव से बचाता है। शीर्षक से दायरा छोटा नहीं होता।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 90,
+      "concepts": [],
+      "id": "polity-01-030",
+      "number": 30
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "A State law on a Concurrent List matter conflicts with an earlier parliamentary law. It was reserved for and received presidential assent. Under Article 254(2), what follows?",
+        "hi": "समवर्ती सूची का राज्य कानून पहले के संसदीय कानून से टकराता है। राष्ट्रपति के लिए सुरक्षित रखकर मंज़ूरी मिली। 254(2) में क्या होगा?"
+      },
+      "options": [
+        {
+          "en": "It prevails throughout India",
+          "hi": "पूरे भारत में लागू होगा"
+        },
+        {
+          "en": "The earlier central law still prevails in that State in every case",
+          "hi": "उस राज्य में भी हमेशा पुराना केंद्रीय कानून चलेगा"
+        },
+        {
+          "en": "It prevails in that State subject to later parliamentary action",
+          "hi": "उस राज्य में राज्य कानून चलेगा, संसद बाद में बदलाव कर सकती है"
+        },
+        {
+          "en": "The central law is repealed nationally",
+          "hi": "केंद्रीय कानून देशभर में रद्द होगा"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Assent gives local priority to the State law on the conflict. Parliament retains power to add to, amend, vary or repeal it later.",
+        "hi": "टकराव की हद तक उस राज्य में उसके कानून को प्राथमिकता मिलेगी। संसद बाद में उसे बदल या हटा सकती है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 91,
+      "concepts": [],
+      "id": "polity-01-031",
+      "number": 31
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "How many changes are associated with the Government of India Act 1858?\n1. Transfer of government from the Company to the Crown\n2. Introduction of Muslim separate electorates\n3. Creation of the Secretary of State for India with a Council",
+        "hi": "1858 के भारत शासन अधिनियम से कितने बदलाव जुड़े हैं?\nशासन कंपनी से ब्रिटिश क्राउन को मिला\nमुसलमानों के अलग निर्वाचन क्षेत्र शुरू हुए\nपरिषद सहित भारत सचिव का पद बना"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "1858 moved government to the Crown and created the Secretary of State supported by a Council. Separate Muslim electorates arrived in 1909.",
+        "hi": "1858 में शासन क्राउन और भारत सचिव की व्यवस्था में गया। मुसलमानों के अलग निर्वाचन क्षेत्र 1909 में आए।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 92,
+      "concepts": [],
+      "id": "polity-01-032",
+      "number": 32
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "Article 41 and welfare claims\n1. Article 41 fixes an unconditional cash amount for unemployment.\n2. It refers to economic capacity and development when directing public assistance.\nWhich statements are correct?",
+        "hi": "अनुच्छेद 41 और कल्याण के दावे\n41 बेरोज़गारी पर बिना शर्त नकद राशि तय करता है।\nयह सार्वजनिक सहायता के लिए आर्थिक क्षमता और विकास को देखता है।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The directive covers work, education and help in specified situations such as old age. A fixed pension amount would have to come from a scheme or law.",
+        "hi": "निर्देश काम, शिक्षा और बुढ़ापे जैसी हालत में सहायता पर है। पेंशन की निश्चित रकम योजना या कानून तय करेगा।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 93,
+      "concepts": [],
+      "id": "polity-01-033",
+      "number": 33
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Which sequence is chronological?\n1. Constitution signed by members\n2. National Flag adopted\n3. Constitution adopted\n4. First meeting of the Assembly",
+        "hi": "समय के हिसाब से सही क्रम चुनें।\nसदस्यों ने संविधान पर हस्ताक्षर किए\nराष्ट्रीय झंडा अपनाया\nसंविधान अपनाया\nसभा की पहली बैठक"
+      },
+      "options": [
+        {
+          "en": "4 → 3 → 2 → 1",
+          "hi": "4 → 3 → 2 → 1"
+        },
+        {
+          "en": "4 → 2 → 3 → 1",
+          "hi": "4 → 2 → 3 → 1"
+        },
+        {
+          "en": "2 → 4 → 1 → 3",
+          "hi": "2 → 4 → 1 → 3"
+        },
+        {
+          "en": "4 → 2 → 1 → 3",
+          "hi": "4 → 2 → 1 → 3"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "First meeting in December 1946, flag in July 1947, adoption in November 1949 and signatures on 24 January 1950. Signing came after adoption.",
+        "hi": "दिसंबर 1946 बैठक, जुलाई 1947 झंडा, नवंबर 1949 संविधान अंगीकार और 24 जनवरी 1950 को हस्ताक्षर। हस्ताक्षर बाद में हुए।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 94,
+      "concepts": [],
+      "id": "polity-01-034",
+      "number": 34
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "How many legal claims are incorrect?\n1. Article 20(3) protects an accused against compelled self-incrimination.\n2. It forbids voluntary testimony in one’s own defence.\n3. It gives every witness immunity from every question regardless of accusation or incrimination.",
+        "hi": "कितने कानूनी दावे गलत हैं?\n20(3) आरोपी को अपने खिलाफ गवाही देने की मजबूरी से बचाता है।\nयह अपनी सफाई में स्वेच्छा से गवाही देने से रोकता है।\nयह हर गवाह को आरोप या फँसने की बात देखे बिना हर सवाल से छूट देता है।"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Look for an accused, compulsion and self-incriminating testimony. Free choice is different from compulsion. Ordinary witnesses may have other statutory safeguards.",
+        "hi": "आरोपी, दबाव और खुद को फँसाने वाली गवाही देखें। अपनी इच्छा दबाव से अलग है। सामान्य गवाहों की दूसरी कानूनी सुरक्षा हो सकती है।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 95,
+      "concepts": [],
+      "id": "polity-01-035",
+      "number": 35
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "A. Parliament may legislate to protect public property in support of a fundamental duty, within its legislative competence.\nR. Article 51A itself prescribes a jail term for damage to public property.\nChoose the correct assessment.",
+        "hi": "संसद अपनी विधायी सीमा में सार्वजनिक संपत्ति बचाने के कर्तव्य के लिए कानून बना सकती है।\n51A खुद सार्वजनिक संपत्ति तोड़ने की जेल अवधि तय करता है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Clause (i) sets a duty to safeguard public property and give up violence. A penalty needs an applicable penal law. The duty alone states no sentence.",
+        "hi": "खंड (i) संपत्ति बचाने और हिंसा छोड़ने का कर्तव्य है। सज़ा के लिए लागू दंड कानून चाहिए। कर्तव्य में सज़ा की अवधि नहीं लिखी।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 96,
+      "concepts": [],
+      "id": "polity-01-036",
+      "number": 36
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "In the context of India, which one of the following is the characteristic appropriate for bureaucracy?",
+        "hi": "भारत में नौकरशाही की सबसे उपयुक्त विशेषता कौन सी है?"
+      },
+      "options": [
+        {
+          "en": "An agency for widening the scope of parliamentary democracy",
+          "hi": "संसदीय लोकतंत्र का दायरा बढ़ाने वाला तंत्र"
+        },
+        {
+          "en": "An agency for strengthening the structure of federalism",
+          "hi": "संघवाद का ढाँचा मज़बूत करने वाला तंत्र"
+        },
+        {
+          "en": "An agency for facilitating political stability and economic growth",
+          "hi": "राजनीतिक स्थिरता और आर्थिक विकास में मदद करने वाला तंत्र"
+        },
+        {
+          "en": "An agency for the implementation of public policy",
+          "hi": "सार्वजनिक नीति लागू करने वाला तंत्र"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "The permanent executive administers policy, for example by processing pension claims. Growth or stability may be outcomes. Implementation describes the institutional function.",
+        "hi": "स्थायी कार्यपालिका नीति लागू करती है, जैसे पेंशन आवेदन निपटाना। विकास और स्थिरता परिणाम हो सकते हैं। सवाल सीधे काम का है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "pyq",
+      "year": 2020,
+      "reference": "https://testbook.com/ias-preparation/polity-pyq-upsc-prelims",
+      "legacyNumber": 97,
+      "concepts": [],
+      "id": "polity-01-037",
+      "number": 37
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "A person voluntarily acquired foreign citizenship before commencement. Which Article specifically bars reliance on Articles 5, 6 and 8 in that situation?",
+        "hi": "संविधान लागू होने से पहले स्वेच्छा से विदेशी नागरिकता ली। ऐसे में 5, 6 और 8 का लाभ कौन सा अनुच्छेद रोकता है?"
+      },
+      "options": [
+        {
+          "en": "9",
+          "hi": "9"
+        },
+        {
+          "en": "10",
+          "hi": "10"
+        },
+        {
+          "en": "11",
+          "hi": "11"
+        },
+        {
+          "en": "7",
+          "hi": "7"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Article 9 addresses voluntary acquisition of foreign citizenship in this commencement scheme. Article 10 concerns continuance, 11 Parliament’s lawmaking and 7 migration to Pakistan.",
+        "hi": "9 में स्वेच्छा से विदेशी नागरिकता लेना है। 10 नागरिकता जारी रहने, 11 संसद की शक्ति और 7 पाकिस्तान जाने से जुड़ा है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 98,
+      "concepts": [],
+      "id": "polity-01-038",
+      "number": 38
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "Sikkim’s constitutional path\n1. The 35th Amendment inserted Article 2A.\n2. The same amendment gave Sikkim full statehood.\nWhich statements are correct?",
+        "hi": "सिक्किम का संवैधानिक सफर\n35वें संशोधन ने 2A जोड़ा।\nउसी संशोधन से सिक्किम पूर्ण राज्य बना।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The 35th created an association arrangement. The 36th gave statehood in 1975, removed Article 2A and inserted Article 371F.",
+        "hi": "35वें में संघ से जुड़ने की व्यवस्था थी। 36वें से 1975 में राज्य बना, 2A हटा और 371F आया।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 99,
+      "concepts": [],
+      "id": "polity-01-039",
+      "number": 39
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "Justice and liberty in the Preamble\n1. The word “expression” is listed under justice.\n2. The word “worship” is listed under liberty.\nWhich statements are incorrect?",
+        "hi": "प्रस्तावना में न्याय और स्वतंत्रता\n“अभिव्यक्ति” न्याय के साथ दी गई है।\n“उपासना” स्वतंत्रता में है।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Expression and worship both belong to liberty along with thought, belief and faith. Justice has social, economic and political dimensions.",
+        "hi": "अभिव्यक्ति और उपासना दोनों स्वतंत्रता में हैं। न्याय सामाजिक, आर्थिक और राजनीतिक है। यहाँ गलत कथन चुनना है।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 100,
+      "concepts": [],
+      "id": "polity-01-040",
+      "number": 40
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A religious endowment is administered by the State. Its institution was established under a trust requiring religious instruction. Which clause expressly creates an exception relevant here?",
+        "hi": "राज्य एक संस्था चलाता है जिसकी स्थापना ऐसे ट्रस्ट ने की थी जिसमें धार्मिक शिक्षा देना ज़रूरी था। संबंधित अपवाद कहाँ है?"
+      },
+      "options": [
+        {
+          "en": "28(1)",
+          "hi": "28(1)"
+        },
+        {
+          "en": "28(2)",
+          "hi": "28(2)"
+        },
+        {
+          "en": "28(3)",
+          "hi": "28(3)"
+        },
+        {
+          "en": "27",
+          "hi": "27"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Article 28(2) preserves this founding condition. Clause (1) is the general rule for fully State-funded institutions. Clause (3) separately deals with forced attendance.",
+        "hi": "28(2) स्थापना की शर्त बचाता है। (1) पूरी सरकारी फंडिंग का सामान्य नियम और (3) जबरन शामिल करने से सुरक्षा है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 101,
+      "concepts": [],
+      "id": "polity-01-041",
+      "number": 41
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "Which part of the Constitution of India declares the ideal of Welfare State?",
+        "hi": "भारतीय संविधान का कौन सा भाग कल्याणकारी राज्य का आदर्श घोषित करता है?"
+      },
+      "options": [
+        {
+          "en": "Directive Principles of State Policy",
+          "hi": "राज्य के नीति निदेशक तत्व"
+        },
+        {
+          "en": "Fundamental Rights",
+          "hi": "मूल अधिकार"
+        },
+        {
+          "en": "Preamble",
+          "hi": "प्रस्तावना"
+        },
+        {
+          "en": "Seventh Schedule",
+          "hi": "सातवीं अनुसूची"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Article 38 in Part IV directs the State to promote welfare through a just social order. The Preamble expresses aspirations and the Seventh Schedule allocates legislative fields.",
+        "hi": "भाग IV में 38 न्यायपूर्ण सामाजिक व्यवस्था से कल्याण बढ़ाने का निर्देश देता है। प्रस्तावना लक्ष्य और सातवीं अनुसूची कानून के विषय बताती है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "pyq",
+      "year": 2020,
+      "reference": "https://testbook.com/ias-preparation/polity-pyq-upsc-prelims",
+      "legacyNumber": 102,
+      "concepts": [],
+      "id": "polity-01-042",
+      "number": 42
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Regulating Act of 1773\n1. It made provision for a Governor-General of Bengal with a council.\n2. It enabled the Crown to establish a Supreme Court at Fort William.\nWhich statements are correct?",
+        "hi": "रेगुलेटिंग एक्ट 1773\nइसने परिषद के साथ बंगाल के गवर्नर जनरल की व्यवस्था की।\nक्राउन को फोर्ट विलियम में सुप्रीम कोर्ट बनाने की शक्ति मिली।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The Act authorised the court. Its charter followed in 1774. The office then concerned Bengal, decades before the all-India title.",
+        "hi": "कानून ने अदालत की शक्ति दी और चार्टर 1774 में आया। पद तब बंगाल का था, पूरे भारत वाला नाम बाद में आया।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 103,
+      "concepts": [],
+      "id": "polity-01-043",
+      "number": 43
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "How many are expressly duties of the Prime Minister under Article 78?\n1. Communicate Council decisions on administration to the President\n2. Furnish legislative proposal information sought by the President\n3. Certify a Bill as a Money Bill",
+        "hi": "कितने काम 78 में प्रधानमंत्री के साफ़ कर्तव्य हैं?\nप्रशासन पर मंत्रिपरिषद के फैसले राष्ट्रपति तक पहुँचाना\nराष्ट्रपति के माँगने पर कानून के प्रस्ताव की जानकारी देना\nBill को धन विधेयक प्रमाणित करना"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 78(a) and (b) provide the communication duties. Money Bill certification belongs to the Lok Sabha Speaker under Article 110.",
+        "hi": "78(a) और (b) जानकारी देने के काम हैं। धन विधेयक का प्रमाणन 110 में लोकसभा अध्यक्ष करते हैं।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 104,
+      "concepts": [],
+      "id": "polity-01-044",
+      "number": 44
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "Which statement about Section 9 of the Citizenship Act is incorrect in an ordinary peacetime case?",
+        "hi": "शांति के सामान्य समय में नागरिकता अधिनियम की धारा 9 पर गलत कथन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Voluntary foreign naturalisation can trigger termination.",
+          "hi": "अपनी इच्छा से विदेशी नागरिकता लेने पर भारतीय नागरिकता खत्म हो सकती है।"
+        },
+        {
+          "en": "Acquisition by registration abroad can also qualify.",
+          "hi": "विदेश में रजिस्ट्रेशन से ली नागरिकता भी इसमें आ सकती है।"
+        },
+        {
+          "en": "A dispute about when foreign citizenship was acquired follows the prescribed process.",
+          "hi": "विदेशी नागरिकता कब मिली इसका विवाद तय प्रक्रिया से सुलझता है।"
+        },
+        {
+          "en": "A separate registered renunciation under Section 8 is always a prerequisite.",
+          "hi": "पहले धारा 8 में अलग से नागरिकता छोड़ना हर बार ज़रूरी है।"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Section 9 operates on voluntary foreign acquisition. Section 8 concerns a declaration of renunciation. These are separate routes.",
+        "hi": "9 में स्वेच्छा से दूसरी नागरिकता लेने का असर है। 8 में नागरिकता छोड़ने की घोषणा है। दोनों अलग रास्ते हैं।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 105,
+      "concepts": [],
+      "id": "polity-01-045",
+      "number": 45
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Who prepared the initial constitutional draft for the Drafting Committee’s consideration as Constitutional Adviser?",
+        "hi": "संवैधानिक सलाहकार के रूप में प्रारूप समिति के विचार के लिए शुरुआती मसौदा किसने बनाया?"
+      },
+      "options": [
+        {
+          "en": "K. M. Munshi",
+          "hi": "के एम मुंशी"
+        },
+        {
+          "en": "Alladi Krishnaswami Ayyar",
+          "hi": "अल्लादी कृष्णस्वामी अय्यर"
+        },
+        {
+          "en": "B. N. Rau",
+          "hi": "बी एन राव"
+        },
+        {
+          "en": "S. N. Mukherjee",
+          "hi": "एस एन मुखर्जी"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Rau supplied the adviser’s draft. Mukherjee was Chief Draftsman. Munshi and Ayyar sat on the Drafting Committee.",
+        "hi": "राव ने सलाहकार वाला मसौदा दिया। मुखर्जी मुख्य ड्राफ्ट्समैन थे। मुंशी और अय्यर प्रारूप समिति के सदस्य थे।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 106,
+      "concepts": [],
+      "id": "polity-01-046",
+      "number": 46
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "A. An ordinary parliamentary law cannot abolish judicial review of every constitutional amendment.\nR. Judicial review of constitutional amendments for damage to the basic structure is itself constitutionally protected.\nChoose the correct assessment.",
+        "hi": "सामान्य संसदीय कानून सभी संविधान संशोधनों की न्यायिक समीक्षा खत्म नहीं कर सकता।\nमूल ढाँचे को नुकसान की जाँच के लिए संशोधनों की न्यायिक समीक्षा खुद संवैधानिक सुरक्षा पाती है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Minerva Mills struck down the attempt in Article 368(4) to exclude review even through an amendment. An ordinary statute has still less power.",
+        "hi": "मिनर्वा मिल्स ने 368(4) में संशोधन से भी समीक्षा हटाने की कोशिश रद्द की। सामान्य कानून की शक्ति उससे भी कम है।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 107,
+      "concepts": [],
+      "id": "polity-01-047",
+      "number": 47
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "History of Fundamental Duties\n1. The original Part IVA contained eleven duties when first inserted.\n2. The 44th Amendment added the duty relating to a child’s education.\nWhich statements are incorrect?",
+        "hi": "मूल कर्तव्यों का इतिहास\nभाग IVA जुड़ते समय उसमें ग्यारह कर्तव्य थे।\n44वें संशोधन ने बच्चे की पढ़ाई वाला कर्तव्य जोड़ा।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The 42nd Amendment added ten duties. The 86th added clause (k) as the eleventh. Both statements are incorrect.",
+        "hi": "42वें से दस कर्तव्य आए। 86वें से (k) ग्यारहवाँ बना। दोनों कथन गलत हैं।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 108,
+      "concepts": [],
+      "id": "polity-01-048",
+      "number": 48
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "Which legislation established the 2019 division of the former State of Jammu and Kashmir into two Union Territories?",
+        "hi": "पूर्व जम्मू-कश्मीर राज्य को दो केंद्रशासित प्रदेशों में किस कानून ने बाँटा?"
+      },
+      "options": [
+        {
+          "en": "States Reorganisation Act 1956",
+          "hi": "राज्य पुनर्गठन अधिनियम 1956"
+        },
+        {
+          "en": "Jammu and Kashmir Reorganisation Act 2019",
+          "hi": "जम्मू और कश्मीर पुनर्गठन अधिनियम 2019"
+        },
+        {
+          "en": "North-Eastern Areas Reorganisation Act 1971",
+          "hi": "पूर्वोत्तर क्षेत्र पुनर्गठन अधिनियम 1971"
+        },
+        {
+          "en": "Punjab Reorganisation Act 1966",
+          "hi": "पंजाब पुनर्गठन अधिनियम 1966"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The 2019 Act created Ladakh without a legislature and Jammu and Kashmir with a legislature from 31 October 2019. The two UT designs differed from the start.",
+        "hi": "31 अक्टूबर 2019 से लद्दाख बिना विधानसभा और जम्मू-कश्मीर विधानसभा वाला UT बना। दोनों का ढाँचा अलग था।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 109,
+      "concepts": [],
+      "id": "polity-01-049",
+      "number": 49
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A child aged 13 is offered work in a factory that makes ordinary paper bags.\n1. Article 24 applies only if this factory is independently proved hazardous.\n2. The constitutional ban covers employment below fourteen in any factory.\nWhich statements are correct?",
+        "hi": "13 साल के बच्चे को साधारण कागज़ के बैग बनाने की फैक्टरी में काम मिलता है।\n24 तभी लगेगा जब यह फैक्टरी अलग से खतरनाक साबित हो।\nसंविधान 14 से कम उम्र में किसी भी फैक्टरी में काम पर रोक लगाता है।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The text lists any factory or mine and then other hazardous employment. The hazard qualification does not narrow the factory category. Statutes can protect more broadly.",
+        "hi": "शब्द हैं कोई फैक्टरी, खान या दूसरा खतरनाक काम। फैक्टरी के लिए खतरा अलग से दिखाना ज़रूरी नहीं। कानून और सुरक्षा दे सकता है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 110,
+      "concepts": [],
+      "id": "polity-01-050",
+      "number": 50
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "A. An amendment touching the Preamble is invalid simply because it touches the Preamble.\nR. The amendment power is limited by the basic structure doctrine.\nChoose the correct assessment.",
+        "hi": "प्रस्तावना को छूने भर से संविधान संशोधन अवैध हो जाता है।\nसंशोधन शक्ति पर मूल ढाँचे की सीमा है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Kesavananda Bharati treats the Preamble as part of the Constitution. It can be amended within basic structure limits. The nature of the change matters.",
+        "hi": "केशवानंद भारती के अनुसार प्रस्तावना संविधान का हिस्सा है। मूल ढाँचा बचाकर बदलाव संभव है। बदलाव का असर देखें।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 111,
+      "concepts": [],
+      "id": "polity-01-051",
+      "number": 51
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "How many pairings are incorrect?\n1. Dhar Commission — inquiry into linguistic provinces\n2. JVP Committee — Nehru, Patel and Pattabhi Sitaramayya\n3. States Reorganisation Commission — chaired by K. M. Panikkar",
+        "hi": "कितनी जोड़ियाँ गलत हैं?\nधर आयोग — भाषाई प्रांतों की जाँच\nजेवीपी समिति — नेहरू, पटेल और पट्टाभि सीतारमैया\nराज्य पुनर्गठन आयोग — अध्यक्ष के एम पणिक्कर"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Fazl Ali chaired the commission. Panikkar and H. N. Kunzru were members. The trap is substituting a member for the chair.",
+        "hi": "फ़ज़ल अली अध्यक्ष थे। पणिक्कर और एच एन कुंजरू सदस्य थे। सदस्य को अध्यक्ष बताना गलती है।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 112,
+      "concepts": [],
+      "id": "polity-01-052",
+      "number": 52
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "The Lok Sabha stands dissolved. Which body continues under Article 74 to aid and advise the President?",
+        "hi": "लोकसभा भंग है। 74 के तहत राष्ट्रपति को सलाह देने वाला कौन बना रहता है?"
+      },
+      "options": [
+        {
+          "en": "Outgoing Lok Sabha as a whole",
+          "hi": "पूरी पुरानी लोकसभा"
+        },
+        {
+          "en": "Council of Ministers headed by the PM",
+          "hi": "प्रधानमंत्री की अध्यक्षता वाली मंत्रिपरिषद"
+        },
+        {
+          "en": "Rajya Sabha Secretariat",
+          "hi": "राज्यसभा सचिवालय"
+        },
+        {
+          "en": "Conference of Governors",
+          "hi": "राज्यपालों का सम्मेलन"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "In U. N. R. Rao the Supreme Court held that dissolution does not create a gap in ministerial advice. The executive must continue functioning.",
+        "hi": "यू एन आर राव फैसले में लोकसभा भंग होने पर भी मंत्रिपरिषद की सलाह ज़रूरी रही। शासन चलता रहना चाहिए।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 113,
+      "concepts": [],
+      "id": "polity-01-053",
+      "number": 53
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "Freedom of religion under Article 25\n1. It extends to persons who are not citizens.\n2. It is subject to public order, morality, health and other Part III provisions.\nWhich statements are incorrect?",
+        "hi": "25 में धार्मिक स्वतंत्रता\nयह गैर-नागरिकों को भी मिलती है।\nइस पर सार्वजनिक व्यवस्था, नैतिकता, स्वास्थ्य और भाग III के दूसरे प्रावधानों की सीमा है।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Both statements track Article 25(1). A visiting worshipper has protection but must follow valid public health restrictions. The question asks which statements fail.",
+        "hi": "दोनों 25(1) के अनुसार सही हैं। विदेशी श्रद्धालु को भी वैध स्वास्थ्य नियम मानने होंगे। पूछा था कौन गलत है।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 114,
+      "concepts": [],
+      "id": "polity-01-054",
+      "number": 54
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "An Indian citizen by birth is accused of disloyal speech. Which conclusion about deprivation specifically under Section 10 is sound?",
+        "hi": "जन्म से भारतीय नागरिक पर निष्ठाहीन भाषण का आरोप है। धारा 10 में नागरिकता छीनने पर सही निष्कर्ष क्या है?"
+      },
+      "options": [
+        {
+          "en": "Any allegation ends citizenship",
+          "hi": "आरोप लगते ही नागरिकता जाती है"
+        },
+        {
+          "en": "A State government may cancel it under Section 10",
+          "hi": "राज्य सरकार धारा 10 में रद्द कर सकती है"
+        },
+        {
+          "en": "Loss follows automatically after notice",
+          "hi": "नोटिस के बाद अपने आप चली जाती है"
+        },
+        {
+          "en": "Citizens solely by birth fall outside the classes covered by Section 10",
+          "hi": "सिर्फ जन्म से नागरिक बने लोग धारा 10 की श्रेणियों में नहीं आते"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Section 10 addresses specified categories such as naturalised citizens and certain registrants. Check the category before examining the ground. Allegation alone is insufficient.",
+        "hi": "10 में प्राकृतिककरण और कुछ रजिस्ट्रेशन जैसी श्रेणियाँ हैं। पहले व्यक्ति की श्रेणी जाँचें। सिर्फ आरोप काफी नहीं।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 115,
+      "concepts": [],
+      "id": "polity-01-055",
+      "number": 55
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Post-partition Constituent Assembly\n1. Its allocated strength fell from 389 to 299.\n2. All 299 allocated seats were for representatives of provinces.\nWhich statements are correct?",
+        "hi": "विभाजन के बाद संविधान सभा\nतय सदस्य संख्या 389 से 299 हुई।\nसभी 299 सीटें प्रांतों की थीं।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Of 299 seats, 229 were for provinces and 70 for princely States. Allocated seats are different from the 284 members who signed.",
+        "hi": "299 में 229 प्रांतों और 70 रियासतों की सीटें थीं। हस्ताक्षर करने वाले 284 थे। तय सीट और हस्ताक्षर गिनने में फर्क है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 116,
+      "concepts": [],
+      "id": "polity-01-056",
+      "number": 56
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "A village programme promotes cottage industries through individual households and cooperatives. Which Article most directly names this combination?",
+        "hi": "गाँव में परिवारों और सहकारी समितियों से कुटीर उद्योग बढ़ाए जा रहे हैं। यह मेल किस अनुच्छेद में है?"
+      },
+      "options": [
+        {
+          "en": "43",
+          "hi": "43"
+        },
+        {
+          "en": "43A",
+          "hi": "43A"
+        },
+        {
+          "en": "43B",
+          "hi": "43B"
+        },
+        {
+          "en": "48",
+          "hi": "48"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Article 43 specifically mentions rural cottage industries on an individual or cooperative basis. Article 43B deals with how cooperatives are formed and run.",
+        "hi": "43 में गाँव के कुटीर उद्योग व्यक्तिगत या सहकारी आधार पर हैं। 43B सहकारी समितियों के गठन और संचालन पर है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 117,
+      "concepts": [],
+      "id": "polity-01-057",
+      "number": 57
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Which claim is not supported by the Indian Councils Act 1892?",
+        "hi": "भारतीय परिषद अधिनियम 1892 पर कौन सा कथन गलत है?"
+      },
+      "options": [
+        {
+          "en": "Members could discuss the budget",
+          "hi": "सदस्य बजट पर चर्चा कर सकते थे"
+        },
+        {
+          "en": "Members could put questions subject to conditions",
+          "hi": "शर्तों के साथ सवाल पूछ सकते थे"
+        },
+        {
+          "en": "Members gained power to vote the budget into law",
+          "hi": "सदस्यों को बजट पर निर्णायक वोट का अधिकार मिला"
+        },
+        {
+          "en": "Recommendation by certain bodies influenced nominations",
+          "hi": "कुछ निकायों की सिफारिश का नामांकन पर असर था"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The 1892 reform widened discussion and questioning. Discussion did not carry a budget vote. Recommendation was a limited indirect element.",
+        "hi": "1892 में बहस और सवाल बढ़े। बजट पर चर्चा से वोट की शक्ति नहीं मिली। सिफारिश से सीमित अप्रत्यक्ष भूमिका बनी।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 118,
+      "concepts": [],
+      "id": "polity-01-058",
+      "number": 58
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "How many are features of the Indian constitutional system?\n1. A written allocation of legislative subjects\n2. Single citizenship across States\n3. An independent judiciary that can review legislation",
+        "hi": "कितनी बातें भारतीय व्यवस्था की विशेषताएँ हैं?\nविधायी विषयों का लिखित बँटवारा\nसभी राज्यों में एक नागरिकता\nकानून की समीक्षा करने वाली स्वतंत्र न्यायपालिका"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "All coexist. Distribution of power and judicial review support federal limits, while common citizenship promotes national unity. A feature need not be exclusively federal to exist.",
+        "hi": "तीनों साथ हैं। शक्ति बँटवारा और अदालतें संघीय सीमाएँ बचाते हैं। एक नागरिकता एकता बढ़ाती है। सवाल सिर्फ संघीय लक्षणों का नहीं था।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 119,
+      "concepts": [],
+      "id": "polity-01-059",
+      "number": 59
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "Which duty is directly implicated when a custom humiliates women?",
+        "hi": "कोई प्रथा महिलाओं का अपमान करती है। उससे सीधे जुड़ा कर्तव्य कौन सा है?"
+      },
+      "options": [
+        {
+          "en": "51A(c)",
+          "hi": "51A(c)"
+        },
+        {
+          "en": "51A(d)",
+          "hi": "51A(d)"
+        },
+        {
+          "en": "51A(f)",
+          "hi": "51A(f)"
+        },
+        {
+          "en": "51A(e)",
+          "hi": "51A(e)"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Clause (e) joins harmony with renouncing practices derogatory to women’s dignity. Clause (f) protects cultural heritage and cannot be read as approval of every custom.",
+        "hi": "(e) में सद्भाव के साथ महिलाओं की गरिमा के खिलाफ प्रथा छोड़ना है। (f) संस्कृति बचाता है, हर प्रथा को सही नहीं ठहराता।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 120,
+      "concepts": [],
+      "id": "polity-01-060",
+      "number": 60
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A High Court receives a petition to enforce a statutory public duty unrelated to any Fundamental Right.\n1. Article 226 can reach such a matter in an appropriate case.\n2. Article 32 alone does not supply an equivalent remedy for this purely statutory claim.\nWhich statements are correct?",
+        "hi": "हाई कोर्ट में एक कानूनी सार्वजनिक कर्तव्य लागू कराने की याचिका आई। मूल अधिकार का मामला नहीं है।\nउचित मामले में 226 यहाँ काम आ सकता है।\nइस शुद्ध कानूनी दावे के लिए अकेला 32 वैसा उपाय नहीं देता।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 226 includes other purposes besides Fundamental Rights. Article 32 enforces Part III rights. Jurisdiction does not guarantee that a court will grant relief.",
+        "hi": "226 में मूल अधिकार के अलावा दूसरे उद्देश्य भी हैं। 32 भाग III के लिए है। सुनवाई की शक्ति होने से राहत पक्की नहीं होती।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 121,
+      "concepts": [],
+      "id": "polity-01-061",
+      "number": 61
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "Under the 2019 amendment’s proviso to Section 2(1)(b), how many pairs fail the community or country test alone? Assume other conditions are met.\n1. Hindu from Sri Lanka\n2. Muslim from Afghanistan\n3. Parsi from Bangladesh",
+        "hi": "2019 संशोधन के 2(1)(b) के परंतुक में सिर्फ देश या समुदाय की शर्त पर कितने जोड़े असफल हैं? बाकी शर्तें पूरी मानें।\nश्रीलंका से हिंदू\nअफ़ग़ानिस्तान से मुस्लिम\nबांग्लादेश से पारसी"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Sri Lanka is outside the three countries and Muslims outside the six named communities. Bangladesh and Parsis are both included. Passing this filter alone does not grant citizenship.",
+        "hi": "श्रीलंका तीन देशों में और मुस्लिम छह समुदायों में नहीं हैं। बांग्लादेश और पारसी दोनों सूची में हैं। इस एक जाँच से नागरिकता नहीं मिल जाती।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 122,
+      "concepts": [],
+      "id": "polity-01-062",
+      "number": 62
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "Which legal use of the Preamble is most defensible?",
+        "hi": "प्रस्तावना का कौन सा कानूनी इस्तेमाल सही है?"
+      },
+      "options": [
+        {
+          "en": "Levy a new tax using economic justice alone",
+          "hi": "सिर्फ आर्थिक न्याय से नया टैक्स लगाना"
+        },
+        {
+          "en": "Read fraternity alongside dignity when interpreting a right",
+          "hi": "अधिकार का अर्थ समझने में बंधुता और गरिमा साथ पढ़ना"
+        },
+        {
+          "en": "Create a legislative entry by invoking sovereignty",
+          "hi": "संप्रभुता कहकर नया विधायी विषय बनाना"
+        },
+        {
+          "en": "Override a clear eligibility condition by invoking equality of status",
+          "hi": "प्रतिष्ठा की समानता कहकर साफ़ पात्रता शर्त हटा देना"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Interpretive values can illuminate a right. Actual taxing power needs legal authority under Article 265. Legislative fields and explicit conditions cannot be rewritten by the Preamble alone.",
+        "hi": "मूल्य अधिकार का अर्थ समझाते हैं। टैक्स के लिए 265 में कानून चाहिए। प्रस्तावना अकेले विधायी विषय या साफ़ शर्त नहीं बदलती।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 123,
+      "concepts": [],
+      "id": "polity-01-063",
+      "number": 63
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "A. The reforms of 1919 did not make every provincial department answerable through a minister to the provincial legislature.\nR. Police remained reserved while transferred subjects such as education went to ministers.\nChoose the correct assessment.",
+        "hi": "1919 में हर प्रांतीय विभाग मंत्री के ज़रिए विधानमंडल के प्रति जवाबदेह नहीं बना।\nपुलिस आरक्षित रही जबकि शिक्षा जैसे हस्तांतरित विषय मंत्रियों को मिले।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Dyarchy divided provincial administration into reserved and transferred sides. The reserved side explains why ministerial responsibility was incomplete.",
+        "hi": "द्वैध शासन ने प्रांत में दो हिस्से बनाए। आरक्षित हिस्से के कारण मंत्रियों की जवाबदेही पूरे प्रशासन तक नहीं थी।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 124,
+      "concepts": [],
+      "id": "polity-01-064",
+      "number": 64
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "A Union minister decides a matter without Council consideration. The President wants the entire Council to consider it. Which constitutional route is specified?",
+        "hi": "मंत्री ने अकेले फैसला लिया। राष्ट्रपति पूरी मंत्रिपरिषद से विचार चाहते हैं। तय रास्ता कौन सा है?"
+      },
+      "options": [
+        {
+          "en": "President reverses the decision personally",
+          "hi": "राष्ट्रपति खुद फैसला पलटें"
+        },
+        {
+          "en": "Speaker orders a Cabinet vote",
+          "hi": "लोकसभा अध्यक्ष कैबिनेट वोट कराएँ"
+        },
+        {
+          "en": "President requires the PM to place it before the Council",
+          "hi": "राष्ट्रपति प्रधानमंत्री से मामला परिषद के सामने रखवाएँ"
+        },
+        {
+          "en": "Rajya Sabha must pass a motion",
+          "hi": "राज्यसभा प्रस्ताव पास करे"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 78(c) makes the PM the channel for collective consideration on the President’s request. It does not authorise a personal presidential veto over that decision.",
+        "hi": "78(c) में राष्ट्रपति की माँग पर प्रधानमंत्री मामला पूरी परिषद को भेजते हैं। इससे राष्ट्रपति को अकेले फैसला रोकने का वीटो नहीं मिलता।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 125,
+      "concepts": [],
+      "id": "polity-01-065",
+      "number": 65
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Which assignment is incorrect?",
+        "hi": "किसे गलत ज़िम्मेदारी से जोड़ा है?"
+      },
+      "options": [
+        {
+          "en": "Rules of Procedure Committee — Jawaharlal Nehru",
+          "hi": "प्रक्रिया नियम समिति — जवाहरलाल नेहरू"
+        },
+        {
+          "en": "Steering Committee — Rajendra Prasad",
+          "hi": "संचालन समिति — राजेंद्र प्रसाद"
+        },
+        {
+          "en": "Fundamental Rights Sub-Committee — J. B. Kripalani",
+          "hi": "मूल अधिकार उपसमिति — जे बी कृपलानी"
+        },
+        {
+          "en": "Minorities Sub-Committee — H. C. Mookherjee",
+          "hi": "अल्पसंख्यक उपसमिति — एच सी मुखर्जी"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Rajendra Prasad chaired both Rules of Procedure and Steering. Kripalani and Mookherjee headed separate subcommittees under the Advisory Committee.",
+        "hi": "प्रक्रिया नियम और संचालन दोनों राजेंद्र प्रसाद के पास थीं। कृपलानी और मुखर्जी सलाहकार समिति की अलग उपसमितियों के अध्यक्ष थे।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 126,
+      "concepts": [],
+      "id": "polity-01-066",
+      "number": 66
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "Article 3 and Union Territories\n1. The reference requirement in the proviso treats a UT legislature as a State legislature merely because it exists.\n2. For the powers in clauses (a)–(e), State includes a UT.\nWhich statements are incorrect?",
+        "hi": "अनुच्छेद 3 और केंद्रशासित प्रदेश\nUT में विधानसभा होने से ही परंतुक में राज्य वाली राय लेना ज़रूरी हो जाता है।\nखंड (a)–(e) की शक्ति के लिए राज्य में UT शामिल है।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Explanation I includes UTs for the powers but excludes them from State in the proviso. This question concerns Article 3 itself.",
+        "hi": "स्पष्टीकरण I शक्ति के लिए UT को जोड़ता है और परंतुक में अलग करता है। यहाँ सिर्फ अनुच्छेद 3 की बात है।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 127,
+      "concepts": [],
+      "id": "polity-01-067",
+      "number": 67
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "A law claims Article 31C protection merely because it promotes Article 47.\n1. This object alone is insufficient for Article 31C.\n2. Minerva Mills upheld extending Article 31C to every directive principle.\nWhich statements are correct?",
+        "hi": "कानून सिर्फ 47 लागू करने के आधार पर 31C की सुरक्षा माँगता है।\nयह उद्देश्य अकेला 31C के लिए काफी नहीं है।\nमिनर्वा मिल्स ने 31C को हर नीति निर्देशक तत्व तक फैलाना सही माना।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Minerva Mills invalidated the broad expansion. The surviving protection concerns laws genuinely giving effect to 39(b) or (c), subject to the other constitutional conditions.",
+        "hi": "मिनर्वा मिल्स ने बड़ा विस्तार रद्द किया। बची सुरक्षा 39(b) या (c) को सच में लागू करने वाले कानूनों पर बाकी शर्तों के साथ है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 128,
+      "concepts": [],
+      "id": "polity-01-068",
+      "number": 68
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A person is prosecuted and punished by a competent criminal court. The State seeks a second prosecution and punishment for the same offence. What is the direct constitutional bar?",
+        "hi": "सक्षम फौजदारी अदालत में व्यक्ति पर मुकदमा चला और सज़ा मिली। उसी अपराध पर फिर मुकदमा और सज़ा देने की कोशिश है। सीधी संवैधानिक रोक कहाँ है?"
+      },
+      "options": [
+        {
+          "en": "20(1)",
+          "hi": "20(1)"
+        },
+        {
+          "en": "20(3)",
+          "hi": "20(3)"
+        },
+        {
+          "en": "22(1)",
+          "hi": "22(1)"
+        },
+        {
+          "en": "20(2)",
+          "hi": "20(2)"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 20(2) protects against double jeopardy. Look for earlier prosecution and punishment for the same offence. A departmental inquiry alone is different.",
+        "hi": "20(2) में उसी अपराध पर पहले मुकदमा और सज़ा दोनों देखें। अकेली विभागीय जाँच अलग बात है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 129,
+      "concepts": [],
+      "id": "polity-01-069",
+      "number": 69
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "Which institution links national recruitment with service under both Union and State governments?",
+        "hi": "कौन सी व्यवस्था राष्ट्रीय भर्ती को संघ और राज्यों दोनों में सेवा से जोड़ती है?"
+      },
+      "options": [
+        {
+          "en": "All India Services",
+          "hi": "अखिल भारतीय सेवाएँ"
+        },
+        {
+          "en": "State civil services alone",
+          "hi": "सिर्फ राज्य सिविल सेवाएँ"
+        },
+        {
+          "en": "Lok Sabha Secretariat",
+          "hi": "लोकसभा सचिवालय"
+        },
+        {
+          "en": "Finance Commission",
+          "hi": "वित्त आयोग"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Article 312 provides for services common to the Union and States. Rajya Sabha initiates the creation route with a special resolution in the national interest.",
+        "hi": "312 संघ और राज्यों की साझा सेवाओं की व्यवस्था देता है। नई सेवा बनाने के रास्ते में राज्यसभा राष्ट्रीय हित का विशेष प्रस्ताव लाती है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 130,
+      "concepts": [],
+      "id": "polity-01-070",
+      "number": 70
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "Article 51A(d)\n1. It refers to rendering national service when called upon.\n2. Its wording itself sets two years of compulsory military training for every citizen.\nWhich statements are correct?",
+        "hi": "अनुच्छेद 51A(d)\nइसमें बुलाए जाने पर राष्ट्रीय सेवा करना है।\nइसके शब्द हर नागरिक के लिए दो साल की सैन्य ट्रेनिंग तय करते हैं।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Defending the country and serving when called are stated duties. The clause specifies neither a two-year term nor a universal training programme.",
+        "hi": "देश की रक्षा और बुलाने पर सेवा लिखी है। दो साल या सभी की ट्रेनिंग का नियम इसमें नहीं है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 131,
+      "concepts": [],
+      "id": "polity-01-071",
+      "number": 71
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "How many are absent from the Preamble?\n1. Federal\n2. Judicial review\n3. Universal adult suffrage",
+        "hi": "कितने शब्द प्रस्तावना में नहीं हैं?\nसंघीय\nन्यायिक समीक्षा\nसार्वभौम वयस्क मताधिकार"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "All three phrases are absent even though the Constitution provides for these ideas elsewhere. Test the wording rather than the whole constitutional scheme.",
+        "hi": "तीनों शब्द प्रस्तावना में नहीं हैं। संविधान में इनके विचार अलग जगह मिलते हैं। यहाँ सिर्फ प्रस्तावना का पाठ जाँचना था।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 132,
+      "concepts": [],
+      "id": "polity-01-072",
+      "number": 72
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Which development separated the legislative and executive functions of the Governor-General’s Council by adding legislative members in the Company era?",
+        "hi": "कंपनी काल में अतिरिक्त विधायी सदस्यों से गवर्नर जनरल परिषद के कानून बनाने और कार्यपालिका के काम किसने अलग किए?"
+      },
+      "options": [
+        {
+          "en": "Charter Act 1793",
+          "hi": "चार्टर एक्ट 1793"
+        },
+        {
+          "en": "Charter Act 1833",
+          "hi": "चार्टर एक्ट 1833"
+        },
+        {
+          "en": "Charter Act 1853",
+          "hi": "चार्टर एक्ट 1853"
+        },
+        {
+          "en": "Indian Councils Act 1892",
+          "hi": "भारतीय परिषद अधिनियम 1892"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The 1853 Act expanded the Council for legislative business. The 1833 Act had concentrated lawmaking and introduced the law member. The 1892 Act came under Crown rule.",
+        "hi": "1853 में कानून के काम के लिए परिषद बढ़ी। 1833 में शक्ति केंद्रित हुई और कानून सदस्य आया। 1892 क्राउन काल का है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 133,
+      "concepts": [],
+      "id": "polity-01-073",
+      "number": 73
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "How many are expressly in Article 51 on international peace?\n1. Mandatory military alliances\n2. Respect for international law and treaty obligations\n3. Encourage arbitration of international disputes",
+        "hi": "अंतरराष्ट्रीय शांति वाले 51 में कितनी बातें साफ़ लिखी हैं?\nअनिवार्य सैन्य गठबंधन\nअंतरराष्ट्रीय कानून और संधि दायित्वों का सम्मान\nअंतरराष्ट्रीय विवादों में मध्यस्थ निर्णय को बढ़ावा"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Clauses (c) and (d) cover law, treaties and arbitration. A policy of promoting peace does not prescribe compulsory military alliances.",
+        "hi": "(c) और (d) में कानून, संधि और पंचनिर्णय हैं। शांति बढ़ाने का निर्देश सैन्य गठबंधन की मजबूरी नहीं बनाता।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 134,
+      "concepts": [],
+      "id": "polity-01-074",
+      "number": 74
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "A. Article 26 protects a religious denomination’s right to manage its own affairs in matters of religion, subject to stated limits.\nR. Article 28(3) protects against compelled participation in religious instruction in State-recognised institutions without the required consent.\nChoose the correct assessment.",
+        "hi": "26 बताई सीमाओं में धार्मिक संप्रदाय को अपने धार्मिक मामले सँभालने का अधिकार देता है।\n28(3) राज्य से मान्यता प्राप्त संस्थानों में ज़रूरी सहमति बिना धार्मिक शिक्षा में जबरन भाग लेने से बचाता है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Both are true. Article 26(b) protects denominational autonomy. Article 28(3) concerns consent in educational institutions. The second safeguard does not explain the first.",
+        "hi": "दोनों सही। 26(b) संप्रदाय का प्रबंधन और 28(3) संस्था में सहमति है। दूसरी सुरक्षा पहली का कारण नहीं है।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 135,
+      "concepts": [],
+      "id": "polity-01-075",
+      "number": 75
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Which pair correctly matches the mover of the Objectives Resolution and the date it was moved?",
+        "hi": "उद्देश्य प्रस्ताव पेश करने वाले और पेश करने की तारीख की सही जोड़ी चुनें।"
+      },
+      "options": [
+        {
+          "en": "Nehru · 22 January 1947",
+          "hi": "नेहरू · 22 जनवरी 1947"
+        },
+        {
+          "en": "Nehru · 13 December 1946",
+          "hi": "नेहरू · 13 दिसंबर 1946"
+        },
+        {
+          "en": "Prasad · 11 December 1946",
+          "hi": "प्रसाद · 11 दिसंबर 1946"
+        },
+        {
+          "en": "Ambedkar · 29 August 1947",
+          "hi": "आंबेडकर · 29 अगस्त 1947"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Nehru moved it in December. Adoption followed on 22 January. The words moved and adopted identify different events.",
+        "hi": "नेहरू ने दिसंबर में पेश किया। 22 जनवरी को स्वीकार हुआ। पेश करना और स्वीकार होना अलग घटनाएँ हैं।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 136,
+      "concepts": [],
+      "id": "polity-01-076",
+      "number": 76
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "Article 8 and people of Indian origin abroad\n1. An eligible person becomes a citizen under Article 8 without registration.\n2. The application had to precede commencement in every case.\nWhich statements are incorrect?",
+        "hi": "अनुच्छेद 8 और विदेश में भारतीय मूल के लोग\nपात्र व्यक्ति को 8 में बिना रजिस्ट्रेशन नागरिकता मिलती है।\nहर हाल में आवेदन संविधान लागू होने से पहले ही देना था।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 8 requires registration by India’s diplomatic or consular representative on application. The application may be before or after commencement.",
+        "hi": "8 में आवेदन पर भारतीय राजनयिक या कौंसुल अधिकारी से रजिस्ट्रेशन चाहिए। आवेदन लागू होने से पहले या बाद में हो सकता है।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 137,
+      "concepts": [],
+      "id": "polity-01-077",
+      "number": 77
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "A ministry proposes 85 ministers including the Prime Minister when Lok Sabha has 543 members. Which rule applies?",
+        "hi": "543 सदस्य वाली लोकसभा में प्रधानमंत्री समेत 85 मंत्री बनाने का प्रस्ताव है। कौन सा नियम लागू है?"
+      },
+      "options": [
+        {
+          "en": "Valid because the PM is excluded",
+          "hi": "सही क्योंकि प्रधानमंत्री बाहर हैं"
+        },
+        {
+          "en": "Valid up to 20% of Lok Sabha",
+          "hi": "लोकसभा के 20% तक सही"
+        },
+        {
+          "en": "Use membership of both Houses together",
+          "hi": "दोनों सदनों की सदस्य संख्या जोड़ें"
+        },
+        {
+          "en": "It exceeds the 15% Lok Sabha ceiling",
+          "hi": "यह लोकसभा की 15% सीमा से अधिक है"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 75(1A) includes the PM. Fifteen percent of 543 is 81.45, so 82 or more exceeds the cap. The denominator is Lok Sabha alone.",
+        "hi": "75(1A) में प्रधानमंत्री शामिल हैं। 543 का 15% 81.45 है, इसलिए अधिकतम 81। सिर्फ लोकसभा गिनें।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 138,
+      "concepts": [],
+      "id": "polity-01-078",
+      "number": 78
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "Which event occurred first?",
+        "hi": "सबसे पहले क्या हुआ?"
+      },
+      "options": [
+        {
+          "en": "Creation of Andhra State from Madras State",
+          "hi": "मद्रास राज्य से आंध्र राज्य बना"
+        },
+        {
+          "en": "Formation of Maharashtra and Gujarat",
+          "hi": "महाराष्ट्र और गुजरात बने"
+        },
+        {
+          "en": "Formation of Haryana",
+          "hi": "हरियाणा बना"
+        },
+        {
+          "en": "Statehood for Goa",
+          "hi": "गोवा राज्य बना"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Andhra State came in 1953, Maharashtra and Gujarat in 1960, Haryana in 1966 and Goa in 1987. Andhra Pradesh followed Andhra State in 1956.",
+        "hi": "आंध्र राज्य 1953, महाराष्ट्र-गुजरात 1960, हरियाणा 1966 और गोवा 1987। आंध्र प्रदेश 1956 में बना।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 139,
+      "concepts": [],
+      "id": "polity-01-079",
+      "number": 79
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "The constitutional right to property after the 44th Amendment\n1. It is now merely an ordinary statutory entitlement with no constitutional protection.\n2. Article 300A requires authority of law for deprivation of property.\nWhich statements are correct?",
+        "hi": "44वें संशोधन के बाद संपत्ति का संवैधानिक अधिकार\nअब केवल सामान्य कानून का अधिकार है, कोई संवैधानिक सुरक्षा नहीं।\n300A में संपत्ति लेने के लिए कानून का आधार चाहिए।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Property moved outside Part III but retains constitutional protection in Part XII. A bare executive order without legal authority is insufficient.",
+        "hi": "संपत्ति भाग III से बाहर गई पर भाग XII में सुरक्षा बची। कानूनी आधार के बिना सिर्फ सरकारी आदेश काफी नहीं।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 140,
+      "concepts": [],
+      "id": "polity-01-080",
+      "number": 80
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "How many are listed grounds for restricting speech under Article 19(2)?\n1. Friendly relations with foreign States\n2. General public interest as a free-standing ground\n3. Contempt of court",
+        "hi": "19(2) में बोलने की आज़ादी पर रोक के कितने आधार बताए हैं?\nविदेशी राज्यों से मैत्रीपूर्ण संबंध\nअपने आप में सामान्य जनहित\nअदालत की अवमानना"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Friendly relations and contempt are named. The general public interest wording appears for some other freedoms. Speech restrictions need a listed ground and reasonableness.",
+        "hi": "मैत्री और अवमानना लिखे हैं। सामान्य जनहित कुछ दूसरी आज़ादियों में है। बोलने पर रोक के लिए सूची का आधार और उचित सीमा चाहिए।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 141,
+      "concepts": [],
+      "id": "polity-01-081",
+      "number": 81
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "Article 48 and 48A\n1. Article 48 addresses agriculture and animal husbandry on modern and scientific lines.\n2. Article 48A imposes a duty on each citizen as its direct addressee.\nWhich statements are incorrect?",
+        "hi": "अनुच्छेद 48 और 48A\n48 आधुनिक वैज्ञानिक खेती और पशुपालन की बात करता है।\n48A सीधे हर नागरिक को कर्तव्य देता है।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Article 48A directs the State to protect the environment, forests and wildlife. Article 51A(g) addresses citizens. The same objective can have different addressees.",
+        "hi": "48A में राज्य पर्यावरण, वन और वन्यजीव बचाता है। 51A(g) नागरिकों के लिए है। लक्ष्य एक, ज़िम्मेदारी अलग।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 142,
+      "concepts": [],
+      "id": "polity-01-082",
+      "number": 82
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "An eligible person migrated from Pakistan to India on 20 July 1948. Which route does Article 6 specify, assuming the ancestry condition is met?",
+        "hi": "पात्र व्यक्ति 20 जुलाई 1948 को पाकिस्तान से भारत आया। वंश की शर्त पूरी है। 6 में कौन सा रास्ता है?"
+      },
+      "options": [
+        {
+          "en": "Residence since migration alone",
+          "hi": "आने से निवास ही काफी"
+        },
+        {
+          "en": "Registration on application before commencement with six months’ residence immediately before application",
+          "hi": "लागू होने से पहले आवेदन पर रजिस्ट्रेशन और आवेदन से ठीक पहले छह महीने निवास"
+        },
+        {
+          "en": "Application to an overseas consulate under Article 8",
+          "hi": "8 में विदेशी कौंसुलेट को आवेदन"
+        },
+        {
+          "en": "Five years’ residence after commencement",
+          "hi": "लागू होने के बाद पाँच साल निवास"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Article 6(b) divides cases at 19 July 1948. Migration on or after that date uses the registration route. Count six months back from application.",
+        "hi": "6(b) में सीमा 19 जुलाई 1948 है। उस दिन या बाद में आने पर रजिस्ट्रेशन वाला रास्ता है। छह महीने आवेदन से पीछे गिनें।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 143,
+      "concepts": [],
+      "id": "polity-01-083",
+      "number": 83
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "A. The President cannot dissolve Rajya Sabha to seek a fresh mandate for all its seats.\nR. Article 83 provides for a continuing House with roughly one-third retiring every second year.\nChoose the correct assessment.",
+        "hi": "राष्ट्रपति सभी सीटों का नया जनादेश लेने के लिए राज्यसभा भंग नहीं कर सकते।\n83 में सदन चलता रहता है और करीब एक तिहाई सदस्य हर दूसरे साल रिटायर होते हैं।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The Council of States is constitutionally exempt from dissolution. Partial retirement maintains continuity. The dissolution power under Article 85 concerns Lok Sabha.",
+        "hi": "राज्यसभा भंग नहीं होती। कुछ सदस्यों की नियमित विदाई से निरंतरता रहती है। 85 में भंग करने की शक्ति लोकसभा के लिए है।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 144,
+      "concepts": [],
+      "id": "polity-01-084",
+      "number": 84
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Which law ended British paramountcy over Indian princely States?",
+        "hi": "किस कानून से भारतीय रियासतों पर ब्रिटिश सर्वोच्चता खत्म हुई?"
+      },
+      "options": [
+        {
+          "en": "Government of India Act 1858",
+          "hi": "भारत शासन अधिनियम 1858"
+        },
+        {
+          "en": "Indian Councils Act 1909",
+          "hi": "भारतीय परिषद अधिनियम 1909"
+        },
+        {
+          "en": "Government of India Act 1935",
+          "hi": "भारत शासन अधिनियम 1935"
+        },
+        {
+          "en": "Indian Independence Act 1947",
+          "hi": "भारतीय स्वतंत्रता अधिनियम 1947"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Section 7 ended Crown suzerainty. The lapse itself did not automatically merge every princely State into India. Accession was a separate step.",
+        "hi": "धारा 7 से क्राउन की सर्वोच्चता खत्म हुई। इससे हर रियासत अपने आप भारत में नहीं मिली। विलय की दिशा में अधिमिलन अलग कदम था।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 145,
+      "concepts": [],
+      "id": "polity-01-085",
+      "number": 85
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "Sovereignty and international cooperation\n1. Entering a treaty does not necessarily end India’s sovereignty.\n2. Membership of the Commonwealth by itself makes the British monarch India’s constitutional head.\nWhich statements are correct?",
+        "hi": "संप्रभुता और अंतरराष्ट्रीय सहयोग\nसंधि करने से भारत की संप्रभुता खत्म हो जाए, यह ज़रूरी नहीं है।\nराष्ट्रमंडल की सदस्यता से ब्रिटिश राजा भारत का संवैधानिक प्रमुख हो जाता है।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "A sovereign republic may accept international obligations by choice. Commonwealth participation does not replace the Indian President with a hereditary monarch.",
+        "hi": "संप्रभु गणराज्य अपनी इच्छा से अंतरराष्ट्रीय ज़िम्मेदारी ले सकता है। राष्ट्रमंडल से भारतीय राष्ट्रपति की जगह राजा नहीं आता।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 146,
+      "concepts": [],
+      "id": "polity-01-086",
+      "number": 86
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "Which duty is not expressed in Article 51A(h)?",
+        "hi": "51A(h) में कौन सा कर्तव्य नहीं लिखा है?"
+      },
+      "options": [
+        {
+          "en": "Preserve the heritage of composite culture",
+          "hi": "मिली-जुली संस्कृति की विरासत बचाना"
+        },
+        {
+          "en": "Develop humanism",
+          "hi": "मानववाद बढ़ाना"
+        },
+        {
+          "en": "Develop the spirit of inquiry and reform",
+          "hi": "सवाल और सुधार की भावना बढ़ाना"
+        },
+        {
+          "en": "Develop scientific temper",
+          "hi": "वैज्ञानिक सोच बढ़ाना"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "Heritage belongs to clause (f). Clause (h) joins scientific temper, humanism, inquiry and reform. All four options are duties somewhere in Article 51A.",
+        "hi": "विरासत (f) में है। (h) में वैज्ञानिक सोच, मानववाद, जाँच और सुधार हैं। सब कर्तव्य हैं पर खंड अलग हैं।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 147,
+      "concepts": [],
+      "id": "polity-01-087",
+      "number": 87
+    },
+    {
+      "topic": "Making of the Constitution",
+      "chapter": "Making of the Constitution",
+      "question": {
+        "en": "Which document provided the immediate framework for constituting the Assembly that first met in December 1946?",
+        "hi": "दिसंबर 1946 में पहली बार बैठी संविधान सभा बनाने की तत्काल योजना किस दस्तावेज़ में थी?"
+      },
+      "options": [
+        {
+          "en": "Cripps proposals",
+          "hi": "क्रिप्स प्रस्ताव"
+        },
+        {
+          "en": "Indian Independence Act",
+          "hi": "भारतीय स्वतंत्रता अधिनियम"
+        },
+        {
+          "en": "Cabinet Mission Plan",
+          "hi": "कैबिनेट मिशन योजना"
+        },
+        {
+          "en": "Mountbatten Plan",
+          "hi": "माउंटबेटन योजना"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The May 1946 plan supplied the machinery. Cripps came earlier. Both the Mountbatten Plan and Independence Act came in 1947 after the first meeting.",
+        "hi": "मई 1946 की योजना ने तरीका दिया। क्रिप्स पहले थे। माउंटबेटन योजना और स्वतंत्रता अधिनियम पहली बैठक के बाद 1947 में आए।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 148,
+      "concepts": [],
+      "id": "polity-01-088",
+      "number": 88
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "How many Schedule pairings are incorrect?\n1. Fifth — tribal areas in the four States specifically covered by the Sixth\n2. Sixth — tribal areas in Assam, Meghalaya, Tripura and Mizoram\n3. Eleventh — municipal functions",
+        "hi": "अनुसूची की कितनी जोड़ियाँ गलत हैं?\nपाँचवीं — छठी में बताए चार राज्यों के जनजातीय इलाके\nछठी — असम, मेघालय, त्रिपुरा और मिज़ोरम के जनजातीय क्षेत्र\nग्यारहवीं — नगरपालिका के काम"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 244 distinguishes Fifth and Sixth Schedule regimes. The Eleventh concerns panchayats and the Twelfth municipalities. Count pairs 1 and 3 as mismatches.",
+        "hi": "244 में पाँचवीं और छठी अलग हैं। ग्यारहवीं पंचायत और बारहवीं नगरपालिका की है। 1 और 3 गलत हैं।"
+      },
+      "format": "Count",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 149,
+      "concepts": [],
+      "id": "polity-01-089",
+      "number": 89
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "Police detain an adult without lawful authority. The family wants a court to demand production of the detainee and examine legality. Which writ fits most directly?",
+        "hi": "पुलिस ने वयस्क को बिना कानूनी अधिकार रोका। परिवार अदालत में व्यक्ति को पेश कराकर हिरासत की वैधता जाँचना चाहता है। कौन सी रिट सही है?"
+      },
+      "options": [
+        {
+          "en": "Quo warranto",
+          "hi": "अधिकार पृच्छा"
+        },
+        {
+          "en": "Habeas corpus",
+          "hi": "बंदी प्रत्यक्षीकरण"
+        },
+        {
+          "en": "Prohibition",
+          "hi": "प्रतिषेध"
+        },
+        {
+          "en": "Certiorari",
+          "hi": "उत्प्रेषण"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Habeas corpus tests detention. Quo warranto tests title to office. Prohibition restrains proceedings and certiorari can quash an impugned decision.",
+        "hi": "बंदी प्रत्यक्षीकरण हिरासत जाँचता है। अधिकार पृच्छा पद का आधार पूछती है। प्रतिषेध कार्यवाही रोकता और उत्प्रेषण फैसला रद्द कर सकता है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 150,
+      "concepts": [],
+      "id": "polity-01-090",
+      "number": 90
+    },
+    {
+      "topic": "DPSP",
+      "chapter": "DPSP",
+      "question": {
+        "en": "A public health initiative seeks to prohibit consumption of intoxicating drinks injurious to health except for medicinal purposes. Which provision most directly supports it?",
+        "hi": "हानिकारक नशीले पेय का सेवन दवा के उपयोग को छोड़कर रोकना है। सबसे सीधा निर्देश कौन सा है?"
+      },
+      "options": [
+        {
+          "en": "45",
+          "hi": "45"
+        },
+        {
+          "en": "48A",
+          "hi": "48A"
+        },
+        {
+          "en": "47",
+          "hi": "47"
+        },
+        {
+          "en": "39A",
+          "hi": "39A"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 47 mentions nutrition, living standards and public health including this medicinal exception. Article 48A concerns the environment, 45 young children and 39A legal aid.",
+        "hi": "47 में पोषण, जीवन स्तर और जन स्वास्थ्य के साथ दवा वाला अपवाद है। 48A पर्यावरण, 45 छोटे बच्चे और 39A कानूनी मदद है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 151,
+      "concepts": [],
+      "id": "polity-01-091",
+      "number": 91
+    },
+    {
+      "topic": "Union & territory",
+      "chapter": "Union & territory",
+      "question": {
+        "en": "Article 239AA as inserted by the 69th Amendment\n1. It designates Delhi as the National Capital Territory.\n2. Land, police and public order are excluded from the Assembly’s ordinary State List competence.\nWhich statements are correct?",
+        "hi": "69वें संशोधन से जोड़ा गया 239AA\nयह दिल्ली को राष्ट्रीय राजधानी क्षेत्र कहता है।\nभूमि, पुलिस और सार्वजनिक व्यवस्था विधानसभा की सामान्य राज्य सूची शक्ति से बाहर हैं।\nकौन से कथन सही हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "Article 239AA creates a special UT arrangement. Article 239AA(3)(a) excludes State List entries 1, 2 and 18 and linked subjects to the specified extent.",
+        "hi": "239AA में विशेष UT व्यवस्था है। 239AA(3)(a) राज्य सूची की 1, 2 और 18 तथा उनसे जुड़े विषय तय हद तक बाहर रखता है।"
+      },
+      "format": "Two statements",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 152,
+      "concepts": [],
+      "id": "polity-01-092",
+      "number": 92
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "Which ground is not expressly included in Article 16(2) for public employment?",
+        "hi": "सरकारी नौकरी के लिए 16(2) में किस आधार का साफ़ ज़िक्र नहीं है?"
+      },
+      "options": [
+        {
+          "en": "Descent",
+          "hi": "वंश"
+        },
+        {
+          "en": "Residence",
+          "hi": "निवास"
+        },
+        {
+          "en": "Place of birth",
+          "hi": "जन्मस्थान"
+        },
+        {
+          "en": "Language",
+          "hi": "भाषा"
+        }
+      ],
+      "answer": 3,
+      "explanation": {
+        "en": "Article 16(2) names descent, residence and place of birth. Language appears in Article 29(2). Its omission here does not validate every language requirement.",
+        "hi": "16(2) में वंश, निवास और जन्मस्थान हैं। भाषा 29(2) में आती है। यहाँ न लिखे होने से भाषा की हर शर्त सही नहीं हो जाती।"
+      },
+      "format": "Single choice",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 153,
+      "concepts": [],
+      "id": "polity-01-093",
+      "number": 93
+    },
+    {
+      "topic": "System of government",
+      "chapter": "System of government",
+      "question": {
+        "en": "The President and ordinary parliamentary Bills\n1. The President may return a non-Money Bill for reconsideration under Article 111.\n2. If both Houses pass it again unchanged and present it again, the President may still withhold assent under that proviso.\nWhich statements are incorrect?",
+        "hi": "राष्ट्रपति और सामान्य संसदीय विधेयक\n111 में राष्ट्रपति गैर-धन विधेयक दोबारा विचार के लिए लौटा सकते हैं।\nदोनों सदन बिना बदलाव फिर पारित करके भेजें तो भी उसी परंतुक में राष्ट्रपति मंज़ूरी रोक सकते हैं।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "After repassage with or without amendments the President shall not withhold assent. A Money Bill is outside this return procedure.",
+        "hi": "बदलाव हो या न हो, दोबारा पारित करके भेजने पर मंज़ूरी नहीं रोक सकते। धन विधेयक इस वापसी प्रक्रिया से बाहर है।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 154,
+      "concepts": [],
+      "id": "polity-01-094",
+      "number": 94
+    },
+    {
+      "topic": "Citizenship",
+      "chapter": "Citizenship",
+      "question": {
+        "en": "A foreign national who has never lived in India marries an Indian citizen abroad. What follows under the ordinary spousal route in Section 5(1)(c)?",
+        "hi": "भारत में कभी न रहने वाला विदेशी विदेश में भारतीय से शादी करता है। 5(1)(c) के सामान्य रास्ते में क्या होगा?"
+      },
+      "options": [
+        {
+          "en": "Marriage alone falls short of the residence and registration requirements",
+          "hi": "सिर्फ शादी से निवास और रजिस्ट्रेशन की शर्त पूरी नहीं होती"
+        },
+        {
+          "en": "Citizenship starts on the wedding date",
+          "hi": "शादी की तारीख से नागरिकता मिलती है"
+        },
+        {
+          "en": "Marriage counts as seven years of residence",
+          "hi": "शादी को सात साल का निवास गिनते हैं"
+        },
+        {
+          "en": "The spouse becomes a citizen by descent",
+          "hi": "जीवनसाथी को वंश से नागरिकता मिलती है"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The usual route requires seven years of ordinary residence as defined in the Act and an application for registration. Marriage is one eligibility link, not an automatic grant.",
+        "hi": "सामान्य रास्ते में कानून के हिसाब से सात साल सामान्य निवास और रजिस्ट्रेशन का आवेदन चाहिए। शादी पात्रता का एक आधार है, अपने आप नागरिकता नहीं।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 155,
+      "concepts": [],
+      "id": "polity-01-095",
+      "number": 95
+    },
+    {
+      "topic": "Fundamental Duties",
+      "chapter": "Fundamental Duties",
+      "question": {
+        "en": "A. Article 51A(j) asks citizens to strive towards excellence in individual and collective activity.\nR. Article 51A(b) asks citizens to cherish the noble ideals inspiring the national struggle for freedom.\nChoose the correct assessment.",
+        "hi": "51A(j) व्यक्तिगत और सामूहिक काम में उत्कृष्टता के लिए कोशिश कहता है।\n51A(b) स्वतंत्रता संघर्ष के ऊँचे आदर्श संजोने को कहता है।\nसही आकलन चुनें।"
+      },
+      "options": [
+        {
+          "en": "Both true, R explains A",
+          "hi": "दोनों सही और R से A का कारण समझ आता है"
+        },
+        {
+          "en": "Both true, R does not explain A",
+          "hi": "दोनों सही पर R से A का कारण नहीं मिलता"
+        },
+        {
+          "en": "A true, R false",
+          "hi": "A सही, R गलत"
+        },
+        {
+          "en": "A false, R true",
+          "hi": "A गलत, R सही"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Both clauses are accurate but independent. The stated end of (j) is rising national achievement. Clause (b) preserves freedom struggle ideals.",
+        "hi": "दोनों सही पर अलग हैं। (j) का लक्ष्य देश की उपलब्धियाँ बढ़ना है। (b) आज़ादी के संघर्ष के आदर्श बचाता है।"
+      },
+      "format": "Assertion–reason",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 156,
+      "concepts": [],
+      "id": "polity-01-096",
+      "number": 96
+    },
+    {
+      "topic": "Historical background",
+      "chapter": "Historical background",
+      "question": {
+        "en": "Which Act first gave the central Indian legislature a two-chamber structure under British rule?",
+        "hi": "ब्रिटिश शासन में केंद्रीय भारतीय विधायिका को पहली बार दो सदनों का ढाँचा किस कानून ने दिया?"
+      },
+      "options": [
+        {
+          "en": "Indian Councils Act 1892",
+          "hi": "भारतीय परिषद अधिनियम 1892"
+        },
+        {
+          "en": "Indian Councils Act 1909",
+          "hi": "भारतीय परिषद अधिनियम 1909"
+        },
+        {
+          "en": "Government of India Act 1919",
+          "hi": "भारत शासन अधिनियम 1919"
+        },
+        {
+          "en": "Government of India Act 1935",
+          "hi": "भारत शासन अधिनियम 1935"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The 1919 scheme introduced the Council of State and Legislative Assembly at the centre. The 1935 scheme is relevant to bicameralism in selected provinces.",
+        "hi": "1919 में केंद्र पर काउंसिल ऑफ स्टेट और विधानसभा आए। 1935 में कुछ प्रांतों के दो सदनों की बात है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 157,
+      "concepts": [],
+      "id": "polity-01-097",
+      "number": 97
+    },
+    {
+      "topic": "Preamble",
+      "chapter": "Preamble",
+      "question": {
+        "en": "The Preamble’s wording\n1. It expressly uses the phrase “unity of the individual”.\n2. It connects fraternity to both individual dignity and national unity and integrity.\nWhich statements are incorrect?",
+        "hi": "प्रस्तावना के शब्द\nइसमें “व्यक्ति की एकता” साफ़ लिखा है।\nयह बंधुता को व्यक्ति की गरिमा और राष्ट्र की एकता व अखंडता से जोड़ती है।\nकौन से कथन गलत हैं?"
+      },
+      "options": [
+        {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        {
+          "en": "Neither 1 nor 2",
+          "hi": "न 1 न 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "en": "The Preamble assigns dignity to the individual and unity and integrity to the Nation. Reversing the nouns changes the meaning.",
+        "hi": "व्यक्ति की गरिमा और राष्ट्र की एकता व अखंडता है। संज्ञाएँ बदलने से बात बदलती है।"
+      },
+      "format": "Two statements",
+      "negative": true,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 158,
+      "concepts": [],
+      "id": "polity-01-098",
+      "number": 98
+    },
+    {
+      "topic": "Salient features",
+      "chapter": "Salient features",
+      "question": {
+        "en": "How many generally require a special majority of Parliament under Article 368 rather than an ordinary parliamentary law?\n1. Change the text of Article 19\n2. Add a new directive to Part IV\n3. Create a State Legislative Council following the Article 169 process",
+        "hi": "कितने बदलावों में सामान्य संसदीय कानून की जगह 368 का विशेष बहुमत चाहिए?\n19 का पाठ बदलना\nभाग IV में नया नीति निर्देश जोड़ना\n169 की प्रक्रिया से राज्य विधान परिषद बनाना"
+      },
+      "options": [
+        {
+          "en": "None",
+          "hi": "एक भी नहीं"
+        },
+        {
+          "en": "Only one",
+          "hi": "केवल एक"
+        },
+        {
+          "en": "Only two",
+          "hi": "केवल दो"
+        },
+        {
+          "en": "All three",
+          "hi": "तीनों"
+        }
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The first two amend constitutional text via Article 368. Under 169 the Assembly passes a special resolution and Parliament acts by ordinary law. Identify which body needs the special majority.",
+        "hi": "पहले दो 368 के बदलाव हैं। 169 में विधानसभा विशेष प्रस्ताव पास करती है और संसद सामान्य कानून। विशेष बहुमत किसका है यह देखें।"
+      },
+      "format": "Count",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 159,
+      "concepts": [],
+      "id": "polity-01-099",
+      "number": 99
+    },
+    {
+      "topic": "Fundamental Rights",
+      "chapter": "Fundamental Rights",
+      "question": {
+        "en": "During a national emergency, an Article 359 order seeks to suspend access to courts for the enforcement of four rights. Which right cannot be covered by such an order?",
+        "hi": "राष्ट्रीय आपातकाल में 359 के आदेश से चार अधिकारों के लिए अदालत जाने पर रोक लगानी है। किस अधिकार को ऐसे आदेश में शामिल नहीं कर सकते?"
+      },
+      "options": [
+        {
+          "en": "Article 14",
+          "hi": "अनुच्छेद 14"
+        },
+        {
+          "en": "Article 21",
+          "hi": "अनुच्छेद 21"
+        },
+        {
+          "en": "Article 25",
+          "hi": "अनुच्छेद 25"
+        },
+        {
+          "en": "Article 29",
+          "hi": "अनुच्छेद 29"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Article 359 excludes Articles 20 and 21. It concerns moving courts for specified rights. Article 358 is a distinct rule about Article 19. Only 21 among these choices is excluded.",
+        "hi": "359 में 20 और 21 बचते हैं। बात चुने अधिकारों के लिए कोर्ट जाने की है। 358 का नियम 19 पर अलग है। दिए विकल्पों में सिर्फ 21 बचता है।"
+      },
+      "format": "Single choice",
+      "negative": false,
+      "difficulty": "mixed",
+      "sourceType": "original",
+      "year": null,
+      "reference": "https://www.legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf",
+      "legacyNumber": 160,
+      "concepts": [],
+      "id": "polity-01-100",
+      "number": 100
+    }
+  ]
+}

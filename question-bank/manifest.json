@@ -1,0 +1,222 @@
+[
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-01",
+    "title": "Polity Set 01",
+    "count": 100,
+    "pyq": 3,
+    "path": "polity/set-01.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-02",
+    "title": "Polity Set 02",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-02.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-03",
+    "title": "Polity Set 03",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-03.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-04",
+    "title": "Polity Set 04",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-04.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-05",
+    "title": "Polity Set 05",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-05.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-06",
+    "title": "Polity Set 06",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-06.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-07",
+    "title": "Polity Set 07",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-07.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-08",
+    "title": "Polity Set 08",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-08.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-09",
+    "title": "Polity Set 09",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-09.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-10",
+    "title": "Polity Set 10",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-10.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-11",
+    "title": "Polity Set 11",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-11.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-12",
+    "title": "Polity Set 12",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-12.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-13",
+    "title": "Polity Set 13",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-13.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-14",
+    "title": "Polity Set 14",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-14.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-15",
+    "title": "Polity Set 15",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-15.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-16",
+    "title": "Polity Set 16",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-16.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-17",
+    "title": "Polity Set 17",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-17.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-18",
+    "title": "Polity Set 18",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-18.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-19",
+    "title": "Polity Set 19",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-19.json",
+    "durationMinutes": 120
+  },
+  {
+    "subjectId": "polity",
+    "subject": "Indian Polity",
+    "subjectHi": "भारतीय राजव्यवस्था",
+    "setId": "polity-20",
+    "title": "Polity Set 20",
+    "count": 100,
+    "pyq": 0,
+    "path": "polity/set-20.json",
+    "durationMinutes": 120
+  }
+]
