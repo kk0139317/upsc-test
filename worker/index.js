@@ -22,8 +22,7 @@ const accounts={
 }
 function same(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
 const id=()=>crypto.randomUUID()
-async function auth(req,db){
- const token=req.headers.get('cookie')?.match(/(?:^|;\s*)study_session=([a-f0-9]{64})/)?.[1]
+async function auth(token,db){
  if(!token)return null
  const row=await db.prepare('SELECT username FROM profile_sessions WHERE token_hash=? AND expires_at>?').bind(await digest(token),now()).first()
  return row&&Object.hasOwn(accounts,row.username)?row.username:null
@@ -85,6 +84,8 @@ async function route(req,env){
  if(!path.startsWith('/api/'))return fail('Page not found',404)
  if(!db)return fail('Study storage is unavailable',503)
  if(!['GET','HEAD'].includes(method)){let origin=req.headers.get('origin');if(origin&&origin!==url.origin)return fail('Invalid request origin',403)}
+ const session=env.session
+ const sessionToken=session?session.token:req.headers.get('cookie')?.match(/(?:^|;\s*)study_session=([a-f0-9]{64})/)?.[1]
  const secure=url.protocol==='https:'?'; Secure':''
  const cookie=(token,age)=>'study_session='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+age+secure
  if(path==='/api/login'&&method==='POST'){
@@ -102,13 +103,14 @@ async function route(req,env){
   await db.prepare('DELETE FROM login_limits WHERE scope=?').bind(scope).run()
   const token=hex(crypto.getRandomValues(new Uint8Array(32)))
   await db.prepare('INSERT INTO profile_sessions(token_hash,username,expires_at) VALUES(?,?,?)').bind(await digest(token),username,t+7*86400000).run()
+  if(session){session.token=token;return json({profile:profile(username)})}
   return json({profile:profile(username)},200,{'set-cookie':cookie(token,604800)})
  }
- const user=await auth(req,db)
+ const user=await auth(sessionToken,db)
  if(!user)return fail('Sign in to your study account',401)
  if(path==='/api/logout'&&method==='POST'){
-  const token=req.headers.get('cookie')?.match(/(?:^|;\s*)study_session=([a-f0-9]{64})/)?.[1]
-  if(token)await db.prepare('DELETE FROM profile_sessions WHERE token_hash=?').bind(await digest(token)).run()
+  await db.prepare('DELETE FROM profile_sessions WHERE token_hash=?').bind(await digest(sessionToken)).run()
+  if(session){session.token=null;return json({ok:true})}
   return json({ok:true},200,{'set-cookie':cookie('',0)})
  }
  if(path==='/api/me')return json({profile:profile(user)})

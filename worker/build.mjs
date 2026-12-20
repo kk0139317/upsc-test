@@ -16,5 +16,20 @@ BANK['legacy-c']={schemaVersion:1,subjectId:'polity',subject:'Indian Polity',sub
 const assets={'/':{type:'text/html; charset=UTF-8',body:read('ui/index.html')},'/app.css':{type:'text/css; charset=UTF-8',body:read('ui/app.css')},'/app.js':{type:'text/javascript; charset=UTF-8',body:read('ui/app.js')}}
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('public',{recursive:true})
 for(const f of ['index.html','app.css','app.js'])fs.copyFileSync('ui/'+f,'public/'+f)
-fs.writeFileSync('dist/server/index.js', 'const BANK='+JSON.stringify(BANK)+';\nconst ASSETS='+JSON.stringify(assets)+';\n'+read('worker/index.js'))
+const bankSource='const BANK='+JSON.stringify(BANK)+';\n'
+const router=read('worker/index.js')
+fs.writeFileSync('dist/server/index.js',bankSource+'const ASSETS='+JSON.stringify(assets)+';\n'+router)
+
+const browserDir='public/study-browser'
+fs.mkdirSync(browserDir,{recursive:true})
+fs.writeFileSync(path.join(browserDir,'router.js'),bankSource+'const ASSETS={};\n'+router)
+const schema=read('drizzle/0000_study.sql')
+fs.writeFileSync(path.join(browserDir,'schema.js'),'export default '+JSON.stringify(schema)+';\n')
+fs.copyFileSync('worker/browser.js',path.join(browserDir,'api.js'))
+const sqliteDir='node_modules/sql.js/dist'
+const sqliteSource=read(path.join(sqliteDir,'sql-wasm-browser.js'))
+// The browser bundle assigns to `module` when it initializes.
+fs.writeFileSync(path.join(browserDir,'sqlite.js'),'let module;\n'+sqliteSource+'\nexport default initSqlJs;\n')
+fs.copyFileSync(path.join(sqliteDir,'sql-wasm-browser.wasm'),path.join(browserDir,'sqlite.wasm'))
+fs.copyFileSync('node_modules/sql.js/LICENSE',path.join(browserDir,'sqlite-license.txt'))
 console.log('Built',Object.keys(BANK).length-1,'100-question sets + archive')

@@ -4,8 +4,20 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fixed=n=>Number(n??0).toFixed(3),pct=n=>n==null?'—':Number(n).toFixed(1)+'%',date=n=>new Date(n).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
 const all=(q,selector)=>Array.from(q.querySelectorAll(selector))
 function pop(s){let e=document.querySelector('#toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',4500)}
+let browserApi
+async function fetchApi(path,method,data,keepalive=false){
+ const request=new Request(location.origin+'/api/'+path,{method,headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),credentials:'same-origin',cache:'no-store',keepalive})
+ if(!browserApi){
+  const response=await fetch(request.clone())
+  if(response.headers.get('x-study-storage')!=='browser')return response
+  browserApi=import('/study-browser/api.js').catch(error=>{browserApi=null;throw error})
+ }
+ try{return await (await browserApi).browserFetch(request)}catch{
+  return Response.json({error:'Unable to access progress storage in this browser.'},{status:503})
+ }
+}
 async function api(path,method='GET',data){
- const r=await fetch('/api/'+path,{method,headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),credentials:'same-origin',cache:'no-store'})
+ const r=await fetchApi(path,method,data)
  let v=await r.json().catch(()=>({error:'Server unavailable'}))
  if(!r.ok){let er=new Error(v.error||'Request failed');er.status=r.status;throw er}
  return v
@@ -63,12 +75,12 @@ function performance(){
  return title('Performance analysis','First attempts only. Retake scores are available separately in attempt history.')+'<div class="stats">'+stat('◎','Accuracy',pct(t.accuracy),'Attempted questions')+stat('▥','Net marks',fixed(t.marks)+' / '+t.total,'+2 / −0.667 / 0')+stat('✓','Correct',t.correct,'First-attempt answers')+stat('×','Incorrect / skipped',t.wrong+' / '+t.skip,'Review your mistakes')+'</div><div class="card"><h2>Topic mastery</h2><p class="subtle">Lowest accuracy first. Fewer than three questions are marked insufficient evidence.</p>'+topicRows(t.attempts)+'</div>'
 }
 function importView(){
- return title('Import question set','Add any subject using the same reusable JSON format. New sets appear for both profiles.')+'<div class="card"><h2>Upload JSON files</h2><p class="subtle">Use one file for each 100-question set. Choose multiple files if needed. Existing set IDs are protected from accidental replacement.</p><div class="import-box"><div class="subject-icon" style="margin:auto">⇧</div><h3 style="margin-top:12px">Select question-bank JSON</h3><input type="file" id="fileImport" accept=".json,application/json" multiple><div>'+button('Validate and import','import','','primary')+'</div><p id="importStatus" class="subtle" aria-live="polite"></p></div><div class="row">'+button('Get schema template','template','','small')+'<a class="btn small" href="/api/download/polity-01.json">Download complete example</a></div><div class="file-note"><b>Required keys</b><p class="subtle">schemaVersion, subjectId, subject, subjectHi, setId, title, durationMinutes, questions. Each question needs a unique id, topic, bilingual question, exactly four bilingual options, a zero-based answer index (0–3), and a bilingual explanation.</p></div></div>'
+ return title('Import question set','Add any subject using the same reusable JSON format. New sets appear for both profiles.')+'<div class="card"><h2>Upload JSON files</h2><p class="subtle">Use one file for each 100-question set. Choose multiple files if needed. Existing set IDs are protected from accidental replacement.</p><div class="import-box"><div class="subject-icon" style="margin:auto">⇧</div><h3 style="margin-top:12px">Select question-bank JSON</h3><input type="file" id="fileImport" accept=".json,application/json" multiple><div>'+button('Validate and import','import','','primary')+'</div><p id="importStatus" class="subtle" aria-live="polite"></p></div><div class="row">'+button('Get schema template','template','','small')+button('Download complete example','download','polity-01','small')+'</div><div class="file-note"><b>Required keys</b><p class="subtle">schemaVersion, subjectId, subject, subjectHi, setId, title, durationMinutes, questions. Each question needs a unique id, topic, bilingual question, exactly four bilingual options, a zero-based answer index (0–3), and a bilingual explanation.</p></div></div>'
 }
 function renderDashboard(){
  stopTimer();exam=null
  const body=view==='Question bank'?bankView():view==='Attempt history'?historyView():view==='Performance'?performance():view==='Import JSON'?importView():overview()
- root.innerHTML='<div class="layout">'+nav()+'<div class="main"><header class="topbar"><div class="row">'+button('☰','menu','','mobile-menu small')+'<div class="crumb">'+esc(view)+'</div></div><div class="row"><span class="online"><span class="dot"></span> Progress synced</span><div class="avatar">'+esc(me.name[0])+'</div><b>'+esc(me.name)+'</b></div></header><main class="content">'+body+'</main></div></div>'
+ root.innerHTML='<div class="layout">'+nav()+'<div class="main"><header class="topbar"><div class="row">'+button('☰','menu','','mobile-menu small')+'<div class="crumb">'+esc(view)+'</div></div><div class="row"><span class="online"><span class="dot"></span> '+(browserApi?'Progress saved in this browser':'Progress synced')+'</span><div class="avatar">'+esc(me.name[0])+'</div><b>'+esc(me.name)+'</b></div></header><main class="content">'+body+'</main></div></div>'
  if(view==='Question bank'){
   document.querySelector('#subjectFilter').addEventListener('change',e=>{subject=e.target.value;renderDashboard()})
   document.querySelector('#statusFilter').addEventListener('change',e=>{filter=e.target.value;renderDashboard()})
@@ -164,7 +176,7 @@ document.addEventListener('click',async e=>{
   if(act==='nav'){view=v;subject='all';filter='all';search='';renderDashboard()}
   else if(act==='subject'){view='Question bank';subject=v;filter='all';search='';renderDashboard()}
   else if(act==='menu'){document.querySelector('#sidebar')?.classList.toggle('open')}
-  else if(act==='logout'){await api('logout','POST',{});me=null;catalog=null;login()}
+  else if(act==='logout'){await api('logout','POST',{});me=null;catalog=null;view='Overview';login()}
   else if(act==='migrate'){await migrate()}
   else if(['start','review','retake'].includes(act)){if(busy)return;busy=true;el.disabled=true;try{await enter(act==='review'?null:v,act==='review'?v:null)}finally{busy=false;el.disabled=false}}
   else if(act==='answer'){exam.attempt.payload.answers[exam.attempt.payload.position]=+v;queueSave();renderExam()}
@@ -180,9 +192,10 @@ document.addEventListener('click',async e=>{
   else if(act==='copyResult')copyResult()
   else if(act==='import')await importFiles()
   else if(act==='template')template()
+  else if(act==='download'){const data=await api('download/'+v+'.json');download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),v+'.json')}
  }catch(err){pop(err.message)}
 })
 document.addEventListener('keydown',e=>{if(!exam||exam.attempt.submittedAt||dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;let ix='abcd'.indexOf(e.key.toLowerCase());if(e.key.length===1&&ix>=0){exam.attempt.payload.answers[exam.attempt.payload.position]=exam.attempt.payload.order[exam.attempt.payload.position][ix];queueSave();renderExam()}})
 window.addEventListener('beforeunload',()=>{if(exam&&!exam.attempt.submittedAt)cacheDraft()})
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&exam&&!exam.attempt.submittedAt){cacheDraft();fetch('/api/attempt/'+exam.attempt.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(statePayload()),keepalive:true}).catch(()=>{})}})
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&exam&&!exam.attempt.submittedAt){cacheDraft();fetchApi('attempt/'+exam.attempt.id,'PUT',statePayload(),true).catch(()=>{})}})
 ;(async()=>{try{me=(await api('me')).profile;await loadDashboard(true)}catch(e){login(e.status===401?'':e.message)}})()

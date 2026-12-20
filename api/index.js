@@ -14,10 +14,11 @@ const DB = {
   },
 };
 
-function sendError(res, status, error) {
+function sendError(res, status, error, headers = {}) {
   res.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
+    ...headers,
   });
   res.end(JSON.stringify({error}));
 }
@@ -26,8 +27,12 @@ export default async function handler(req, res) {
   if (!client) {
     const {TURSO_DATABASE_URL: url, TURSO_AUTH_TOKEN: authToken} = process.env;
     if (!url?.trim() || !authToken?.trim()) {
-      console.error('Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in the deployment environment.');
-      return sendError(res, 503, 'Study database is not configured. Check TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in Vercel.');
+      const requestUrl = new URL(req.url, 'https://localhost');
+      const route = requestUrl.searchParams.get('__route') ?? requestUrl.pathname.slice('/api/'.length);
+      const signedOut = route === 'me' && req.method === 'GET';
+      return sendError(res, signedOut ? 401 : 409,
+        signedOut ? 'Sign in to your study account' : 'This deployment saves progress in the study dashboard on this browser.',
+        {'x-study-storage': 'browser'});
     }
     try {
       client = createClient({url: url.trim(), authToken: authToken.trim()});
