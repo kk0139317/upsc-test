@@ -1,15 +1,73 @@
-import {createClient} from '@libsql/client';
+import {createClient} from '@libsql/client/web';
 import worker from '../dist/server/index.js';
-const client=createClient({url:process.env.TURSO_DATABASE_URL,authToken:process.env.TURSO_AUTH_TOKEN});
-function stmt(sql,args=[]){return {bind:(...p)=>stmt(sql,p),first:async()=> (await client.execute({sql,args})).rows[0]??null,all:async()=>({results:(await client.execute({sql,args})).rows}),run:async()=>({meta:{changes:(await client.execute({sql,args})).rowsAffected}})}}
-const DB={prepare:stmt};
-export default async function handler(req,res){
- try{
- const headers=new Headers();for(const [k,v] of Object.entries(req.headers))if(v!=null)headers.set(k,Array.isArray(v)?v.join(', '):v);
- const host=req.headers.host;const proto=req.headers['x-forwarded-proto']||'https';
- const path=new URL(req.url,`${proto}://${host}`);const routed=path.searchParams.get('__route');if(routed){path.pathname='/api/'+routed;path.searchParams.delete('__route');}
- let body;if(!['GET','HEAD'].includes(req.method)){if(req.body!==undefined)body=typeof req.body==='string'?req.body:JSON.stringify(req.body);else{const chunks=[];for await(const c of req)chunks.push(c);body=Buffer.concat(chunks);}}
- const response=await worker.fetch(new Request(path,{method:req.method,headers,...(body===undefined?{}:{body})}),{DB});
- res.statusCode=response.status;for(const [k,v] of response.headers)res.setHeader(k,v);res.end(Buffer.from(await response.arrayBuffer()));
- }catch(e){console.error(e.message);res.status(500).json({error:'Server configuration or database error'});}
+
+let client;
+
+const DB = {
+  prepare(sql, args = []) {
+    return {
+      bind: (...values) => DB.prepare(sql, values),
+      first: async () => (await client.execute({sql, args})).rows[0] ?? null,
+      all: async () => ({results: (await client.execute({sql, args})).rows}),
+      run: async () => ({meta: {changes: (await client.execute({sql, args})).rowsAffected}}),
+    };
+  },
+};
+
+function sendError(res, status, error) {
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+  });
+  res.end(JSON.stringify({error}));
+}
+
+export default async function handler(req, res) {
+  if (!client) {
+    const {TURSO_DATABASE_URL: url, TURSO_AUTH_TOKEN: authToken} = process.env;
+    if (!url?.trim() || !authToken?.trim()) {
+      console.error('Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in the deployment environment.');
+      return sendError(res, 503, 'Study database is not configured. Check TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in Vercel.');
+    }
+    try {
+      client = createClient({url: url.trim(), authToken: authToken.trim()});
+    } catch (error) {
+      console.error('Invalid Turso database configuration', error.code ?? error.name);
+      return sendError(res, 503, 'Study database configuration is invalid. Check TURSO_DATABASE_URL in Vercel.');
+    }
+  }
+
+  try {
+    const headers = new Headers();
+    for (const [name, value] of Object.entries(req.headers)) {
+      if (value != null) headers.set(name, Array.isArray(value) ? value.join(', ') : value);
+    }
+
+    const proto = headers.get('x-forwarded-proto') || 'https';
+    const url = new URL(req.url, `${proto}://${headers.get('host')}`);
+    const route = url.searchParams.get('__route');
+    if (route) {
+      url.pathname = '/api/' + route;
+      url.searchParams.delete('__route');
+    }
+
+    let body;
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      if (req.body === undefined) {
+        const chunks = [];
+        for await (const chunk of req) chunks.push(chunk);
+        body = Buffer.concat(chunks);
+      } else {
+        body = typeof req.body === 'string' || Buffer.isBuffer(req.body) ? req.body : JSON.stringify(req.body);
+      }
+    }
+
+    const response = await worker.fetch(new Request(url, {method: req.method, headers, body}), {DB});
+    const payload = Buffer.from(await response.arrayBuffer());
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    res.end(payload);
+  } catch (error) {
+    console.error('Vercel API request failed', error.name);
+    sendError(res, 500, 'Unable to complete request. Please retry.');
+  }
 }

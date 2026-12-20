@@ -16,7 +16,5 @@ BANK['legacy-c']={schemaVersion:1,subjectId:'polity',subject:'Indian Polity',sub
 const assets={'/':{type:'text/html; charset=UTF-8',body:read('ui/index.html')},'/app.css':{type:'text/css; charset=UTF-8',body:read('ui/app.css')},'/app.js':{type:'text/javascript; charset=UTF-8',body:read('ui/app.js')}}
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('public',{recursive:true})
 for(const f of ['index.html','app.css','app.js'])fs.copyFileSync('ui/'+f,'public/'+f)
-fs.writeFileSync('dist/server/index.js','const BANK='+JSON.stringify(BANK)+';\nconst ASSETS='+JSON.stringify(assets)+';\nconst ACCOUNTS=Object.fromEntries(await Promise.all([["kundan","Kundan","KUNDAN_PASS"],["ananya","Ananya","ANANYA_PASS"]].map(async ([u,name,k])=>{const password=process.env[k];if(!password)throw Error("Missing "+k);const salt="study-v1-"+u;return [u,{name,salt,hash:await hashPassword(password,salt)}]})));\n'+read('worker/index.js').replace('const enc=new TextEncoder()',''))
-// hashPassword is hoisted, but its encoder must exist before account initialization.
-const target='dist/server/index.js';const lines=read(target).split('\n');const accounts=lines.splice(2,1)[0];fs.writeFileSync(target,'const enc=new TextEncoder();\n'+lines.join('\n')+'\n'+accounts+'\n')
+fs.writeFileSync('dist/server/index.js', 'const BANK='+JSON.stringify(BANK)+';\nconst ASSETS='+JSON.stringify(assets)+';\n'+read('worker/index.js'))
 console.log('Built',Object.keys(BANK).length-1,'100-question sets + archive')
