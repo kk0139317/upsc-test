@@ -13,13 +13,13 @@ async function hashPassword(value,salt){
 const accounts={
  kundan:{
   name:'Kundan',
-  salt:'56e26e5529d98b32beed873d5249ecf8',
-  hash:'38a9cc5ecd02b28d48139c6800378dc7171411f5c54f3174b7c06a415a0a6c91',
+  salt:'899eafe626526d16266478742c238aa8',
+  hash:'e5b48cdf67b85979a266dcaa7012ba35b1766687751edb44bb448407582107bf',
  },
  ananya:{
   name:'Ananya',
-  salt:'ce82fbe1e5f0d0ab6ea02332bebc1f8a',
-  hash:'c9be3375d2c517e55bac5fd24383a35ec0406028ddad88d7d8400b9955dbfb13',
+  salt:'d76f13fd271fe7db7e54685d7ecee488',
+  hash:'99af199d0a3c0cdfcc14443ececedeccd37ce3ea62a3b9c38f26fe45d15df34b',
  },
 }
 function same(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
