@@ -8,33 +8,27 @@ async function hashPassword(value,salt){
  let key=await crypto.subtle.importKey('raw',enc.encode(value),'PBKDF2',false,['deriveBits'])
  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},key,256))
 }
-const profiles=[['kundan','Kundan','KUNDAN_PASS'],['ananya','Ananya','ANANYA_PASS']]
-let accountsPromise
-function getAccounts(){
- if(accountsPromise)return accountsPromise
- const missing=profiles.filter(([, , key])=>!process.env[key]).map(([, , key])=>key)
- if(missing.length){
-  console.error('Missing study profile environment variables',missing.join(', '))
-  return null
- }
- accountsPromise=Promise.all(profiles.map(async ([username,name,key])=>{
-  const salt='study-v1-'+username
-  return [username,{name,salt,hash:await hashPassword(process.env[key],salt)}]
- })).then(Object.fromEntries).catch(error=>{
-  accountsPromise=undefined
-  throw error
- })
- return accountsPromise
+const accounts={
+ kundan:{
+  name:'Kundan',
+  salt:'56e26e5529d98b32beed873d5249ecf8',
+  hash:'38a9cc5ecd02b28d48139c6800378dc7171411f5c54f3174b7c06a415a0a6c91',
+ },
+ ananya:{
+  name:'Ananya',
+  salt:'ce82fbe1e5f0d0ab6ea02332bebc1f8a',
+  hash:'c9be3375d2c517e55bac5fd24383a35ec0406028ddad88d7d8400b9955dbfb13',
+ },
 }
 function same(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
 const id=()=>crypto.randomUUID()
-async function auth(req,db,accounts){
+async function auth(req,db){
  const token=req.headers.get('cookie')?.match(/(?:^|;\s*)study_session=([a-f0-9]{64})/)?.[1]
  if(!token)return null
  const row=await db.prepare('SELECT username FROM profile_sessions WHERE token_hash=? AND expires_at>?').bind(await digest(token),now()).first()
- return row&&accounts[row.username]?row.username:null
+ return row&&Object.hasOwn(accounts,row.username)?row.username:null
 }
-function profile(username,accounts){return {username,name:accounts[username].name,admin:username==='kundan'}}
+function profile(username){return {username,name:accounts[username].name,admin:username==='kundan'}}
 function accessible(setId,user){return setId!=='legacy-c'||user==='kundan'}
 async function getSet(db,setId,user){if(!accessible(setId,user))return null; if(BANK[setId])return BANK[setId];let row=await db.prepare('SELECT payload FROM extra_sets WHERE set_id=?').bind(setId).first();return row?JSON.parse(row.payload):null}
 function meta(d){return {setId:d.setId,subjectId:d.subjectId,subject:d.subject,subjectHi:d.subjectHi,title:d.title,count:d.questions.length,durationMinutes:d.durationMinutes,pyq:d.questions.filter(x=>x.sourceType==='pyq').length}}
@@ -91,8 +85,6 @@ async function route(req,env){
  if(!path.startsWith('/api/'))return fail('Page not found',404)
  if(!db)return fail('Study storage is unavailable',503)
  if(!['GET','HEAD'].includes(method)){let origin=req.headers.get('origin');if(origin&&origin!==url.origin)return fail('Invalid request origin',403)}
- const accounts=await getAccounts()
- if(!accounts)return fail('Study profiles are not configured. Check KUNDAN_PASS and ANANYA_PASS in the server environment.',503)
  const secure=url.protocol==='https:'?'; Secure':''
  const cookie=(token,age)=>'study_session='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+age+secure
  if(path==='/api/login'&&method==='POST'){
@@ -101,7 +93,7 @@ async function route(req,env){
   const scope=await digest((req.headers.get('oai-authenticated-user-id')||req.headers.get('cf-connecting-ip')||'local')+'|'+username)
   let limit=await db.prepare('SELECT tries,until_at FROM login_limits WHERE scope=?').bind(scope).first(),t=now()
   if(limit&&limit.until_at>t&&limit.tries>=8)return fail('Too many login attempts. Try again in 10 minutes.',429)
-  const a=accounts[username]
+  const a=Object.hasOwn(accounts,username)?accounts[username]:null
   const expected=await hashPassword(pw,a?.salt||'00000000000000000000000000000000')
   if(!a||!same(expected,a.hash)){
    await db.prepare('INSERT INTO login_limits(scope,tries,until_at) VALUES(?,?,?) ON CONFLICT(scope) DO UPDATE SET tries=excluded.tries,until_at=excluded.until_at').bind(scope,limit?.until_at>t?limit.tries+1:1,limit?.until_at>t?limit.until_at:t+600000).run()
@@ -110,16 +102,16 @@ async function route(req,env){
   await db.prepare('DELETE FROM login_limits WHERE scope=?').bind(scope).run()
   const token=hex(crypto.getRandomValues(new Uint8Array(32)))
   await db.prepare('INSERT INTO profile_sessions(token_hash,username,expires_at) VALUES(?,?,?)').bind(await digest(token),username,t+7*86400000).run()
-  return json({profile:profile(username,accounts)},200,{'set-cookie':cookie(token,604800)})
+  return json({profile:profile(username)},200,{'set-cookie':cookie(token,604800)})
  }
- const user=await auth(req,db,accounts)
+ const user=await auth(req,db)
  if(!user)return fail('Sign in to your study account',401)
  if(path==='/api/logout'&&method==='POST'){
   const token=req.headers.get('cookie')?.match(/(?:^|;\s*)study_session=([a-f0-9]{64})/)?.[1]
   if(token)await db.prepare('DELETE FROM profile_sessions WHERE token_hash=?').bind(await digest(token)).run()
   return json({ok:true},200,{'set-cookie':cookie('',0)})
  }
- if(path==='/api/me')return json({profile:profile(user,accounts)})
+ if(path==='/api/me')return json({profile:profile(user)})
  if(path==='/api/catalog'&&method==='GET'){
   const extra=await db.prepare('SELECT payload FROM extra_sets ORDER BY set_id').all()
   const sets=[...Object.values(BANK).filter(d=>accessible(d.setId,user)),...extra.results.map(r=>JSON.parse(r.payload))].map(meta)
