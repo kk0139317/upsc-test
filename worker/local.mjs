@@ -9,6 +9,10 @@ const arg=(name)=>{const i=process.argv.indexOf(name);return i>=0?process.argv[i
 const host=arg('--host')||process.env.HOST||'127.0.0.1',port=Number(arg('--port')||process.env.PORT||4173)
 createServer(async(req,res)=>{
  try{
+  if(new URL(req.url,'http://localhost').pathname==='/study-desk.jpg'){
+   const image=fs.readFileSync(new URL('../public/study-desk.jpg',import.meta.url))
+   res.writeHead(200,{'content-type':'image/jpeg'});res.end(image);return
+  }
   const chunks=[];for await(let c of req)chunks.push(c)
   let body=Buffer.concat(chunks),headers=new Headers()
   for(let [k,v] of Object.entries(req.headers))if(v!=null)headers.set(k,Array.isArray(v)?v.join(', '):v)

@@ -1,5 +1,5 @@
 const root=document.querySelector('#root'),dialog=document.querySelector('#dialog'),dc=document.querySelector('#dialogContent')
-let me=null,catalog=null,view='Overview',subject='',chapter='',filter='all',search='',exam=null,reviewFilter='all',timer=null,startAt=0,elapsedBase=0,saveTimer=null,saveQueue=Promise.resolve(),pending=0,dirty=false,toastTimer=null
+let me=null,catalog=null,view='Overview',subject='',chapter='',filter='all',search='',exam=null,reviewFilter='all',timer=null,startAt=0,elapsedBase=0,saveTimer=null,saveQueue=Promise.resolve(),dirty=false,saveMessage='',saveVersion=0,submitting=false,toastTimer=null
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const fixed=n=>Number(n??0).toFixed(3),pct=n=>n==null?'—':Number(n).toFixed(1)+'%',date=n=>new Date(n).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
 const all=(q,selector)=>Array.from(q.querySelectorAll(selector))
@@ -16,18 +16,56 @@ async function fetchApi(path,method,data,keepalive=false){
   return Response.json({error:'Unable to access progress storage in this browser.'},{status:503})
  }
 }
-async function api(path,method='GET',data){
- const r=await fetchApi(path,method,data)
- let v=await r.json().catch(()=>({error:'Server unavailable'}))
- if(!r.ok){let er=new Error(v.error||'Request failed');er.status=r.status;throw er}
+async function api(path,method='GET',data,keepalive=false){
+ let r
+ try{r=await fetchApi(path,method,data,keepalive)}catch{throw Error('Could not connect. Check your connection and try again.')}
+ const v=await r.json().catch(()=>null)
+ if(!r.ok||!v){let er=new Error(v?.error||'The workspace did not respond. Try again.');er.status=r.status;throw er}
  return v
 }
 const action=(name,value='')=>'data-act="'+name+'" data-value="'+esc(value)+'"'
-const button=(label,name,value,cls='')=>'<button class="btn '+cls+'" '+action(name,value)+'>'+esc(label)+'</button>'
+const button=(label,name,value,cls='')=>'<button type="button" class="btn '+cls+'" '+action(name,value)+'>'+esc(label)+'</button>'
 function bilingual(x){return esc(x.en)+'<span class="bilingual" lang="hi">'+esc(x.hi)+'</span>'}
 function login(error=''){
- root.innerHTML='<div class="login"><div class="login-visual"><div class="brand"><div class="logo">S</div><div><strong>Study & Revision</strong><small>UPSC CSE 2027</small></div></div><h1>Prepare with purpose.</h1><p>A dedicated workspace for testing constitutional knowledge, reviewing mistakes and tracking mastery.</p><div class="login-metrics"><div><strong>2,000</strong><small>Polity questions</small></div><div><strong>20</strong><small>Full-length sets</small></div><div><strong>2</strong><small>Study profiles</small></div></div></div><div class="login-form"><div class="login-panel"><div class="eyebrow" style="color:var(--primary)">Personal study dashboard</div><h2>Welcome back</h2><p>Sign in with your study account to continue your preparation.</p><form id="loginForm"><label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Enter username" required><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required><button type="submit" class="btn primary">Sign in</button><div id="loginError" class="login-error">'+esc(error)+'</div></form><div class="line-sep"></div><div class="foot-note">Your attempts and progress are saved to your own profile. English and हिन्दी questions, timed practice and review are built in.</div></div></div></div>'
- document.querySelector('#loginForm').addEventListener('submit',async e=>{e.preventDefault();let btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.textContent='Signing in…';try{let v=await api('login','POST',{username:document.querySelector('#username').value,password:document.querySelector('#password').value});me=v.profile;await loadDashboard(true)}catch(err){document.querySelector('#loginError').textContent=err.message;btn.disabled=false;btn.textContent='Sign in'}})
+ root.innerHTML=`<main class="login">
+  <section class="login-visual" aria-label="Study & Revision">
+   <div class="brand"><div class="logo" aria-hidden="true">S</div><div><strong>Study & Revision</strong><small>UPSC CSE 2027</small></div></div>
+   <div class="login-story"><p>Timed practice in English and हिन्दी</p><div class="display-type">Your UPSC<br>study space.</div></div>
+  </section>
+  <section class="login-form"><div class="login-panel">
+   <div class="eyebrow">Study & Revision</div><h1 id="loginHeading">Welcome back</h1><p>Sign in to continue your practice and review your progress.</p>
+   <form id="loginForm" aria-labelledby="loginHeading">
+    <label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64">
+    <label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button class="password-toggle" type="button" aria-controls="password">Show</button></div>
+    <p id="loginError" class="login-error" role="alert">${esc(error)}</p>
+    <button type="submit" class="btn primary">Sign in</button>
+   </form>
+  </div></section></main>`
+ const form=document.querySelector('#loginForm'),password=form.elements.password
+ const toggle=form.querySelector('.password-toggle')
+ toggle.addEventListener('click',()=>{
+  const showing=password.type==='password'
+  password.type=showing?'text':'password'
+  toggle.textContent=showing?'Hide':'Show'
+  toggle.setAttribute('aria-label',showing?'Hide password':'Show password')
+ })
+ toggle.setAttribute('aria-label','Show password')
+ form.addEventListener('submit',async event=>{
+  event.preventDefault()
+  const btn=form.querySelector('[type="submit"]'),message=form.querySelector('#loginError')
+  if(btn.disabled)return
+  message.textContent='';btn.disabled=true;btn.textContent='Signing in…'
+  try{
+   const {profile}=await api('login','POST',{username:form.elements.username.value.trim(),password:password.value})
+   me=profile
+   await loadDashboard(true)
+   window.scrollTo(0,0)
+   document.querySelector('.head h1')?.focus({preventScroll:true})
+  }catch(error){
+   message.textContent=error.message
+   btn.disabled=false;btn.textContent='Sign in'
+  }
+ })
 }
 function setList(){return catalog.sets.filter(x=>x.setId!=='legacy-c')}
 function subjects(){
@@ -57,23 +95,79 @@ function totals(){
 }
 function nav(){
  const items=[['Overview','▦'],['Question bank','▤'],['Attempt history','◷'],['Performance','▥'],...(me.admin?[['Import JSON','⇧']]:[])]
- let t=totals()
- return '<aside class="side" id="sidebar"><div class="brand"><div class="logo">S</div><div><strong>Study & Revision</strong><small>CSE 2027</small></div></div><div><p class="nav-title">Workspace</p><nav class="nav">'+items.map(([n,ico])=>'<button class="'+(view===n?'active':'')+'" '+action('nav',n)+'><span class="nav-icon">'+ico+'</span>'+n+'</button>').join('')+'</nav></div><div><p class="nav-title">Subjects</p><nav class="nav">'+subjects().map(s=>'<button class="'+(view==='Question bank'&&subject===s.subjectId?'active':'')+'" '+action('subject',s.subjectId)+'><span class="nav-icon">▣</span>'+esc(s.subject)+'</button>').join('')+'</nav></div><div class="side-bottom"><div class="side-box"><small>Mastery progress</small><h3>'+t.mastery+' / '+t.totalSets+' sets</h3><div class="bar"><span style="width:'+100*t.mastery/Math.max(1,t.totalSets)+'%"></span></div><small>All questions correct on a retake</small></div><div class="profile"><div class="avatar">'+esc(me.name[0])+'</div><div><b>'+esc(me.name)+'</b><small>'+ (me.admin?'Administrator':'Learner')+'</small></div><button class="logout" title="Sign out" '+action('logout')+'>Exit</button></div></div></aside>'
+ const t=totals(),progress=Math.round(100*t.mastery/Math.max(1,t.totalSets))
+ return `<aside class="side" id="sidebar" aria-label="Workspace navigation">
+  <div class="brand"><div class="logo" aria-hidden="true">S</div><div><strong>Study & Revision</strong><small>UPSC CSE 2027</small></div></div>
+  <div><p class="nav-title">Workspace</p><nav class="nav" aria-label="Workspace">${items.map(([name,icon])=>
+   `<button type="button" class="${view===name?'active':''}" ${view===name?'aria-current="page"':''} ${action('nav',name)}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</button>`
+  ).join('')}</nav></div>
+  <div><p class="nav-title">Subjects</p><nav class="nav" aria-label="Subjects">${subjects().map(s=>
+   `<button type="button" class="${view==='Question bank'&&subject===s.subjectId?'active':''}" ${action('subject',s.subjectId)}><span class="nav-icon" aria-hidden="true">▣</span><span>${esc(s.subject)}</span></button>`
+  ).join('')}</nav></div>
+  <div class="side-bottom">
+   <div class="side-box"><div class="row"><span>Mastery progress</span><b>${progress}%</b></div><div class="bar"><span style="width:${progress}%"></span></div><small>${t.mastery} of ${t.totalSets} sets mastered</small></div>
+   <div class="profile"><div class="avatar" aria-hidden="true">${esc(me.name[0])}</div><div><b>${esc(me.name)}</b><small>${me.admin?'Administrator':'Learner'}</small></div><button type="button" class="logout" title="Sign out" ${action('logout')}>Exit</button></div>
+  </div>
+ </aside>`
 }
-function title(h,p){return '<div class="head"><h1>'+esc(h)+'</h1><p>'+esc(p)+'</p></div>'}
-function stat(icon,label,value,desc){return '<div class="stat"><div class="row"><label>'+esc(label)+'</label><span class="stat-icon">'+icon+'</span></div><strong>'+esc(value)+'</strong><small>'+esc(desc)+'</small></div>'}
-function progressCard(s){
- const d=draftFor(s.setId),f=firstFor(s.setId),best=bestFor(s.setId),cleared=best?.result.correct===s.count
- const status=cleared?'Mastered':d?'In progress':f?'Completed':'Ready'
- let n=d?d.answered:f?s.count:0
- return '<div class="set"><div class="row"><div class="subject-icon">▤</div><span class="pill '+(cleared?'green':d?'amber':f?'blue':'')+'">'+status+'</span></div><div><h3>'+esc(s.title)+'</h3><small>'+esc(s.subject)+' · '+s.count+' questions · '+s.durationMinutes+' min</small></div><div class="bar"><span style="width:'+100*n/s.count+'%"></span></div><div class="row"><small>'+(d?n+' answered':f?'First: '+fixed(f.result.marks)+'/'+f.result.total:'Not attempted')+'</small><small>'+ (best?'Best '+pct(best.result.accuracy):s.pyq?s.pyq+' PYQs':'Original')+'</small></div><div class="row">'+button(d?'Resume':f?'Retake':'Start test','start',s.setId,'primary')+(f?button('Review','review',best.id,'small'):'')+(me.admin?'<a class="btn small" href="/api/download/'+esc(s.setId)+'.json" title="Download question JSON">JSON</a>':'')+'</div></div>'
+function title(heading,description){
+ return `<div class="head"><h1 tabindex="-1">${esc(heading)}</h1><p>${esc(description)}</p></div>`
+}
+function stat(icon,label,value,description){
+ return `<div class="stat"><div class="row"><span class="stat-label">${esc(label)}</span><span class="stat-icon" aria-hidden="true">${icon}</span></div><strong>${esc(value)}</strong><small>${esc(description)}</small></div>`
+}
+function progressCard(set){
+ const draft=draftFor(set.setId),first=firstFor(set.setId),best=bestFor(set.setId),mastered=best?.result.correct===set.count
+ const state=mastered&&!draft?['Mastered','green']:draft?['In progress','amber']:first?['Completed','blue']:['Ready','']
+ const answered=draft?draft.answered:first?set.count:0
+ return `<article class="set">
+  <div class="row"><div class="subject-icon" aria-hidden="true">▤</div><span class="pill ${state[1]}">${state[0]}</span></div>
+  <div class="set-heading"><h3>${esc(set.title)}</h3><small>${esc(set.subject)} · ${set.count} questions · ${set.durationMinutes} min</small></div>
+  <div class="bar" role="progressbar" aria-label="Questions answered" aria-valuemax="${set.count}" aria-valuenow="${answered}"><span style="width:${100*answered/set.count}%"></span></div>
+  <div class="row set-meta"><small>${draft?answered+' answered':first?'First: '+fixed(first.result.marks)+'/'+first.result.total:'Not attempted'}</small>${best||set.pyq?`<small>${best?'Best '+pct(best.result.accuracy):set.pyq+' PYQs'}</small>`:''}</div>
+  <div class="set-actions">${button(draft?'Resume':first?'Retake':'Start test','start',set.setId,'primary')}${first?button('Review','review',best.id,'small'):''}${me.admin?button('JSON','download',set.setId,'small'):''}</div>
+ </article>`
 }
 function overview(){
- let t=totals(),sets=setList(),current=sets.find(s=>draftFor(s.setId))||sets.find(s=>!firstFor(s.setId))||sets[0],recent=catalog.progress.filter(p=>p.result).slice(-6)
- let chart=recent.length?'<div class="chart">'+recent.map(p=>'<div class="chart-col"><b>'+pct(p.result.accuracy)+'</b><div class="chart-bar" style="height:'+Math.max(3,p.result.accuracy||0)+'%"></div><div class="chart-label">'+esc(p.setId.replace('polity-','Set '))+'</div></div>').join('')+'</div>':'<div class="empty">Complete a test to see your accuracy trend.</div>'
- let history=catalog.progress.filter(p=>p.result).slice().reverse().slice(0,5)
- let arch=me.admin?'<div class="card"><div class="row"><h2>Earlier diagnostic</h2><span class="pill">Archived</span></div><div class="tablewrap"><table><thead><tr><th>Block</th><th>Score</th><th>Accuracy</th></tr></thead><tbody>'+catalog.baseline.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+fixed(x.marks)+' / '+x.total+'</td><td>'+pct(100*x.correct/(x.correct+x.wrong))+'</td></tr>').join('')+'<tr><td>GT-01-C</td><td>'+ (firstFor('legacy-c')?fixed(firstFor('legacy-c').result.marks)+' / 40':'Score unavailable')+'</td><td>'+ (firstFor('legacy-c')?pct(firstFor('legacy-c').result.accuracy):'—')+'</td></tr></tbody></table></div><div class="row" style="margin-top:12px">'+button('Open Block C','start','legacy-c','small')+button('Recover old browser progress','migrate','','small')+'</div></div>':''
- return title('Welcome, '+me.name,'Your UPSC preparation workspace · Track every attempt and revise your weak areas.')+'<div class="hero"><div><span class="eyebrow">Next recommended test</span><h2>'+esc(current?.title||'Add a subject')+'</h2><p>'+ (current?esc(current.subject)+' · '+current.count+' questions · '+current.durationMinutes+' minutes. Your first attempt is preserved for honest analysis.':'Import a JSON test to begin.')+'</p>'+ (current?button(draftFor(current.setId)?'Resume test':'Start test','start',current.setId,'primary'):button('Question bank','nav','Question bank','primary'))+'</div><div class="hero-art" style="--p:'+100*t.questions/Math.max(1,t.bank)+'%"><div><strong>'+Math.round(100*t.questions/Math.max(1,t.bank))+'%</strong><span>Bank attempted</span></div></div></div><div class="stats">'+stat('▤','Question bank',t.bank.toLocaleString('en-IN'),t.totalSets+' full sets')+stat('◷','Completed sets',t.completed+'/'+t.totalSets,t.questions+' unique questions in submitted sets')+stat('◎','First-attempt accuracy',pct(t.accuracy),t.correct+' correct · '+t.wrong+' wrong')+stat('★','Mastered sets',t.mastery+'/'+t.totalSets,'100/100 on any submitted attempt')+'</div><div class="two"><div class="card"><div class="row"><h2>Accuracy trend</h2>'+button('Performance','nav','Performance','small')+'</div>'+chart+'<p class="subtle">Recent submitted attempts, including retakes. First-attempt metrics stay separate.</p></div><div class="card"><div class="row"><h2>Revision targets</h2><span class="pill green">CSE 2027</span></div><div class="topic"><div class="row"><b>Accuracy target</b><small>'+pct(t.accuracy)+' / 90%</small></div><div class="bar"><span style="width:'+Math.min(100,(t.accuracy||0)/90*100)+'%"></span></div></div><div class="topic"><div class="row"><b>Net score target</b><small>'+pct(t.total?100*t.marks/t.total:null)+' / 80%</small></div><div class="bar"><span style="width:'+Math.max(0,Math.min(100,t.total?100*t.marks/t.total/80*100:0))+'%"></span></div></div><p class="subtle">Retake with reshuffled answers after reviewing all mistakes.</p></div></div><div class="row"><h2 class="section-title">Continue studying</h2>'+button('View all sets','nav','Question bank','small')+'</div><div class="card-grid">'+sets.slice(0,3).map(progressCard).join('')+'</div><div class="two" style="margin-top:20px"><div class="card"><div class="row"><h2>Recent activity</h2>'+button('All history','nav','Attempt history','small')+'</div>'+(history.length?history.map(p=>'<div class="row"><div><b>'+esc(catalog.sets.find(x=>x.setId===p.setId)?.title||p.setId)+'</b><div class="subtle">'+date(p.submittedAt)+' · '+fixed(p.result.marks)+' / '+p.result.total+'</div></div>'+button('Review','review',p.id,'small')+'</div>').join(''):'<div class="empty">No submitted tests yet.</div>')+'</div>'+arch+'</div>'
+ const t=totals(),sets=setList()
+ const current=sets.find(s=>draftFor(s.setId))||sets.find(s=>!firstFor(s.setId))||sets[0]
+ const submitted=catalog.progress.filter(p=>p.result).sort((a,b)=>a.submittedAt-b.submittedAt)
+ const coverage=Math.round(100*t.questions/Math.max(1,t.bank))
+ const chart=submitted.length?`<div class="chart">${submitted.slice(-6).map(p=>
+  `<div class="chart-col"><b>${pct(p.result.accuracy)}</b><div class="chart-bar" style="--value:${Math.max(3,p.result.accuracy||0)}%"></div><div class="chart-label">${esc(p.setId.replace('polity-','Set '))}</div></div>`
+ ).join('')}</div>`:'<div class="empty">Complete a test to see your accuracy trend.</div>'
+ const recent=submitted.slice(-4).reverse()
+ const archive=me.admin?`<div class="card"><div class="row"><h2>Earlier diagnostic</h2><span class="pill">Archived</span></div>
+  <div class="tablewrap"><table><thead><tr><th>Block</th><th>Score</th><th>Accuracy</th></tr></thead><tbody>
+  ${catalog.baseline.map(x=>`<tr><td>${esc(x.title)}</td><td>${fixed(x.marks)} / ${x.total}</td><td>${pct(100*x.correct/(x.correct+x.wrong))}</td></tr>`).join('')}
+  <tr><td>GT-01-C</td><td>${firstFor('legacy-c')?fixed(firstFor('legacy-c').result.marks)+' / 40':'—'}</td><td>${pct(firstFor('legacy-c')?.result.accuracy)}</td></tr>
+  </tbody></table></div><div class="row diagnostic-actions">${button('Open Block C','start','legacy-c','small')}${button('Recover old browser progress','migrate','','small')}</div>
+ </div>`:''
+ return title('Welcome, '+me.name,'Continue your UPSC practice and track what needs revision.')+`
+  <section class="hero"><div>
+   <p class="eyebrow">${current&&draftFor(current.setId)?'Continue your test':'Recommended next'}</p>
+   <h2>${esc(current?.title||'Explore the question bank')}</h2>
+   ${current?`<p class="hero-details">${esc(current.subject)} <span>·</span> ${current.count} questions <span>·</span> ${current.durationMinutes} min</p>`:''}
+   <div class="hero-actions">${current?button(draftFor(current.setId)?'Resume test':'Start test','start',current.setId,'primary'):''}${button('Question bank','nav','Question bank','hero-secondary')}</div>
+  </div><div class="hero-art" style="--p:${coverage}%"><div><strong>${coverage}%</strong><span>Bank covered</span></div></div></section>
+  <div class="stats">
+   ${stat('▤','Question bank',t.bank.toLocaleString('en-IN'),t.totalSets+' practice sets')}
+   ${stat('◷','Completed',t.completed+' / '+t.totalSets,t.questions+' questions covered')}
+   ${stat('◎','First-attempt accuracy',pct(t.accuracy),t.correct+' correct · '+t.wrong+' wrong')}
+   ${stat('★','Mastered sets',t.mastery+' / '+t.totalSets,'Full score on a retake or first attempt')}
+  </div>
+  <div class="two">
+   <div class="card"><div class="row"><h2>Accuracy trend</h2>${button('Performance','nav','Performance','small')}</div>${chart}</div>
+   <div class="card"><div class="row"><h2>Revision targets</h2></div>
+    <div class="topic"><div class="row"><b>Accuracy</b><small>${pct(t.accuracy)} / 90%</small></div><div class="bar"><span style="width:${Math.min(100,(t.accuracy||0)/.9)}%"></span></div></div>
+    <div class="topic"><div class="row"><b>Net score</b><small>${pct(t.total?100*t.marks/t.total:null)} / 80%</small></div><div class="bar"><span style="width:${Math.max(0,Math.min(100,t.total?125*t.marks/t.total:0))}%"></span></div></div>
+   </div>
+  </div>
+  <div class="row section-heading"><h2 class="section-title">Continue studying</h2>${button('View all sets','nav','Question bank','small')}</div>
+  <div class="card-grid">${sets.slice(0,3).map(progressCard).join('')}</div>
+  <div class="two dashboard-activity"><div class="card"><div class="row"><h2>Recent activity</h2>${button('All history','nav','Attempt history','small')}</div>
+   ${recent.length?recent.map(p=>`<div class="recent-item row"><div><b>${esc(catalog.sets.find(x=>x.setId===p.setId)?.title||p.setId)}</b><div class="subtle">${date(p.submittedAt)} · ${fixed(p.result.marks)} / ${p.result.total}</div></div>${button('Review','review',p.id,'small')}</div>`).join(''):'<div class="empty">No submitted tests yet.</div>'}
+  </div>${archive}</div>`
 }
 function matchesStatus(set){
  if(filter==='ready')return !firstFor(set.setId)&&!draftFor(set.setId)
@@ -117,7 +211,7 @@ function historyView(){
  let p=catalog.progress.filter(x=>x.result).slice().reverse()
  return title('Attempt history','Every submission is saved with its own score, explanations and answer sequence.')+'<div class="card tablewrap">'+(p.length?'<table><thead><tr><th>Test</th><th>Attempt</th><th>Date</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th><th></th></tr></thead><tbody>'+p.map(x=>{let i=listFor(x.setId).filter(z=>z.result).findIndex(z=>z.id===x.id);return '<tr><td class="wrap">'+esc(catalog.sets.find(s=>s.setId===x.setId)?.title||x.setId)+'</td><td><span class="pill '+(i===0?'blue':'')+'">'+(i===0?'First':'Retake '+i)+'</span></td><td>'+date(x.submittedAt)+'</td><td>'+x.result.correct+'</td><td>'+x.result.wrong+'</td><td>'+x.result.skipped+'</td><td>'+fixed(x.result.marks)+' / '+x.result.total+'</td><td>'+pct(x.result.accuracy)+'</td><td>'+button('Review','review',x.id,'small')+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">You have no submitted attempts. Start a test to build your history.</div>')+'</div>'
 }
-function topicsFrom(results){let topic={};for(let p of results){let r=p.result||p;for(let [k,v] of Object.entries(r.topics||{})){let x=topic[k]||={total:0,correct:0,wrong:0,skipped:0};for(let s of Object.keys(x))x[s]+=v[s]}}return Object.entries(topic).sort((a,b)=>(a[1].correct/Math.max(1,a[1].total-a[1].skipped))-(b[1].correct/Math.max(1,b[1].total-b[1].skipped)))}
+function topicsFrom(results){let topic=Object.create(null);for(let p of results){let r=p.result||p;for(let [k,v] of Object.entries(r.topics||{})){let x=topic[k]||={total:0,correct:0,wrong:0,skipped:0};for(let s of Object.keys(x))x[s]+=v[s]}}return Object.entries(topic).sort((a,b)=>(a[1].correct/Math.max(1,a[1].total-a[1].skipped))-(b[1].correct/Math.max(1,b[1].total-b[1].skipped)))}
 function topicRows(results){let a=topicsFrom(results);return a.length?a.map(([k,x])=>{let n=x.correct+x.wrong,v=n?100*x.correct/n:null,m=x.total<3?'Insufficient evidence':n===0?'Unattempted':v>=90?'Mastered':v>=80?'Strong':v>=65?'Moderate':v>=50?'Weak':'Critical';return '<div class="topic"><div class="row"><b>'+esc(k)+'</b><small>'+x.correct+'/'+n+' attempted · '+x.skipped+' skipped · '+pct(v)+' · '+m+'</small></div><div class="bar"><span class="'+(v<65?'weak':v<80?'medium':'')+'" style="width:'+(v||0)+'%"></span></div></div>'}).join(''):'<div class="empty">Submit a test to see your topic strengths and weaknesses.</div>'}
 function performance(){
  let t=totals()
@@ -138,10 +232,29 @@ function importView(){
   '<div class="row">'+button('Get schema template','template','','small')+button('Download complete example','download','polity-01','small')+'</div>'+
   '<div class="file-note"><p class="subtle">Each set needs a unique set ID and 100 bilingual questions. Sets without a chapter go to Merged.</p></div></div>'
 }
+const mobileLayout=matchMedia('(max-width: 760px)')
+function setMenu(open){
+ const sidebar=root.querySelector('#sidebar'),trigger=root.querySelector('.mobile-menu')
+ if(!sidebar||!trigger)return
+ const restoreFocus=sidebar.contains(document.activeElement)
+ open=open&&mobileLayout.matches
+ sidebar.classList.toggle('open',open)
+ trigger.setAttribute('aria-expanded',String(open))
+ root.querySelector('.menu-scrim').hidden=!open
+ root.querySelector('.main').inert=open
+ if(open)(sidebar.querySelector('[aria-current="page"]')||sidebar.querySelector('button')).focus()
+ else if(mobileLayout.matches&&restoreFocus)trigger.focus()
+}
+mobileLayout.addEventListener('change',()=>setMenu(false))
 function renderDashboard(){
  stopTimer();exam=null
  const body=view==='Question bank'?bankView():view==='Attempt history'?historyView():view==='Performance'?performance():view==='Import JSON'?importView():overview()
- root.innerHTML='<div class="layout">'+nav()+'<div class="main"><header class="topbar"><div class="row">'+button('☰','menu','','mobile-menu small')+'<div class="crumb">'+esc(view)+'</div></div><div class="row"><span class="online"><span class="dot"></span> '+(browserApi?'Progress saved in this browser':'Progress synced')+'</span><div class="avatar">'+esc(me.name[0])+'</div><b>'+esc(me.name)+'</b></div></header><main class="content">'+body+'</main></div></div>'
+ root.innerHTML=`<div class="layout">${nav()}<button class="menu-scrim" type="button" ${action('closeMenu')} aria-label="Close navigation" hidden></button>
+ <div class="main"><header class="topbar"><div class="topbar-start">
+  <button type="button" class="btn mobile-menu" ${action('menu')} aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+  <span class="workspace-label">Workspace</span><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="crumb">${esc(view)}</span>
+ </div><div class="topbar-account"><span class="online"><span class="dot"></span>${browserApi?'Progress saved in this browser':'Progress synced'}</span><div class="avatar" aria-hidden="true">${esc(me.name[0])}</div><b>${esc(me.name)}</b></div></header>
+ <main class="content">${body}</main></div></div>`
  if(view==='Question bank'){
   const updateResults=()=>document.querySelector('#bankResults').innerHTML=bankResults()
   const chapterSelect=document.querySelector('#chapterFilter')
@@ -177,59 +290,192 @@ async function migrate(manual=true){
 function stopTimer(){clearInterval(timer);timer=null}
 function elapsed(){return elapsedBase+Math.max(0,Math.floor((Date.now()-startAt)/1000))}
 function clock(sec){let neg=sec<0,n=Math.abs(sec);return (neg?'+':'')+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function timerTick(){if(!exam||exam.attempt.submittedAt)return;let e=elapsed(),t=exam.set.durationMinutes*60-e,el=document.querySelector('#timer');if(el){el.textContent=clock(t);el.classList.toggle('over',t<0)}if(e%15===0)queueSave(false)}
-function localKey(){return 'study-draft-'+me.username+'-'+exam.attempt.id}
-function statePayload(){return {...exam.attempt.payload,elapsed:elapsed()}}
-function cacheDraft(){try{localStorage.setItem(localKey(),JSON.stringify({...statePayload(),cachedAt:Date.now()}))}catch{}}
-function syncLabel(v){let e=document.querySelector('#syncLabel');if(e)e.textContent=v}
-function queueSave(immediate=false){
+function timerTick(){
  if(!exam||exam.attempt.submittedAt)return
- dirty=true;cacheDraft();syncLabel('Saving…');clearTimeout(saveTimer)
- if(immediate)return flushSave()
+ const seconds=elapsed(),remaining=exam.set.durationMinutes*60-seconds,display=document.querySelector('#timer')
+ if(display){display.textContent=clock(remaining);display.classList.toggle('over',remaining<0)}
+ if(!document.hidden&&!submitting&&seconds%15===0)queueSave()
+}
+function localKey(){return 'study-draft-'+me.username+'-'+exam.attempt.id}
+function statePayload(){return {...structuredClone(exam.attempt.payload),elapsed:elapsed()}}
+function cacheDraft(payload=statePayload()){
+ try{localStorage.setItem(localKey(),JSON.stringify({...payload,cachedAt:Date.now()}));return true}catch{return false}
+}
+function savedLabel(){return browserApi?'Saved in this browser':'Progress saved'}
+function syncLabel(message){saveMessage=message;const label=document.querySelector('#syncLabel');if(label)label.textContent=message}
+function queueSave(){
+ if(!exam||exam.attempt.submittedAt||submitting)return
+ saveVersion++;dirty=true;cacheDraft();syncLabel('Saving…');clearTimeout(saveTimer)
  saveTimer=setTimeout(()=>flushSave().catch(()=>{}),450)
 }
-function flushSave(){
- clearTimeout(saveTimer);if(!exam||exam.attempt.submittedAt)return Promise.resolve()
- const attemptId=exam.attempt.id,p=statePayload()
- dirty=false;pending++
- saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{await api('attempt/'+attemptId,'PUT',p);if(exam?.attempt.id===attemptId&&!dirty)syncLabel('Saved to profile')}catch(e){if(exam?.attempt.id===attemptId){dirty=true;syncLabel('Offline · draft saved locally')}throw e}finally{pending--}})
+function flushSave(keepalive=false){
+ clearTimeout(saveTimer)
+ if(!exam||exam.attempt.submittedAt||submitting)return saveQueue
+ const attemptId=exam.attempt.id,payload=statePayload(),cached=cacheDraft(payload),version=++saveVersion
+ dirty=false;syncLabel('Saving…')
+ saveQueue=saveQueue.catch(()=>{}).then(async()=>{
+  try{
+   await api('attempt/'+attemptId,'PUT',payload,keepalive)
+   if(exam?.attempt.id===attemptId&&version===saveVersion)syncLabel(savedLabel())
+  }catch(error){
+   if(exam?.attempt.id===attemptId&&version===saveVersion){
+    dirty=true;syncLabel(cached?'Draft saved locally':'Could not save draft')
+   }
+   throw error
+  }
+ })
  return saveQueue
+}
+function recoverDraft(){
+ try{
+  const draft=JSON.parse(localStorage.getItem(localKey())),n=exam.set.count
+  if(!draft||draft.cachedAt<=exam.attempt.updatedAt)return false
+  if(!Array.isArray(draft.answers)||draft.answers.length!==n||!draft.answers.every(answer=>answer===null||(Number.isInteger(answer)&&answer>=0&&answer<4)))return false
+  if(!Array.isArray(draft.flags)||draft.flags.length!==n||!draft.flags.every(flag=>typeof flag==='boolean'))return false
+  if(!Number.isInteger(draft.position)||draft.position<0||draft.position>=n||!Number.isFinite(draft.elapsed)||draft.elapsed<0)return false
+  const {answers,flags,position,elapsed:seconds}=draft
+  exam.attempt.payload={...exam.attempt.payload,answers,flags,position,elapsed:Math.max(exam.attempt.payload.elapsed||0,seconds)}
+  return true
+ }catch{return false}
 }
 async function enter(setId,attemptId=null){
  const data=attemptId?await api('attempt/'+attemptId):await api('start','POST',{setId})
- stopTimer();dirty=false;exam=data;reviewFilter='all'
+ stopTimer();dirty=false;saveMessage='';exam=data;reviewFilter='all'
  if(!exam.attempt.submittedAt){
-  try{let draft=JSON.parse(localStorage.getItem(localKey()));if(draft?.cachedAt>exam.attempt.updatedAt&&draft.answers.length===exam.set.count){exam.attempt.payload={...exam.attempt.payload,answers:draft.answers,flags:draft.flags,position:draft.position,elapsed:draft.elapsed};dirty=true}}catch{}
+  dirty=recoverDraft()
   elapsedBase=exam.attempt.payload.elapsed||0;startAt=Date.now();timer=setInterval(timerTick,1000)
  }else{elapsedBase=0;startAt=Date.now()}
- renderExam()
+ renderExam(true);window.scrollTo(0,0)
  if(dirty&&!exam.attempt.submittedAt)queueSave()
 }
 function matching(){let {attempt,set}=exam,p=attempt.payload
  return set.questions.map((_,i)=>i).filter(i=>reviewFilter==='all'||(reviewFilter==='missed'?attempt.result.status[i]!=='correct':reviewFilter==='flagged'?p.flags[i]:reviewFilter==='blank'?p.answers[i]==null:reviewFilter==='pyq'?['pyq','user-provided-pyq'].includes(set.questions[i].sourceType):reviewFilter.startsWith('topic:')?set.questions[i].topic===reviewFilter.slice(6):true))
 }
 function questionNumber(q,i){return q.number||i+1}
-function renderExam(){
+function renderExam(focusQuestion=false){
  if(!exam)return
- let {set,attempt}=exam,d=!!attempt.submittedAt,p=attempt.payload,idx=p.position,q=set.questions[idx],n=set.count,r=attempt.result,a=p.answers[idx],done=p.answers.filter(v=>v!=null).length,ls=matching(),pos=ls.indexOf(idx),flagged=p.flags.filter(Boolean).length
- const questionLabel=q.sourceType==='pyq'?'UPSC PYQ '+q.year:q.sourceType==='user-provided-pyq'?'Imported · PYQ label unverified':q.sourceType==='user-provided'?'Imported question':'Original'
- const filterButton=(label,key)=>'<button class="btn small '+(reviewFilter===key?'active':'')+'" '+action('reviewFilter',key)+'>'+label+'</button>'
- let result=d?'<div class="card review-banner"><div class="row"><div><div class="subtle">Submitted score</div><strong>'+fixed(r.marks)+' / '+r.total+'</strong></div><div><b>'+r.correct+' correct · '+r.wrong+' wrong · '+r.skipped+' skipped</b><div class="subtle">Accuracy '+pct(r.accuracy)+' · Net '+pct(100*r.marks/r.total)+'</div></div>'+button('Retake · shuffle options','retake',set.setId,'primary')+'</div><details><summary>Topic-wise result</summary>'+topicRows([r])+'</details></div>':''
- root.innerHTML='<header class="exam-head"><div class="row"><div class="row">'+button('Dashboard','leave','','small')+'<div><h2>'+esc(set.title)+'</h2><div class="subtle">'+esc(set.subject)+' · '+(d?'Answer review':done+' / '+n+' answered')+'</div></div></div><div class="row">'+(d?'<span class="pill green">Submitted</span>':'<span class="online" id="syncLabel">'+(dirty?'Saving…':'Saved to profile')+'</span><span id="timer" class="timer">'+clock(set.durationMinutes*60-elapsed())+'</span>'+button('Submit test','askSubmit','','primary'))+'</div></div></header><main class="exam-main">'+result+'<div class="exam-layout"><article class="question"><div class="row"><div class="tag">Question '+questionNumber(q,idx)+(q.legacyNumber?' (previous Q'+q.legacyNumber+')':'')+' · '+esc(questionLabel)+'</div>'+(d?'<span class="pill '+(r.status[idx]==='correct'?'green':r.status[idx]==='wrong'?'red':'')+'">'+esc(q.topic)+' · '+r.status[idx]+'</span>':button(p.flags[idx]?'★ Flagged':'☆ Flag for review','flag','',p.flags[idx]?'flag-on small':'small'))+'</div><h2>'+bilingual(q.question)+'</h2>'+p.order[idx].map((c,j)=>'<button '+(d?'disabled':action('answer',c))+' class="option '+(d?(q.answer===c?'right':a===c?'wrong':''):a===c?'selected':'')+'" aria-pressed="'+(a===c)+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+bilingual(q.options[c])+(d?(q.answer===c?'<b> · Correct</b>':'')+(a===c?' · Your answer':''):'')+'</span></button>').join('')+(d?'<div class="explanation"><h3>'+ (r.status[idx]==='correct'?'Correct · +2':r.status[idx]==='wrong'?'Incorrect · −0.667':'Skipped · 0')+'</h3>'+bilingual(q.explanation)+(q.reference&&/^https:\/\//.test(q.reference)?'<p><a href="'+esc(q.reference)+'" target="_blank" rel="noopener">Source reference</a></p>':'')+'</div>':'')+'<footer class="row"><button class="btn" '+action('move',ls[pos-1])+' '+(pos<=0?'disabled':'')+'>Previous</button>'+(d?'':button('Clear answer','clear','','small'))+(pos+1<ls.length?button(d||a!=null?'Next question':'Skip question','move',ls[pos+1],'primary'):d?button('All questions','reviewFilter','all','primary'):button('Finish test','askSubmit','','primary'))+'</footer></article><aside class="card"><div class="row"><h3>'+(d?'Review navigator':'Question navigator')+'</h3><span class="pill">'+(d?ls.length+' shown':done+'/'+n)+'</span></div><div class="bar"><span style="width:'+100*(d?r.correct:done)/n+'%"></span></div><div class="filter" style="margin-top:12px">'+(d?filterButton('All','all')+filterButton('Wrong & skipped','missed')+filterButton('Flagged','flagged')+filterButton('PYQs','pyq'):'<button class="btn small" '+action('jump','blank')+'>Blank '+(n-done)+'</button><button class="btn small" '+action('jump','flagged')+'>Flagged '+flagged+'</button>')+'</div><div class="palette">'+ls.map(i=>'<button class="qnav '+(d?r.status[i]:p.answers[i]!=null?'answered':'')+(idx===i?' current':'')+(p.flags[i]?' flagged':'')+'" '+action('move',i)+' aria-label="Question '+questionNumber(set.questions[i],i)+'">'+questionNumber(set.questions[i],i)+'</button>').join('')+'</div><div class="legend"><span><i class="green"></i> '+(d?'Correct':'Answered')+'</span><span><i class="gold"></i> Flagged</span><span><i></i> Unanswered</span></div>'+(d?'<div class="line-sep"></div>'+button('Export result summary','copyResult','','small'):'<p class="subtle">+2 correct · −0.667 wrong · 0 skipped. Timer continues while you are in the test; overtime is allowed.</p>')+'</aside></div></main>'
+ const {set,attempt}=exam,review=!!attempt.submittedAt
+ const {payload:p,result:r}=attempt,idx=p.position,q=set.questions[idx],n=set.count,a=p.answers[idx]
+ const done=p.answers.filter(v=>v!=null).length,flagged=p.flags.filter(Boolean).length
+ const shown=matching(),pos=shown.indexOf(idx)
+ const previousFocus=root.contains(document.activeElement)?document.activeElement:undefined
+ const focusAction=previousFocus?.dataset.act,focusValue=previousFocus?.dataset.value
+ const questionLabel=q.sourceType==='pyq'?'UPSC PYQ '+q.year:q.sourceType==='user-provided-pyq'?'Imported PYQ':q.sourceType==='user-provided'?'Imported question':'Original'
+ const verdict=review?r.status[idx]:null
+ const answerButtons=p.order[idx].map((choice,letter)=>{
+  const correct=review&&q.answer===choice,selected=a===choice
+  const state=correct?'right':selected?(review?'wrong':'selected'):''
+  return `<button type="button" ${review?'disabled':action('answer',choice)} class="option ${state}" ${review?'':`aria-pressed="${selected}"`}>
+   <span class="letter">${'ABCD'[letter]}</span><span class="option-copy">${bilingual(q.options[choice])}${review&&(correct||selected)?`<span class="answer-note">${[correct?'Correct answer':'',selected?'Your answer':''].filter(Boolean).join(' · ')}</span>`:''}</span>
+  </button>`
+ }).join('')
+ const explanation=review?`<div class="explanation"><h3>Explanation</h3>${bilingual(q.explanation)}
+  ${q.reference&&/^https:\/\//.test(q.reference)?`<a href="${esc(q.reference)}" target="_blank" rel="noopener">Source reference ↗</a>`:''}</div>`:''
+ const result=review?`<section class="card review-banner"><div class="row">
+   <div><div class="eyebrow">Submitted score</div><strong>${fixed(r.marks)} / ${r.total}</strong></div>
+   <div><b>${r.correct} correct · ${r.wrong} wrong · ${r.skipped} skipped</b><div class="subtle">Accuracy ${pct(r.accuracy)} · Net ${pct(100*r.marks/r.total)}</div></div>
+   ${button('Retake test','retake',set.setId,'primary')}
+  </div><details><summary>Topic-wise result</summary>${topicRows([r])}</details></section>`:''
+ const filterButton=(label,key)=>`<button type="button" class="btn small ${reviewFilter===key?'active':''}" aria-pressed="${reviewFilter===key}" ${action('reviewFilter',key)}>${label}</button>`
+ const next=pos+1<shown.length?button(review||a!=null?'Next question':'Skip question','move',shown[pos+1],'primary'):
+  review?button('All questions','reviewFilter','all','primary'):button('Finish test','askSubmit','','primary')
+ root.innerHTML=`<header class="exam-head">
+  <div class="exam-header-title">${button('← Dashboard','leave','','small')}<div><h1>${esc(set.title)}</h1><div class="subtle">${esc(set.subject)} · ${review?'Answer review':done+' / '+n+' answered'}</div></div></div>
+  <div class="exam-tools">${review?'<span class="pill green">Submitted</span>':`<span class="online save-label" id="syncLabel" role="status">${saveMessage||(dirty?'Saving…':savedLabel())}</span><span id="timer" class="timer ${elapsed()>set.durationMinutes*60?'over':''}" aria-label="Time remaining">${clock(set.durationMinutes*60-elapsed())}</span>${button('Submit test','askSubmit','','primary')}`}
+   ${button('Question list','navigator','','small navigator-link')}</div>
+ </header><main class="exam-main">${result}<div class="exam-layout">
+  <article class="question">
+   <div class="row question-top"><div class="tag">Question ${questionNumber(q,idx)} <span>· ${esc(questionLabel)}</span></div>
+    ${review?`<span class="pill ${verdict==='correct'?'green':verdict==='wrong'?'red':''}">${verdict==='correct'?'Correct · +2':verdict==='wrong'?'Incorrect · −0.667':'Skipped · 0'}</span>`:
+     button(p.flags[idx]?'★ Flagged':'☆ Flag for review','flag','',p.flags[idx]?'flag-on small':'small')}
+   </div>
+   <h2 id="questionTitle" tabindex="-1">${bilingual(q.question)}</h2>
+   ${review&&q.topic?`<p class="question-topic">${esc(q.topic)}</p>`:''}
+   <div class="options">${answerButtons}</div>${explanation}
+   <footer class="question-controls"><button type="button" class="btn" ${action('move',shown[pos-1])} ${pos<=0?'disabled':''}>Previous</button>
+    ${review?'':`<button type="button" class="btn quiet small" ${action('clear')} ${a==null?'disabled':''}>Clear</button>`}${next}
+   </footer>
+  </article>
+  <aside class="card navigator" id="navigator" aria-labelledby="navigatorTitle">
+   <div class="row"><h3 id="navigatorTitle" tabindex="-1">${review?'Review navigator':'Question navigator'}</h3><span class="pill">${review?shown.length+' shown':done+'/'+n}</span></div>
+   <div class="bar"><span style="width:${100*(review?r.correct:done)/n}%"></span></div>
+   <div class="filter">${review?filterButton('All','all')+filterButton('Wrong & skipped','missed')+filterButton('Flagged','flagged')+filterButton('PYQs','pyq'):
+    button('Blank '+(n-done),'jump','blank','small')+button('Flagged '+flagged,'jump','flagged','small')}</div>
+   <div class="palette">${shown.map(i=>`<button type="button" class="qnav ${review?r.status[i]:p.answers[i]!=null?'answered':''}${idx===i?' current':''}${p.flags[i]?' flagged':''}" ${action('move',i)} ${idx===i?'aria-current="true"':''} aria-label="Question ${questionNumber(set.questions[i],i)}">${questionNumber(set.questions[i],i)}</button>`).join('')}</div>
+   <div class="legend"><span><i class="green"></i> ${review?'Correct':'Answered'}</span>
+    ${review?'<span><i class="red"></i> Incorrect</span>':''}<span><i class="gold"></i> Flagged</span><span><i></i> ${review?'Skipped':'Unanswered'}</span></div>
+   ${review?`<div class="line-sep"></div>${button('Export result summary','copyResult','','small')}`:'<p class="subtle navigator-note">+2 correct · −0.667 wrong · 0 skipped. You can continue in overtime.</p>'}
+  </aside>
+ </div></main>`
+ const match=focusAction?all(root,'[data-act]').find(el=>el.dataset.act===focusAction&&el.dataset.value===focusValue&&!el.disabled):null
+ if(focusQuestion||(!match&&focusAction))root.querySelector('#questionTitle').focus({preventScroll:true})
+ else match?.focus({preventScroll:true})
 }
-function changeQuestion(i){if(!exam||!Number.isInteger(i)||i<0||i>=exam.set.count)return;exam.attempt.payload.position=i;if(!exam.attempt.submittedAt)queueSave();renderExam();window.scrollTo(0,0)}
-function setReviewFilter(v){let before=reviewFilter;reviewFilter=v;let ls=matching();if(!ls.length){reviewFilter=before;pop('No questions in this filter');return}changeQuestion(ls[0])}
-function askSubmit(){let p=exam.attempt.payload,n=exam.set.count,done=p.answers.filter(v=>v!=null).length;dc.innerHTML='<h2>Submit this test?</h2><p>'+done+' answered · '+(n-done)+' skipped · '+p.flags.filter(Boolean).length+' flagged</p><p class="subtle">Blank answers will be scored as zero. Your original submission will be saved, and explanations will become visible.</p><div class="row">'+button('Keep working','closeDialog','','quiet')+button('Confirm submission','submit','','primary')+'</div>';dialog.showModal()}
+function changeQuestion(i){
+ if(!exam||!Number.isInteger(i)||i<0||i>=exam.set.count)return
+ exam.attempt.payload.position=i
+ if(!exam.attempt.submittedAt)queueSave()
+ renderExam(true);window.scrollTo(0,0)
+}
+function setReviewFilter(value){
+ const previous=reviewFilter
+ reviewFilter=value
+ const shown=matching()
+ if(!shown.length){reviewFilter=previous;pop('No questions in this filter');return}
+ changeQuestion(shown[0])
+}
+function askSubmit(){
+ if(submitting||dialog.open||!exam||exam.attempt.submittedAt)return
+ const {answers,flags}=exam.attempt.payload,done=answers.filter(v=>v!=null).length
+ dc.innerHTML=`<h2 id="dialogTitle">Submit this test?</h2><p>${done} answered · ${answers.length-done} skipped · ${flags.filter(Boolean).length} flagged</p>
+  <p class="subtle">Your score and explanations will be available after submission.</p><div class="row">
+  ${button('Keep working','closeDialog','','quiet')}${button('Confirm submission','submit','','primary')}</div>`
+ dialog.showModal()
+}
+dialog.addEventListener('cancel',event=>{if(submitting)event.preventDefault()})
 async function submit(){
- let btn=dc.querySelector('[data-act="submit"]');btn.disabled=true;btn.textContent='Submitting…'
+ if(submitting||!exam||exam.attempt.submittedAt)return
+ const btn=dc.querySelector('[data-act="submit"]'),cancel=dc.querySelector('[data-act="closeDialog"]')
+ submitting=true;btn.disabled=cancel.disabled=true;btn.textContent='Submitting…'
  clearTimeout(saveTimer)
- try{await saveQueue.catch(()=>{});let data=await api('attempt/'+exam.attempt.id,'PUT',{...statePayload(),submit:true});try{localStorage.removeItem(localKey())}catch{};exam=data;exam.attempt.payload.position=0;dirty=false;stopTimer();reviewFilter='all';dialog.close();renderExam();window.scrollTo(0,0);pop('Test submitted. Your score is saved.')}catch(e){btn.disabled=false;btn.textContent='Confirm submission';pop(e.message)}
+ const attemptId=exam.attempt.id
+ try{
+  await saveQueue.catch(()=>{})
+  let data
+  try{data=await api('attempt/'+attemptId,'PUT',{...statePayload(),submit:true})}
+  catch(error){
+   if(error.status!==409)throw error
+   data=await api('attempt/'+attemptId)
+   if(!data.attempt.submittedAt)throw error
+  }
+  try{localStorage.removeItem(localKey())}catch{}
+  exam=data;exam.attempt.payload.position=0;dirty=false;saveMessage=''
+  stopTimer();reviewFilter='all';dialog.close();renderExam(true);window.scrollTo(0,0)
+  pop('Test submitted. Your score is saved.')
+ }catch(error){pop(error.message)}
+ finally{submitting=false;btn.disabled=cancel.disabled=false;btn.textContent='Confirm submission'}
 }
-async function leave(){if(exam&&!exam.attempt.submittedAt){try{await flushSave()}catch{pop('Server save failed. A local draft remains in this browser.');return}}stopTimer();exam=null;dirty=false;await loadDashboard()}
-function copyResult(){
- let {attempt,set}=exam,r=attempt.result
- let txt=set.title+' | '+r.correct+' correct, '+r.wrong+' wrong, '+r.skipped+' skipped | '+fixed(r.marks)+'/'+r.total+' | '+pct(r.accuracy)+'\n'+set.questions.map((q,i)=>q.id+' '+r.status[i]+' · '+q.topic+' · selected '+(attempt.payload.answers[i]==null?'skip':attempt.payload.answers[i]+1)+' / correct '+(q.answer+1)).join('\n')
- navigator.clipboard.writeText(txt).then(()=>pop('Result summary copied')).catch(()=>{let b=new Blob([txt],{type:'text/plain'});download(b,'result-'+set.setId+'.txt')})
+async function leave(){
+ let message=''
+ if(exam&&!exam.attempt.submittedAt){
+  try{await flushSave()}catch{
+   if(!cacheDraft()){pop('Your draft could not be saved. Try again before leaving.');return}
+   message='Draft saved locally. It will be recovered when you resume.'
+  }
+ }
+ stopTimer();exam=null;dirty=false;saveMessage=''
+ try{await loadDashboard()}catch(error){renderDashboard();message=message||error.message}
+ window.scrollTo(0,0)
+ root.querySelector('.head h1')?.focus({preventScroll:true})
+ if(message)pop(message)
+}
+async function copyResult(){
+ const {attempt,set}=exam,r=attempt.result
+ const lines=set.questions.map((q,i)=>q.id+' '+r.status[i]+' · '+q.topic+' · selected '+(attempt.payload.answers[i]==null?'skip':attempt.payload.answers[i]+1)+' / correct '+(q.answer+1))
+ const summary=set.title+' | '+r.correct+' correct, '+r.wrong+' wrong, '+r.skipped+' skipped | '+fixed(r.marks)+'/'+r.total+' | '+pct(r.accuracy)
+ const text=[summary,...lines].join('\n')
+ try{await navigator.clipboard.writeText(text);pop('Result summary copied')}
+ catch{download(new Blob([text],{type:'text/plain'}),'result-'+set.setId+'.txt')}
 }
 function download(b,name){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importSubjectOptions(selected){
@@ -274,6 +520,7 @@ function importPlacement(form){
 }
 async function importFiles(form){
  const files=[...form.elements.files.files],status=form.querySelector('#importStatus'),button=form.querySelector('[type="submit"]')
+ if(button.disabled||!files.length)return
  const placement=importPlacement(form)
  const messages=[]
  let added=0,lastChapter
@@ -296,7 +543,7 @@ async function importFiles(form){
    form.elements.subject.innerHTML=importSubjectOptions(placement.subjectId||'')
    const selected=placement.chapter===undefined?'':lastChapter==='Merged'?'merged':'chapter:'+lastChapter
    updateImportSubject(form,selected)
-   root.querySelector('#sidebar').outerHTML=nav()
+   setMenu(false);root.querySelector('#sidebar').outerHTML=nav()
    if(added===files.length)form.elements.files.value=''
   }
  }finally{button.disabled=false}
@@ -306,16 +553,29 @@ function template(){
  download(new Blob([JSON.stringify(e,null,2)],{type:'application/json'}),'question-set-template.json');pop('Template downloaded. Add 99 more questions before import.')
 }
 let busy=false
+async function transition(element,task){
+ if(busy)return
+ busy=true;element.disabled=true
+ try{await task()}
+ finally{busy=false;element.disabled=false}
+}
+function openView(next,nextSubject=''){
+ view=next;subject=nextSubject;chapter='';filter='all';search=''
+ renderDashboard();window.scrollTo(0,0)
+ root.querySelector('.head h1')?.focus({preventScroll:true})
+}
 document.addEventListener('click',async e=>{
  let el=e.target.closest('[data-act]');if(!el||el.disabled)return
  let act=el.dataset.act,v=el.dataset.value
+ if(busy&&['nav','subject','answer','flag','clear','move','askSubmit'].includes(act))return
  try{
-  if(act==='nav'){view=v;subject='';chapter='';filter='all';search='';renderDashboard()}
-  else if(act==='subject'){view='Question bank';subject=v;chapter='';filter='all';search='';renderDashboard()}
-  else if(act==='menu'){document.querySelector('#sidebar')?.classList.toggle('open')}
-  else if(act==='logout'){await api('logout','POST',{});me=null;catalog=null;view='Overview';login()}
+  if(act==='nav')openView(v)
+  else if(act==='subject')openView('Question bank',v)
+  else if(act==='menu')setMenu(el.getAttribute('aria-expanded')!=='true')
+  else if(act==='closeMenu')setMenu(false)
+  else if(act==='logout')await transition(el,async()=>{await api('logout','POST',{});me=null;catalog=null;view='Overview';login();window.scrollTo(0,0);root.querySelector('#username').focus()})
   else if(act==='migrate'){await migrate()}
-  else if(['start','review','retake'].includes(act)){if(busy)return;busy=true;el.disabled=true;try{await enter(act==='review'?null:v,act==='review'?v:null)}finally{busy=false;el.disabled=false}}
+  else if(['start','review','retake'].includes(act))await transition(el,()=>enter(act==='review'?null:v,act==='review'?v:null))
   else if(act==='answer'){exam.attempt.payload.answers[exam.attempt.payload.position]=+v;queueSave();renderExam()}
   else if(act==='clear'){exam.attempt.payload.answers[exam.attempt.payload.position]=null;queueSave();renderExam()}
   else if(act==='flag'){let p=exam.attempt.payload;p.flags[p.position]=!p.flags[p.position];queueSave();renderExam()}
@@ -325,13 +585,24 @@ document.addEventListener('click',async e=>{
   else if(act==='askSubmit')askSubmit()
   else if(act==='closeDialog')dialog.close()
   else if(act==='submit')await submit()
-  else if(act==='leave')await leave()
-  else if(act==='copyResult')copyResult()
+  else if(act==='leave')await transition(el,leave)
+  else if(act==='navigator'){const heading=root.querySelector('#navigatorTitle');heading.scrollIntoView();heading.focus({preventScroll:true})}
+  else if(act==='copyResult')await copyResult()
   else if(act==='template')template()
   else if(act==='download'){const data=await api('download/'+v+'.json');download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),v+'.json')}
  }catch(err){pop(err.message)}
 })
-document.addEventListener('keydown',e=>{if(!exam||exam.attempt.submittedAt||dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;let ix='abcd'.indexOf(e.key.toLowerCase());if(e.key.length===1&&ix>=0){exam.attempt.payload.answers[exam.attempt.payload.position]=exam.attempt.payload.order[exam.attempt.payload.position][ix];queueSave();renderExam()}})
-window.addEventListener('beforeunload',()=>{if(exam&&!exam.attempt.submittedAt)cacheDraft()})
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&exam&&!exam.attempt.submittedAt){cacheDraft();fetchApi('attempt/'+exam.attempt.id,'PUT',statePayload(),true).catch(()=>{})}})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&root.querySelector('#sidebar.open')){setMenu(false);return}
+ if(!exam||exam.attempt.submittedAt||dialog.open||busy||event.repeat||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable]'))return
+ const letter='abcd'.indexOf(event.key.toLowerCase())
+ if(event.key.length===1&&letter>=0){
+  const p=exam.attempt.payload;p.answers[p.position]=p.order[p.position][letter]
+  queueSave();renderExam()
+ }
+})
+window.addEventListener('pagehide',()=>{if(exam&&!exam.attempt.submittedAt)cacheDraft()})
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'&&exam&&!exam.attempt.submittedAt){cacheDraft();flushSave(true).catch(()=>{})}
+})
 ;(async()=>{try{me=(await api('me')).profile;await loadDashboard(true)}catch(e){login(e.status===401?'':e.message)}})()

@@ -43,7 +43,7 @@ function permutation(old){
 function validAnswers(a,n){return Array.isArray(a)&&a.length===n&&a.every(x=>x===null||Number.isInteger(x)&&x>=0&&x<4)}
 function payloadOf(d,prior=null){return {answers:Array(d.questions.length).fill(null),flags:Array(d.questions.length).fill(false),position:0,order:d.questions.map((_,i)=>permutation(prior?.order?.[i])),elapsed:0}}
 function summaries(result,questions){
- let out={}
+ let out=Object.create(null)
  for(let i=0;i<questions.length;i++){
   let t=questions[i].topic,r=result.status[i],x=out[t]||={total:0,correct:0,wrong:0,skipped:0}
   x.total++;x[r==='correct'?'correct':r==='wrong'?'wrong':'skipped']++
@@ -94,7 +94,9 @@ async function route(req,env){
  const secure=url.protocol==='https:'?'; Secure':''
  const cookie=(token,age)=>'study_session='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+age+secure
  if(path==='/api/login'&&method==='POST'){
-  const b=await req.json(),username=String(b.username||'').toLowerCase().trim(),pw=String(b.password||'')
+  const b=await req.json().catch(()=>null)
+  if(typeof b?.username!=='string'||typeof b.password!=='string')return fail('Enter a username and password.',400)
+  const username=b.username.toLowerCase().trim(),pw=b.password
   if(pw.length>256||username.length>64)return fail('Invalid username or password',401)
   const scope=await digest((req.headers.get('oai-authenticated-user-id')||req.headers.get('cf-connecting-ip')||'local')+'|'+username)
   let limit=await db.prepare('SELECT tries,until_at FROM login_limits WHERE scope=?').bind(scope).first(),t=now()
