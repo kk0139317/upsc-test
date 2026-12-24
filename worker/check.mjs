@@ -22,13 +22,16 @@ for (let f of m){
  }
 }
 assert.equal(m.length,20);assert.equal(num,2000)
+const bundledCount=fs.readdirSync('question-bank',{recursive:true}).filter(file=>file.endsWith('.json')&&!file.endsWith('manifest.json')).length
 assert.equal((await req('catalog')).status,401)
 assert.equal((await req('login','POST',{username:'kundan',password:'wrong'})).status,401)
 // Tests use password from the local test environment rather than persisting it in code.
 const K=process.env.KUNDAN_PASS,A=process.env.ANANYA_PASS
 if (!K||!A)throw Error('Provide test passwords as environment variables')
 let k=await req('login','POST',{username:'kundan',password:K});assert.equal(k.status,200);jar=k.cookie
-let c=(await req('catalog')).data;assert.equal(c.sets.length,21);assert.equal(c.baseline.length,1)
+let c=(await req('catalog')).data;assert.equal(c.sets.length,bundledCount+1);assert.equal(c.baseline.length,1)
+assert.equal(c.sets.find(set=>set.setId==='polity-01').chapter,'Merged')
+assert.equal(c.sets.find(set=>set.setId==='polity-u01-s01').chapter,'Unit 01 — Basic Concepts')
 let start=(await req('start','POST',{setId:'polity-01'})).data
 assert(!('answer' in start.set.questions[0]));assert(!('explanation' in start.set.questions[0]))
 let oldOrder=start.attempt.payload.order
@@ -39,7 +42,7 @@ let save=await req('attempt/'+start.attempt.id,'PUT',p);assert.equal(save.status
 let resume=await req('start','POST',{setId:'polity-01'});assert.equal(resume.data.attempt.id,start.attempt.id);assert.equal(resume.data.attempt.payload.position,99)
 let an=await req('login','POST',{username:'ananya',password:A},'')
 assert.equal(an.status,200)
-let ac=await req('catalog','GET',undefined,an.cookie);assert.equal(ac.data.sets.length,20);assert.equal(ac.data.progress.length,0);assert.equal(ac.data.baseline.length,0)
+let ac=await req('catalog','GET',undefined,an.cookie);assert.equal(ac.data.sets.length,bundledCount);assert.equal(ac.data.progress.length,0);assert.equal(ac.data.baseline.length,0)
 assert.equal((await req('attempt/'+start.attempt.id,'GET',undefined,an.cookie)).status,404)
 assert.equal((await req('import','POST',d,an.cookie)).status,403)
 assert.equal((await req('download/polity-01.json','GET',undefined,an.cookie)).status,403)
@@ -49,7 +52,16 @@ let ret=(await req('start','POST',{setId:'polity-01'})).data;assert(ret.attempt.
 let score=await req('catalog');assert.equal(score.data.progress.length,2);assert.equal(score.data.progress[0].result.marks,123.325)
 let ex={...d,setId:'history-01',subjectId:'history',subject:'History',subjectHi:'इतिहास'}
 let imp=await req('import','POST',ex);assert.equal(imp.status,201);assert.equal((await req('import','POST',ex)).status,409)
-assert((await req('catalog','GET',undefined,an.cookie)).data.sets.some(s=>s.setId==='history-01'))
+assert.equal(imp.data.set.chapter,'Merged')
+const categorized={...ex,setId:'history-02',chapter:' Ancient History '}
+assert.equal((await req('import','POST',categorized)).data.set.chapter,'Ancient History')
+const imported=(await req('catalog','GET',undefined,an.cookie)).data.sets
+assert.equal(imported.find(set=>set.setId==='history-01').chapter,'Merged')
+assert.equal(imported.find(set=>set.setId==='history-02').chapter,'Ancient History')
+const legacy={...ex,setId:'history-legacy'}
+await db.prepare('INSERT INTO extra_sets(set_id,payload,created_at) VALUES(?,?,?)').bind(legacy.setId,JSON.stringify(legacy),Date.now()).run()
+assert.equal((await req('catalog')).data.sets.find(set=>set.setId===legacy.setId).chapter,'Merged')
+assert.equal((await req('import','POST',{...ex,setId:'history-03',chapter:{name:'Invalid'}})).status,400)
 let bad={...ex,setId:'history-02',questions:[]};assert.equal((await req('import','POST',bad)).status,400)
 assert.equal((await req('logout','POST',{})).status,200);assert.equal((await req('catalog')).status,401)
 db.close()

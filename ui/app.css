@@ -5,3 +5,16 @@
 @media(max-width:1140px){.layout{grid-template-columns:210px minmax(0,1fr)}.side{padding:18px 12px}.content{padding:22px 20px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-layout{grid-template-columns:minmax(0,1fr) 315px}.topbar{padding:0 20px}.two{grid-template-columns:1fr}}
 @media(max-width:760px){.layout{display:block}.side{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:20;transform:translateX(-100%);transition:transform .2s}.side.open{transform:translateX(0);box-shadow:0 0 0 100vmax #14344880}.mobile-menu{display:inline-flex}.topbar{height:61px;padding:0 13px}.topbar .online{display:none}.content{padding:17px 12px}.head h1{font-size:25px}.hero{padding:20px;grid-template-columns:1fr}.hero-art{display:none}.hero h2{font-size:27px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set{padding:12px}.set h3{font-size:16px}.set .row{gap:6px}.card{padding:15px}.exam-layout{display:flex;flex-direction:column}.exam-layout>*{width:100%}.exam-main{padding:12px}.question{padding:16px}.question h2{font-size:18px}.exam-head{padding:12px}.exam-head h2{font-size:16px}.timer{font-size:16px}.palette{grid-template-columns:repeat(10,minmax(0,1fr))}.qnav{height:33px}.login{grid-template-columns:1fr}.login-visual{padding:30px}.login-visual .brand{margin-bottom:24px}.login-visual h1{font-size:36px}.login-metrics{margin-top:16px}.login-form{padding:32px 18px}.chart{gap:6px}.button-text-hide{display:none}}
 @media(max-width:420px){.card-grid{grid-template-columns:1fr}.palette{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+.bank-toolbar{align-items:end}
+.bank-toolbar label,.import-fields label{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}
+.bank-toolbar select{max-width:100%}
+.bank-toolbar .bank-search{flex:1;min-width:150px}
+.bank-subject{margin-top:20px}
+.bank-chapter+.bank-chapter{margin-top:24px}
+.bank-chapter .section-title{margin:14px 0 10px}
+.import-fields:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:15px 0}
+fieldset.import-fields{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}
+.import-fields legend{padding:0 5px;font-size:14px;font-weight:650}
+.import-fields .field{width:100%;min-width:0}
+#importStatus{white-space:pre-line;overflow-wrap:anywhere}

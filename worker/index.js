@@ -29,8 +29,12 @@ async function auth(token,db){
 }
 function profile(username){return {username,name:accounts[username].name,admin:username==='kundan'}}
 function accessible(setId,user){return setId!=='legacy-c'||user==='kundan'}
-async function getSet(db,setId,user){if(!accessible(setId,user))return null; if(BANK[setId])return BANK[setId];let row=await db.prepare('SELECT payload FROM extra_sets WHERE set_id=?').bind(setId).first();return row?JSON.parse(row.payload):null}
-function meta(d){return {setId:d.setId,subjectId:d.subjectId,subject:d.subject,subjectHi:d.subjectHi,title:d.title,count:d.questions.length,durationMinutes:d.durationMinutes,pyq:d.questions.filter(x=>x.sourceType==='pyq').length}}
+async function getSet(db,setId,user){if(!accessible(setId,user))return null; if(Object.hasOwn(BANK,setId))return BANK[setId];let row=await db.prepare('SELECT payload FROM extra_sets WHERE set_id=?').bind(setId).first();return row?JSON.parse(row.payload):null}
+function chapterName(d){
+ const chapter=typeof d.chapter==='string'?d.chapter.trim():''
+ return !chapter||chapter.toLowerCase()==='merged'?'Merged':chapter
+}
+function meta(d){return {setId:d.setId,subjectId:d.subjectId,subject:d.subject,subjectHi:d.subjectHi,chapter:chapterName(d),title:d.title,count:d.questions.length,durationMinutes:d.durationMinutes,pyq:d.questions.filter(x=>x.sourceType==='pyq').length}}
 function permutation(old){
  let a=[0,1,2,3]
  do{for(let j=3;j>0;j--){let b=crypto.getRandomValues(new Uint32Array(1))[0]%(j+1);[a[j],a[b]]=[a[b],a[j]]}}while(old&&a.some((v,i)=>old[i]===v))
@@ -69,6 +73,7 @@ async function storeAttempt(db,user,d,p,completed=false,fixedId=null,created=now
 }
 function validate(d){
  if(!d||d.schemaVersion!==1||!['subjectId','setId'].every(k=>typeof d[k]==='string'&&/^[a-z0-9][a-z0-9-]{1,59}$/.test(d[k]))||!['subject','subjectHi','title'].every(k=>typeof d[k]==='string'&&d[k].trim()&&d[k].length<=120)||!Number.isInteger(d.durationMinutes)||d.durationMinutes<1||d.durationMinutes>300||!Array.isArray(d.questions)||d.questions.length!==100)return 'Use schemaVersion 1 and exactly 100 questions, with valid subject/set IDs and duration.'
+ if(d.chapter!=null&&(typeof d.chapter!=='string'||d.chapter.trim().length>120))return 'Chapter must be a name of up to 120 characters.'
  const validBi=x=>x&&['en','hi'].every(k=>typeof x[k]==='string'&&x[k].trim()&&x[k].length<=15000)
  const ids=new Set()
  for(const q of d.questions){
@@ -154,10 +159,12 @@ async function route(req,env){
   const raw=await req.text();if(raw.length>1400000)return fail('JSON file is too large',413)
   let d;try{d=JSON.parse(raw)}catch{return fail('Invalid JSON')}
   const problem=validate(d);if(problem)return fail(problem)
-  if(BANK[d.setId]||await getSet(db,d.setId,user))return fail('Set ID already exists; choose a unique ID',409)
+  if(Object.hasOwn(BANK,d.setId))return fail('Set ID already exists; choose a unique ID',409)
+  d.chapter=chapterName(d)
   d.marking={correct:2,incorrect:-.667,skipped:0}
   d.questions=d.questions.map((q,i)=>({...q,number:i+1,sourceType:q.sourceType==='pyq'?'user-provided-pyq':'user-provided',format:q.format||'Mixed',negative:!!q.negative,reference:typeof q.reference==='string'&&q.reference.startsWith('https://')?q.reference:null}))
-  await db.prepare('INSERT INTO extra_sets(set_id,payload,created_at) VALUES(?,?,?)').bind(d.setId,JSON.stringify(d),now()).run()
+  const inserted=await db.prepare('INSERT OR IGNORE INTO extra_sets(set_id,payload,created_at) VALUES(?,?,?)').bind(d.setId,JSON.stringify(d),now()).run()
+  if(!inserted.meta.changes)return fail('Set ID already exists; choose a unique ID',409)
   return json({set:meta(d)},201)
  }
  if(path.startsWith('/api/attempt/')){

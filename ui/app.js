@@ -1,5 +1,5 @@
 const root=document.querySelector('#root'),dialog=document.querySelector('#dialog'),dc=document.querySelector('#dialogContent')
-let me=null,catalog=null,view='Overview',subject='all',filter='all',search='',exam=null,reviewFilter='all',timer=null,startAt=0,elapsedBase=0,saveTimer=null,saveQueue=Promise.resolve(),pending=0,dirty=false,toastTimer=null
+let me=null,catalog=null,view='Overview',subject='',chapter='',filter='all',search='',exam=null,reviewFilter='all',timer=null,startAt=0,elapsedBase=0,saveTimer=null,saveQueue=Promise.resolve(),pending=0,dirty=false,toastTimer=null
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const fixed=n=>Number(n??0).toFixed(3),pct=n=>n==null?'—':Number(n).toFixed(1)+'%',date=n=>new Date(n).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
 const all=(q,selector)=>Array.from(q.querySelectorAll(selector))
@@ -30,6 +30,22 @@ function login(error=''){
  document.querySelector('#loginForm').addEventListener('submit',async e=>{e.preventDefault();let btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.textContent='Signing in…';try{let v=await api('login','POST',{username:document.querySelector('#username').value,password:document.querySelector('#password').value});me=v.profile;await loadDashboard(true)}catch(err){document.querySelector('#loginError').textContent=err.message;btn.disabled=false;btn.textContent='Sign in'}})
 }
 function setList(){return catalog.sets.filter(x=>x.setId!=='legacy-c')}
+function subjects(){
+ return [...new Map(setList().map(set=>[set.subjectId,set])).values()].sort((a,b)=>a.subject.localeCompare(b.subject))
+}
+function chapterGroups(sets){
+ const groups=new Map()
+ for(const set of sets){
+  const name=set.chapter||'Merged',key=name.toLowerCase()
+  if(!groups.has(key))groups.set(key,{key,name,sets:[]})
+  groups.get(key).sets.push(set)
+ }
+ return [...groups.values()].sort((a,b)=>Number(a.key==='merged')-Number(b.key==='merged')||a.name.localeCompare(b.name,undefined,{numeric:true}))
+}
+function options(items,selected){
+ return items.map(([value,label])=>'<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(label)+'</option>').join('')
+}
+function subjectOptions(){return subjects().map(s=>[s.subjectId,s.subject])}
 function listFor(sid){return catalog.progress.filter(p=>p.setId===sid)}
 function firstFor(sid){return listFor(sid).find(p=>p.result)}
 function bestFor(sid){return listFor(sid).filter(p=>p.result).sort((a,b)=>b.result.marks-a.result.marks)[0]}
@@ -41,8 +57,8 @@ function totals(){
 }
 function nav(){
  const items=[['Overview','▦'],['Question bank','▤'],['Attempt history','◷'],['Performance','▥'],...(me.admin?[['Import JSON','⇧']]:[])]
- let t=totals(),subjects=[...new Map(setList().map(s=>[s.subjectId,s])).values()]
- return '<aside class="side" id="sidebar"><div class="brand"><div class="logo">S</div><div><strong>Study & Revision</strong><small>CSE 2027</small></div></div><div><p class="nav-title">Workspace</p><nav class="nav">'+items.map(([n,ico])=>'<button class="'+(view===n?'active':'')+'" '+action('nav',n)+'><span class="nav-icon">'+ico+'</span>'+n+'</button>').join('')+'</nav></div><div><p class="nav-title">Subjects</p><nav class="nav">'+subjects.map(s=>'<button class="'+(view==='Question bank'&&subject===s.subjectId?'active':'')+'" '+action('subject',s.subjectId)+'><span class="nav-icon">▣</span>'+esc(s.subject)+'</button>').join('')+'</nav></div><div class="side-bottom"><div class="side-box"><small>Mastery progress</small><h3>'+t.mastery+' / '+t.totalSets+' sets</h3><div class="bar"><span style="width:'+100*t.mastery/Math.max(1,t.totalSets)+'%"></span></div><small>All questions correct on a retake</small></div><div class="profile"><div class="avatar">'+esc(me.name[0])+'</div><div><b>'+esc(me.name)+'</b><small>'+ (me.admin?'Administrator':'Learner')+'</small></div><button class="logout" title="Sign out" '+action('logout')+'>Exit</button></div></div></aside>'
+ let t=totals()
+ return '<aside class="side" id="sidebar"><div class="brand"><div class="logo">S</div><div><strong>Study & Revision</strong><small>CSE 2027</small></div></div><div><p class="nav-title">Workspace</p><nav class="nav">'+items.map(([n,ico])=>'<button class="'+(view===n?'active':'')+'" '+action('nav',n)+'><span class="nav-icon">'+ico+'</span>'+n+'</button>').join('')+'</nav></div><div><p class="nav-title">Subjects</p><nav class="nav">'+subjects().map(s=>'<button class="'+(view==='Question bank'&&subject===s.subjectId?'active':'')+'" '+action('subject',s.subjectId)+'><span class="nav-icon">▣</span>'+esc(s.subject)+'</button>').join('')+'</nav></div><div class="side-bottom"><div class="side-box"><small>Mastery progress</small><h3>'+t.mastery+' / '+t.totalSets+' sets</h3><div class="bar"><span style="width:'+100*t.mastery/Math.max(1,t.totalSets)+'%"></span></div><small>All questions correct on a retake</small></div><div class="profile"><div class="avatar">'+esc(me.name[0])+'</div><div><b>'+esc(me.name)+'</b><small>'+ (me.admin?'Administrator':'Learner')+'</small></div><button class="logout" title="Sign out" '+action('logout')+'>Exit</button></div></div></aside>'
 }
 function title(h,p){return '<div class="head"><h1>'+esc(h)+'</h1><p>'+esc(p)+'</p></div>'}
 function stat(icon,label,value,desc){return '<div class="stat"><div class="row"><label>'+esc(label)+'</label><span class="stat-icon">'+icon+'</span></div><strong>'+esc(value)+'</strong><small>'+esc(desc)+'</small></div>'}
@@ -59,10 +75,43 @@ function overview(){
  let arch=me.admin?'<div class="card"><div class="row"><h2>Earlier diagnostic</h2><span class="pill">Archived</span></div><div class="tablewrap"><table><thead><tr><th>Block</th><th>Score</th><th>Accuracy</th></tr></thead><tbody>'+catalog.baseline.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+fixed(x.marks)+' / '+x.total+'</td><td>'+pct(100*x.correct/(x.correct+x.wrong))+'</td></tr>').join('')+'<tr><td>GT-01-C</td><td>'+ (firstFor('legacy-c')?fixed(firstFor('legacy-c').result.marks)+' / 40':'Score unavailable')+'</td><td>'+ (firstFor('legacy-c')?pct(firstFor('legacy-c').result.accuracy):'—')+'</td></tr></tbody></table></div><div class="row" style="margin-top:12px">'+button('Open Block C','start','legacy-c','small')+button('Recover old browser progress','migrate','','small')+'</div></div>':''
  return title('Welcome, '+me.name,'Your UPSC preparation workspace · Track every attempt and revise your weak areas.')+'<div class="hero"><div><span class="eyebrow">Next recommended test</span><h2>'+esc(current?.title||'Add a subject')+'</h2><p>'+ (current?esc(current.subject)+' · '+current.count+' questions · '+current.durationMinutes+' minutes. Your first attempt is preserved for honest analysis.':'Import a JSON test to begin.')+'</p>'+ (current?button(draftFor(current.setId)?'Resume test':'Start test','start',current.setId,'primary'):button('Question bank','nav','Question bank','primary'))+'</div><div class="hero-art" style="--p:'+100*t.questions/Math.max(1,t.bank)+'%"><div><strong>'+Math.round(100*t.questions/Math.max(1,t.bank))+'%</strong><span>Bank attempted</span></div></div></div><div class="stats">'+stat('▤','Question bank',t.bank.toLocaleString('en-IN'),t.totalSets+' full sets')+stat('◷','Completed sets',t.completed+'/'+t.totalSets,t.questions+' unique questions in submitted sets')+stat('◎','First-attempt accuracy',pct(t.accuracy),t.correct+' correct · '+t.wrong+' wrong')+stat('★','Mastered sets',t.mastery+'/'+t.totalSets,'100/100 on any submitted attempt')+'</div><div class="two"><div class="card"><div class="row"><h2>Accuracy trend</h2>'+button('Performance','nav','Performance','small')+'</div>'+chart+'<p class="subtle">Recent submitted attempts, including retakes. First-attempt metrics stay separate.</p></div><div class="card"><div class="row"><h2>Revision targets</h2><span class="pill green">CSE 2027</span></div><div class="topic"><div class="row"><b>Accuracy target</b><small>'+pct(t.accuracy)+' / 90%</small></div><div class="bar"><span style="width:'+Math.min(100,(t.accuracy||0)/90*100)+'%"></span></div></div><div class="topic"><div class="row"><b>Net score target</b><small>'+pct(t.total?100*t.marks/t.total:null)+' / 80%</small></div><div class="bar"><span style="width:'+Math.max(0,Math.min(100,t.total?100*t.marks/t.total/80*100:0))+'%"></span></div></div><p class="subtle">Retake with reshuffled answers after reviewing all mistakes.</p></div></div><div class="row"><h2 class="section-title">Continue studying</h2>'+button('View all sets','nav','Question bank','small')+'</div><div class="card-grid">'+sets.slice(0,3).map(progressCard).join('')+'</div><div class="two" style="margin-top:20px"><div class="card"><div class="row"><h2>Recent activity</h2>'+button('All history','nav','Attempt history','small')+'</div>'+(history.length?history.map(p=>'<div class="row"><div><b>'+esc(catalog.sets.find(x=>x.setId===p.setId)?.title||p.setId)+'</b><div class="subtle">'+date(p.submittedAt)+' · '+fixed(p.result.marks)+' / '+p.result.total+'</div></div>'+button('Review','review',p.id,'small')+'</div>').join(''):'<div class="empty">No submitted tests yet.</div>')+'</div>'+arch+'</div>'
 }
+function matchesStatus(set){
+ if(filter==='ready')return !firstFor(set.setId)&&!draftFor(set.setId)
+ if(filter==='progress')return !!draftFor(set.setId)
+ if(filter==='complete')return !!firstFor(set.setId)
+ if(filter==='mastered')return bestFor(set.setId)?.result.correct===set.count
+ return true
+}
+function bankChapterOptions(){
+ const chapters=chapterGroups(setList().filter(set=>!subject||set.subjectId===subject))
+ return options([['','All chapters'],...chapters.map(group=>[group.key,group.name])],chapter)
+}
+function bankResults(){
+ const term=search.trim().toLowerCase()
+ const matches=setList().filter(set=>{
+  const name=set.chapter||'Merged'
+  return (!subject||set.subjectId===subject)&&(!chapter||name.toLowerCase()===chapter)&&
+   (!term||[set.title,set.subject,name].some(value=>value.toLowerCase().includes(term)))&&matchesStatus(set)
+ })
+ if(!matches.length)return '<div class="empty">No sets match these filters.</div>'
+ const sections=subjects().flatMap(({subjectId,subject:subjectName})=>{
+  const groups=chapterGroups(matches.filter(set=>set.subjectId===subjectId))
+  if(!groups.length)return []
+  const heading=subject?'h2':'h3'
+  return '<section class="bank-subject">'+(subject?'':'<h2>'+esc(subjectName)+'</h2>')+groups.map(group=>
+   '<section class="bank-chapter"><'+heading+' class="section-title">'+esc(group.name)+'</'+heading+'><div class="card-grid">'+group.sets.map(progressCard).join('')+'</div></section>'
+  ).join('')+'</section>'
+ })
+ return '<div class="subtle">'+matches.length+' '+(matches.length===1?'set':'sets')+' available</div>'+sections.join('')
+}
 function bankView(){
- const subj=[...new Map(setList().map(s=>[s.subjectId,s])).values()]
- const matches=setList().filter(s=>(subject==='all'||s.subjectId===subject)&&(!search||(s.title+' '+s.subject).toLowerCase().includes(search.toLowerCase()))&&(filter==='all'||(filter==='ready'?!firstFor(s.setId)&&!draftFor(s.setId):filter==='progress'?!!draftFor(s.setId):filter==='complete'?!!firstFor(s.setId):bestFor(s.setId)?.result.correct===s.count)))
- return title('Question bank','Choose a subject and test. Each regular set includes 100 questions and bilingual explanations.')+'<div class="toolbar"><select id="subjectFilter" aria-label="Subject"><option value="all">All subjects</option>'+subj.map(s=>'<option value="'+esc(s.subjectId)+'" '+(subject===s.subjectId?'selected':'')+'>'+esc(s.subject)+'</option>').join('')+'</select><select id="statusFilter" aria-label="Status">'+[['all','All statuses'],['ready','Ready'],['progress','In progress'],['complete','Completed'],['mastered','Mastered']].map(([x,l])=>'<option value="'+x+'" '+(filter===x?'selected':'')+'>'+l+'</option>').join('')+'</select><input id="searchSets" placeholder="Search tests" value="'+esc(search)+'">'+(me.admin?button('Import new set','nav','Import JSON','primary'):'')+'</div><div class="subtle" style="margin-bottom:12px">'+matches.length+' tests available</div><div class="card-grid">'+(matches.length?matches.map(progressCard).join(''):'<div class="empty">No sets match these filters.</div>')+'</div>'
+ const statuses=[['all','All statuses'],['ready','Ready'],['progress','In progress'],['complete','Completed'],['mastered','Mastered']]
+ return title('Question bank','Choose a subject and chapter to find a practice set.')+
+  '<div class="toolbar bank-toolbar"><label>Subject<select id="subjectFilter">'+options([['','All subjects'],...subjectOptions()],subject)+'</select></label>'+
+  '<label>Chapter<select id="chapterFilter">'+bankChapterOptions()+'</select></label>'+
+  '<label>Status<select id="statusFilter">'+options(statuses,filter)+'</select></label>'+
+  '<label class="bank-search">Search<input id="searchSets" placeholder="Search sets" value="'+esc(search)+'"></label>'+
+  (me.admin?button('Import new set','nav','Import JSON','primary'):'')+'</div><div id="bankResults">'+bankResults()+'</div>'
 }
 function historyView(){
  let p=catalog.progress.filter(x=>x.result).slice().reverse()
@@ -75,16 +124,42 @@ function performance(){
  return title('Performance analysis','First attempts only. Retake scores are available separately in attempt history.')+'<div class="stats">'+stat('◎','Accuracy',pct(t.accuracy),'Attempted questions')+stat('▥','Net marks',fixed(t.marks)+' / '+t.total,'+2 / −0.667 / 0')+stat('✓','Correct',t.correct,'First-attempt answers')+stat('×','Incorrect / skipped',t.wrong+' / '+t.skip,'Review your mistakes')+'</div><div class="card"><h2>Topic mastery</h2><p class="subtle">Lowest accuracy first. Fewer than three questions are marked insufficient evidence.</p>'+topicRows(t.attempts)+'</div>'
 }
 function importView(){
- return title('Import question set','Add any subject using the same reusable JSON format. New sets appear for both profiles.')+'<div class="card"><h2>Upload JSON files</h2><p class="subtle">Use one file for each 100-question set. Choose multiple files if needed. Existing set IDs are protected from accidental replacement.</p><div class="import-box"><div class="subject-icon" style="margin:auto">⇧</div><h3 style="margin-top:12px">Select question-bank JSON</h3><input type="file" id="fileImport" accept=".json,application/json" multiple><div>'+button('Validate and import','import','','primary')+'</div><p id="importStatus" class="subtle" aria-live="polite"></p></div><div class="row">'+button('Get schema template','template','','small')+button('Download complete example','download','polity-01','small')+'</div><div class="file-note"><b>Required keys</b><p class="subtle">schemaVersion, subjectId, subject, subjectHi, setId, title, durationMinutes, questions. Each question needs a unique id, topic, bilingual question, exactly four bilingual options, a zero-based answer index (0–3), and a bilingual explanation.</p></div></div>'
+ return title('Import question set','Choose where to put your sets, then upload one JSON file per set.')+
+  '<div class="card"><form id="importForm"><div class="import-fields">'+
+  '<label>Subject<select class="field" name="subject">'+importSubjectOptions('')+'</select></label>'+
+  '<label>Chapter<select class="field" name="chapter">'+importChapterOptions('')+'</select></label></div>'+
+  '<fieldset class="import-fields" name="newSubject" hidden disabled><legend>New subject</legend>'+
+  '<label>Subject name<input class="field" name="subjectName" maxlength="120" required></label>'+
+  '<label>Hindi subject name (optional)<input class="field" name="subjectHi" maxlength="120"></label></fieldset>'+
+  '<fieldset class="import-fields" name="newChapter" hidden disabled><legend>New chapter</legend>'+
+  '<label>Chapter name<input class="field" name="chapterName" maxlength="120" required></label></fieldset>'+
+  '<div class="import-box"><label for="fileImport">Question-bank JSON files</label><br><input type="file" id="fileImport" name="files" accept=".json,application/json" multiple required>'+
+  '<div><button class="btn primary" type="submit">Validate and import</button></div><p id="importStatus" class="subtle" role="status"></p></div></form>'+
+  '<div class="row">'+button('Get schema template','template','','small')+button('Download complete example','download','polity-01','small')+'</div>'+
+  '<div class="file-note"><p class="subtle">Each set needs a unique set ID and 100 bilingual questions. Sets without a chapter go to Merged.</p></div></div>'
 }
 function renderDashboard(){
  stopTimer();exam=null
  const body=view==='Question bank'?bankView():view==='Attempt history'?historyView():view==='Performance'?performance():view==='Import JSON'?importView():overview()
  root.innerHTML='<div class="layout">'+nav()+'<div class="main"><header class="topbar"><div class="row">'+button('☰','menu','','mobile-menu small')+'<div class="crumb">'+esc(view)+'</div></div><div class="row"><span class="online"><span class="dot"></span> '+(browserApi?'Progress saved in this browser':'Progress synced')+'</span><div class="avatar">'+esc(me.name[0])+'</div><b>'+esc(me.name)+'</b></div></header><main class="content">'+body+'</main></div></div>'
  if(view==='Question bank'){
-  document.querySelector('#subjectFilter').addEventListener('change',e=>{subject=e.target.value;renderDashboard()})
-  document.querySelector('#statusFilter').addEventListener('change',e=>{filter=e.target.value;renderDashboard()})
-  document.querySelector('#searchSets').addEventListener('input',e=>{let pos=e.target.selectionStart;search=e.target.value;renderDashboard();let f=document.querySelector('#searchSets');f.focus();f.setSelectionRange(pos,pos)})
+  const updateResults=()=>document.querySelector('#bankResults').innerHTML=bankResults()
+  const chapterSelect=document.querySelector('#chapterFilter')
+  document.querySelector('#subjectFilter').addEventListener('change',e=>{
+   subject=e.target.value;chapter=''
+   chapterSelect.innerHTML=bankChapterOptions()
+   for(const item of all(root,'#sidebar [data-act="subject"]'))item.classList.toggle('active',item.dataset.value===subject)
+   updateResults()
+  })
+  chapterSelect.addEventListener('change',e=>{chapter=e.target.value;updateResults()})
+  document.querySelector('#statusFilter').addEventListener('change',e=>{filter=e.target.value;updateResults()})
+  document.querySelector('#searchSets').addEventListener('input',e=>{search=e.target.value;updateResults()})
+ }
+ if(view==='Import JSON'){
+  const form=document.querySelector('#importForm')
+  form.elements.subject.addEventListener('change',()=>updateImportSubject(form))
+  form.elements.chapter.addEventListener('change',()=>toggleImportFields(form.elements.newChapter,form.elements.chapter.value==='+'))
+  form.addEventListener('submit',e=>{e.preventDefault();importFiles(form).catch(error=>pop(error.message))})
  }
 }
 async function loadDashboard(auto=false){
@@ -157,15 +232,77 @@ function copyResult(){
  navigator.clipboard.writeText(txt).then(()=>pop('Result summary copied')).catch(()=>{let b=new Blob([txt],{type:'text/plain'});download(b,'result-'+set.setId+'.txt')})
 }
 function download(b,name){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-async function importFiles(){
- let files=document.querySelector('#fileImport').files,status=document.querySelector('#importStatus'),btn=root.querySelector('[data-act="import"]')
- if(!files.length){pop('Choose at least one JSON file');return}
- let msg=[];btn.disabled=true
- for(let f of files){try{if(f.size>1500000)throw Error('File too large');let data=JSON.parse(await f.text());await api('import','POST',data);msg.push(f.name+' — added')}catch(e){msg.push(f.name+' — '+e.message)}status.textContent=msg.join(' | ')}
- btn.disabled=false;catalog=await api('catalog');pop('Import finished. View the question bank.')
+function importSubjectOptions(selected){
+ return options([['','Use subject from JSON'],...subjectOptions(),['+','Create subject']],selected)
+}
+function importChapterOptions(subjectId,selected=''){
+ const existing=chapterGroups(setList().filter(set=>set.subjectId===subjectId)).filter(group=>group.key!=='merged')
+ return options([['','Use chapter from JSON'],['merged','Merged'],...existing.map(group=>['chapter:'+group.name,group.name]),['+','Create chapter']],selected)
+}
+function toggleImportFields(fields,show){fields.hidden=!show;fields.disabled=!show}
+function updateImportSubject(form,selectedChapter){
+ const fields=form.elements
+ toggleImportFields(fields.newSubject,fields.subject.value==='+')
+ fields.chapter.innerHTML=importChapterOptions(fields.subject.value,selectedChapter)
+ toggleImportFields(fields.newChapter,fields.chapter.value==='+')
+}
+function importPlacement(form){
+ const fields=form.elements,placement={}
+ const available=subjects()
+ const existing=available.find(set=>set.subjectId===fields.subject.value)
+ if(existing){
+  Object.assign(placement,{subjectId:existing.subjectId,subject:existing.subject,subjectHi:existing.subjectHi})
+ }else if(fields.subject.value==='+'){
+  const name=fields.subjectName.value.trim()
+  if(!name)throw Error('Enter a subject name.')
+  if(available.some(set=>set.subject.toLowerCase()===name.toLowerCase()))throw Error('This subject already exists. Select it from the list.')
+  const slug=name.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)
+  const occupied=available.some(set=>set.subjectId===slug)
+  const subjectId=slug.length>1&&!occupied?slug:(slug.slice(0,50)||'subject')+'-'+crypto.randomUUID().slice(0,8)
+  Object.assign(placement,{subjectId,subject:name,subjectHi:fields.subjectHi.value.trim()||name})
+ }
+ const selectedChapter=fields.chapter.value
+ if(selectedChapter==='+'){
+  const name=fields.chapterName.value.trim()
+  if(!name)throw Error('Enter a chapter name.')
+  const existingChapters=chapterGroups(setList().filter(set=>set.subjectId===placement.subjectId))
+  placement.chapter=existingChapters.find(group=>group.key===name.toLowerCase())?.name||name
+ }else if(selectedChapter){
+  placement.chapter=selectedChapter==='merged'?'Merged':selectedChapter.slice('chapter:'.length)
+ }
+ return placement
+}
+async function importFiles(form){
+ const files=[...form.elements.files.files],status=form.querySelector('#importStatus'),button=form.querySelector('[type="submit"]')
+ const placement=importPlacement(form)
+ const messages=[]
+ let added=0,lastChapter
+ button.disabled=true
+ try{
+  for(const file of files){
+   try{
+    if(file.size>1500000)throw Error('File too large')
+    const data=JSON.parse(await file.text())
+    if(!data||typeof data!=='object'||Array.isArray(data))throw Error('A set file must contain a JSON object.')
+    const {set}=await api('import','POST',{...data,...placement})
+    messages.push(file.name+' — added to '+set.subject+' / '+set.chapter)
+    added++;lastChapter=set.chapter
+   }catch(error){messages.push(file.name+' — '+error.message)}
+   status.textContent=messages.join('\n')
+  }
+  if(added){
+   catalog=await api('catalog')
+   if(!form.isConnected)return
+   form.elements.subject.innerHTML=importSubjectOptions(placement.subjectId||'')
+   const selected=placement.chapter===undefined?'':lastChapter==='Merged'?'merged':'chapter:'+lastChapter
+   updateImportSubject(form,selected)
+   root.querySelector('#sidebar').outerHTML=nav()
+   if(added===files.length)form.elements.files.value=''
+  }
+ }finally{button.disabled=false}
 }
 function template(){
- const e={schemaVersion:1,subjectId:'history',subject:'History',subjectHi:'इतिहास',setId:'history-01',title:'History Set 01',durationMinutes:120,marking:{correct:2,incorrect:-.667,skipped:0},questions:[{id:'history-01-001',topic:'Topic name',question:{en:'Question in English',hi:'हिंदी में सवाल'},options:[{en:'Option A',hi:'विकल्प A'},{en:'Option B',hi:'विकल्प B'},{en:'Option C',hi:'विकल्प C'},{en:'Option D',hi:'विकल्प D'}],answer:0,explanation:{en:'Explanation',hi:'व्याख्या'},sourceType:'original',format:'Single choice',negative:false,reference:'https://www.indiacode.nic.in/'}]}
+ const e={schemaVersion:1,subjectId:'history',subject:'History',subjectHi:'इतिहास',setId:'history-01',title:'History Set 01',chapter:'Ancient History',durationMinutes:120,marking:{correct:2,incorrect:-.667,skipped:0},questions:[{id:'history-01-001',topic:'Topic name',question:{en:'Question in English',hi:'हिंदी में सवाल'},options:[{en:'Option A',hi:'विकल्प A'},{en:'Option B',hi:'विकल्प B'},{en:'Option C',hi:'विकल्प C'},{en:'Option D',hi:'विकल्प D'}],answer:0,explanation:{en:'Explanation',hi:'व्याख्या'},sourceType:'original',format:'Single choice',negative:false,reference:'https://www.indiacode.nic.in/'}]}
  download(new Blob([JSON.stringify(e,null,2)],{type:'application/json'}),'question-set-template.json');pop('Template downloaded. Add 99 more questions before import.')
 }
 let busy=false
@@ -173,8 +310,8 @@ document.addEventListener('click',async e=>{
  let el=e.target.closest('[data-act]');if(!el||el.disabled)return
  let act=el.dataset.act,v=el.dataset.value
  try{
-  if(act==='nav'){view=v;subject='all';filter='all';search='';renderDashboard()}
-  else if(act==='subject'){view='Question bank';subject=v;filter='all';search='';renderDashboard()}
+  if(act==='nav'){view=v;subject='';chapter='';filter='all';search='';renderDashboard()}
+  else if(act==='subject'){view='Question bank';subject=v;chapter='';filter='all';search='';renderDashboard()}
   else if(act==='menu'){document.querySelector('#sidebar')?.classList.toggle('open')}
   else if(act==='logout'){await api('logout','POST',{});me=null;catalog=null;view='Overview';login()}
   else if(act==='migrate'){await migrate()}
@@ -190,7 +327,6 @@ document.addEventListener('click',async e=>{
   else if(act==='submit')await submit()
   else if(act==='leave')await leave()
   else if(act==='copyResult')copyResult()
-  else if(act==='import')await importFiles()
   else if(act==='template')template()
   else if(act==='download'){const data=await api('download/'+v+'.json');download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),v+'.json')}
  }catch(err){pop(err.message)}
